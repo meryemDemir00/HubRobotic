@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="HubRobotic - Sıkça Sorulan Sorular">
+    <meta name="author" content="HubRobotic">
+
+    <title>Sıkça Sorulan Sorular | HubRobotic Akademi</title>
+    <link rel="shortcut icon" href="img/favicon.ico">
+
+    <!-- Global Stylesheets -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,700,700i" rel="stylesheet">
+    <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/animate/animate.min.css">
+    <link rel="stylesheet" href="css/owl-carousel/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl-carousel/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- HubRobotic Marka Stili -->
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+      .faq-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        margin-bottom: 12px;
+        background-color: #ffffff;
+      }
+      .faq-header button {
+        text-decoration: none !important;
+        font-weight: 700;
+        color: var(--hr-navy);
+        font-size: 16px;
+        text-align: left;
+        width: 100%;
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .faq-header button:hover {
+        color: var(--hr-cyan);
+      }
+      .faq-body {
+        padding: 0 20px 20px 20px;
+        color: #475569;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+    </style>
+  </head>
+
+  <body id="page-top">
+
+    <!--====================================================
+                             HEADER / NAVBAR
+    ======================================================--> 
+    <header>
+      <!-- Top Navbar -->
+      <div class="top-menubar">
+        <div class="topmenu">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-7">
+                <ul class="list-inline top-contacts">
+                  <li>
+                    <i class="fa fa-envelope"></i> E-posta: <a href="mailto:bilgi@hubrobotic.com">bilgi@hubrobotic.com</a>
+                  </li>
+                  <li>
+                    <i class="fa fa-phone"></i> Tel: +90 (262) 303 10 00
+                  </li>
+                </ul>
+              </div> 
+              <div class="col-md-5">
+                <ul class="list-inline top-data">
+                  <li><a href="#" target="_blank"><i class="fa top-social fa-facebook"></i></a></li>
+                  <li><a href="#" target="_blank"><i class="fa top-social fa-twitter"></i></a></li>
+                  <li><a href="#" target="_blank"><i class="fa top-social fa-linkedin"></i></a></li> 
+                  <li><a href="admin/index.html" class="log-top"><i class="fa fa-lock"></i> Yönetici Girişi</a></li>  
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div> 
+      </div> 
+      
+      <!-- Ana Menü -->
+      <nav class="navbar navbar-expand-lg navbar-light" id="mainNav" data-toggle="affix">
+        <div class="container">
+          <a class="navbar-brand smooth-scroll font-weight-bold" href="index.html" style="font-size: 24px; color: var(--hr-navy);">
+            <i class="fa fa-cogs" style="color: var(--hr-cyan);"></i> Hub<span style="color: var(--hr-cyan);">Robotic</span>
+          </a> 
+          <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"> 
+                <span class="navbar-toggler-icon"></span>
+          </button>  
+          <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link smooth-scroll" href="index.html">Ana Sayfa</a></li>
+                
+                <!-- Kurumsal Dropdown (Aktif) -->
+                <li class="nav-item dropdown active">
+                  <a class="nav-link dropdown-toggle smooth-scroll" href="#" id="navbarDropdownKurumsal" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kurumsal</a> 
+                  <div class="dropdown-menu dropdown-cust" aria-labelledby="navbarDropdownKurumsal">
+                    <a class="dropdown-item" href="about.html">Hakkımızda</a>
+                    <a class="dropdown-item" href="team.html">Eğitmen Kadromuz</a>
+                    <a class="dropdown-item" href="faq.html">Sıkça Sorulan Sorular</a>
+                  </div>
+                </li>
+
+                <li class="nav-item"><a class="nav-link smooth-scroll" href="services.html">Atölyeler & Eğitimler</a></li> 
+
+                <!-- Kit Mağazası Dropdown -->
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle smooth-scroll" href="#" id="navbarDropdownShop" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kit Mağazası</a> 
+                  <div class="dropdown-menu dropdown-cust" aria-labelledby="navbarDropdownShop">
+                    <a class="dropdown-item" href="shop.html">Tüm Kitler</a>
+                    <a class="dropdown-item" href="single-product.html">Öne Çıkan Kit (Detay)</a>
+                    <a class="dropdown-item" href="cart.html">Sepetim</a>
+                  </div>
+                </li>
+
+                <!-- Sayfalar / Daha Fazla -->
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle smooth-scroll" href="#" id="navbarDropdownPages" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Daha Fazla</a> 
+                  <div class="dropdown-menu dropdown-cust" aria-labelledby="navbarDropdownPages">
+                    <a class="dropdown-item" href="news-grid.html">Duyurular & Haberler</a>
+                    <a class="dropdown-item" href="admin/chart.html">Sayılarla HubRobotic (Grafikler)</a>
+                    <a class="dropdown-item" href="project.html">Öğrenci Projeleri</a>
+                  </div>
+                </li>
+
+                <li class="nav-item"><a class="nav-link smooth-scroll" href="contact.html">İletişim</a></li>
+            </ul>  
+          </div>
+        </div>
+      </nav>
+    </header> 
+
+    <!--====================================================
+                        SAYFA BAŞLIĞI
+    ======================================================-->
+    <div class="overlay-contact-h"></div>
+    <section class="bg-parallax contact-h-bg py-5" style="background: linear-gradient(135deg, #0B1F3A 0%, #122B4E 100%);">
+      <div class="container text-center py-4">
+        <h1 class="text-white font-weight-bold display-4">Sıkça Sorulan Sorular</h1>
+        <div class="heading-border bg-white mx-auto my-3" style="width: 80px; height: 3px;"></div>
+        <p class="text-white-50 lead mb-0">Atölye kayıt süreçleri, kit tedariki ve laboratuvar işleyişi hakkında merak edilenler.</p>
+      </div>
+    </section>
+
+    <!--====================================================
+                        AKORDEON SSS BÖLÜMÜ
+    ======================================================-->
+    <section class="py-5">
+      <div class="container">
+        
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            
+            <div class="accordion" id="faqAccordion">
+
+              <!-- Soru 1 -->
+              <div class="faq-card shadow-sm">
+                <div class="faq-header" id="headingOne">
+                  <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <span>1. Atölyelere katılmak için önceden kodlama veya elektronik bilmek şart mı?</span>
+                    <i class="fa fa-angle-down"></i>
+                  </button>
+                </div>
+                <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#faqAccordion">
+                  <div class="faq-body border-top pt-3">
+                    Hayır. <strong>HR-101 Robotik Kodlama & Arduino</strong> atölyemiz sıfırdan başlayan katılımcılar için tasarlanmıştır. Temel elektronik bileşenleri tanıma, breadboard mantığı ve algoritma kurma konuları en temel seviyeden itibaren uygulamalı olarak işlenir. Orta ve ileri düzey modüllerde ise ilgili ön şartlar program detaylarında belirtilmiştir.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Soru 2 -->
+              <div class="faq-card shadow-sm">
+                <div class="faq-header" id="headingTwo">
+                  <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                    <span>2. Eğitimlerde kullanılan donanım kitlerini öğrenciler yanlarında götürebiliyor mu?</span>
+                    <i class="fa fa-angle-down"></i>
+                  </button>
+                </div>
+                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#faqAccordion">
+                  <div class="faq-body border-top pt-3">
+                    Evet. Kurs başlangıcında her öğrenciye teslim edilen donanım kiti (Arduino Geliştirici Kiti, ESP32 IoT Seti veya Robot Kiti) kursiyerin kendi mülkiyetine geçer. Öğrenciler ev ödevlerini ve bağımsız projelerini bu kitlerle sürdürür.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Soru 3 -->
+              <div class="faq-card shadow-sm">
+                <div class="faq-header" id="headingThree">
+                  <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                    <span>3. TEKNOFEST ve ulusal yarışma takımlarına nasıl dahil olunur?</span>
+                    <i class="fa fa-angle-down"></i>
+                  </button>
+                </div>
+                <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#faqAccordion">
+                  <div class="faq-body border-top pt-3">
+                    Orta düzey atölyelerimizi (Otonom Çizgi İzleyen veya ESP32 IoT) başarıyla tamamlayan kursiyerlerimiz arasından teknik mülakatla takım seçmeleri yapılır. Seçilen takımlara Teknopark laboratuvarımızda ücretsiz çalışma alanı, test pisti ve donanım mentorluğu tahsis edilir.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Soru 4 -->
+              <div class="faq-card shadow-sm">
+                <div class="faq-header" id="headingFour">
+                  <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                    <span>4. Verilen sertifikaların geçerliliği nedir?</span>
+                    <i class="fa fa-angle-down"></i>
+                  </button>
+                </div>
+                <div id="collapseFour" class="collapse" aria-labelledby="headingFour" data-parent="#faqAccordion">
+                  <div class="faq-body border-top pt-3">
+                    Atölyeleri %80 devamlılık ve başarılı bir bitirme projesi ile tamamlayan öğrencilere <strong>Kocaeli Üniversitesi Teknopark</strong> onaylı resmi Başarı Sertifikası verilmektedir. Sertifikalar karekod doğrulamalı olup akademik ve staj başvurularında portfolyo referansı sağlar.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Soru 5 -->
+              <div class="faq-card shadow-sm">
+                <div class="faq-header" id="headingFive">
+                  <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                    <span>5. Kit Mağazasından verilen siparişler ne zaman kargolanır?</span>
+                    <i class="fa fa-angle-down"></i>
+                  </button>
+                </div>
+                <div id="collapseFive" class="collapse" aria-labelledby="headingFive" data-parent="#faqAccordion">
+                  <div class="faq-body border-top pt-3">
+                    Hafta içi saat 15:00'e kadar onaylanan tüm kit siparişleri aynı gün labor

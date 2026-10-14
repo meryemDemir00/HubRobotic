@@ -1,0 +1,74 @@
+/* HubRobotic Marka Kimliği */
+:root {
+    --hr-navy: #0B1F3A;
+    --hr-cyan: #00B8D9;
+    --hr-orange: #C2410C;
+    --hr-bg-light: #F4F7FB;
+    --hr-text: #1B2430;
+}
+
+body {
+    background-color: var(--hr-bg-light) !important;
+    color: var(--hr-text) !important;
+}
+
+/* Şablon Butonlarını Renk Paletimize Çekme */
+.btn-general.btn-green,
+.btn-hub-orange {
+    background-color: var(--hr-orange) !important;
+    border-color: var(--hr-orange) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-general.btn-green:hover,
+.btn-hub-orange:hover {
+    background-color: #9a3412 !important;
+    border-color: #9a3412 !important;
+    color: #ffffff !important;
+}
+
+.btn-general.btn-white {
+    background-color: transparent !important;
+    border: 2px solid var(--hr-cyan) !important;
+    color: #ffffff !important;
+}
+
+.btn-general.btn-white:hover {
+    background-color: var(--hr-cyan) !important;
+    color: #0B1F3A !important;
+}
+
+/* Çizgiler ve Vurgular */
+.heading-border,
+.heading-border-light {
+    background: var(--hr-cyan) !important;
+}
+
+/* Navbar ve Topbar */
+.top-menubar {
+    background-color: #061120 !important;
+}
+
+nav.navbar#mainNav {
+    background-color: #ffffff !important;
+    border-bottom: 2px solid rgba(0, 184, 217, 0.2);
+}
+
+/* Kartlar ve İkonlar */
+.text-cyan { color: var(--hr-cyan) !important; }
+.text-orange { color: var(--hr-orange) !important; }
+.bg-navy { background-color: var(--hr-navy) !important; color: #fff !important; }
+
+/* Şablondaki renk bloklarını marka renklerimizle değiştirme */
+.bg-starship { background-color: #0B1F3A !important; }
+.bg-chathams { background-color: #122B4E !important; }
+.bg-matisse { background-color: #004D61 !important; }
+
+/* Footer */
+#footer-s1, #footer-bottom {
+    background-color: #061120 !important;
+    border-top: 1px solid rgba(0, 184, 217, 0.2);
+}

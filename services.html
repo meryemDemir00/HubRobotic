@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="HubRobotic - Robotik Kodlama ve Atölye Programları">
+    <meta name="author" content="HubRobotic">
+
+    <title>Atölyeler & Eğitimler | HubRobotic Akademi</title>
+    <link rel="shortcut icon" href="img/favicon.ico">
+
+    <!-- Global Stylesheets -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,700,700i" rel="stylesheet">
+    <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/animate/animate.min.css">
+    <link rel="stylesheet" href="css/owl-carousel/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl-carousel/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- HubRobotic Marka Stili -->
+    <link rel="stylesheet" href="css/theme.css">
+  </head>
+
+  <body id="page-top">
+
+    <!--====================================================
+                             HEADER / NAVBAR
+    ======================================================--> 
+    <header>
+      <!-- Top Navbar -->
+      <div class="top-menubar">
+        <div class="topmenu">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-7">
+                <ul class="list-inline top-contacts">
+                  <li>
+                    <i class="fa fa-envelope"></i> E-posta: <a href="mailto:bilgi@hubrobotic.com">bilgi@hubrobotic.com</a>
+                  </li>
+                  <li>
+                    <i class="fa fa-phone"></i> Tel: +90 (262) 303 10 00
+                  </li>
+                </ul>
+              </div> 
+              <div class="col-md-5">
+                <ul class="list-inline top-data">
+                  <li><a href="#" target="_blank"><i class="fa top-social fa-facebook"></i></a></li>
+                  <li><a href="#" target="_blank"><i class="fa top-social fa-twitter"></i></a></li>
+                  <li><a href="#" target="_blank"><i class="fa top-social fa-linkedin"></i></a></li> 
+                  <li><a href="admin/index.html" class="log-top"><i class="fa fa-lock"></i> Yönetici Girişi</a></li>  
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div> 
+      </div> 
+      
+      <!-- Ana Menü -->
+      <nav class="navbar navbar-expand-lg navbar-light" id="mainNav" data-toggle="affix">
+        <div class="container">
+          <a class="navbar-brand smooth-scroll font-weight-bold" href="index.html" style="font-size: 24px; color: var(--hr-navy);">
+            <i class="fa fa-cogs" style="color: var(--hr-cyan);"></i> Hub<span style="color: var(--hr-cyan);">Robotic</span>
+          </a> 
+          <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"> 
+                <span class="navbar-toggler-icon"></span>
+          </button>  
+          <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link smooth-scroll" href="index.html">Ana Sayfa</a></li>
+                
+                <!-- Kurumsal Dropdown -->
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle smooth-scroll" href="#" id="navbarDropdownKurumsal" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kurumsal</a> 
+                  <div class="dropdown-menu dropdown-cust" aria-labelledby="navbarDropdownKurumsal">
+                    <a class="dropdown-item" href="about.html">Hakkımızda</a>
+                    <a class="dropdown-item" href="team.html">Eğitmen Kadromuz</a>
+                    <a class="dropdown-item" href="faq.html">Sıkça Sorulan Sorular</a>
+                  </div>
+                </li>
+
+                <!-- Atölyeler & Eğitimler (Aktif) -->
+                <li class="nav-item active"><a class="nav-link smooth-scroll" href="services.html">Atölyeler & Eğitimler</a></li> 
+
+                <!-- Kit Mağazası Dropdown -->
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle smooth-scroll" href="#" id="navbarDropdownShop" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kit Mağazası</a> 
+                  <div class="dropdown-menu dropdown-cust" aria-labelledby="navbarDropdownShop">
+                    <a class="dropdown-item" href="shop.html">Tüm Kitler</a>
+                    <a class="dropdown-item" href="single-product.html">Öne Çıkan Kit (Detay)</a>
+                    <a class="dropdown-item" href="cart.html">Sepetim</a>
+                  </div>
+                </li>
+
+                <!-- Sayfalar / Daha Fazla -->
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle smooth-scroll" href="#" id="navbarDropdownPages" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Daha Fazla</a> 
+                  <div class="dropdown-menu dropdown-cust" aria-labelledby="navbarDropdownPages">
+                    <a class="dropdown-item" href="news-grid.html">Duyurular & Haberler</a>
+                    <a class="dropdown-item" href="admin/chart.html">Sayılarla HubRobotic (Grafikler)</a>
+                    <a class="dropdown-item" href="project.html">Öğrenci Projeleri</a>
+                  </div>
+                </li>
+
+                <li class="nav-item"><a class="nav-link smooth-scroll" href="contact.html">İletişim</a></li>
+            </ul>  
+          </div>
+        </div>
+      </nav>
+    </header> 
+
+    <!--====================================================
+                        SAYFA BAŞLIĞI
+    ======================================================-->
+    <div class="overlay-contact-h"></div>
+    <section class="bg-parallax contact-h-bg py-5" style="background: linear-gradient(135deg, #0B1F3A 0%, #122B4E 100%);">
+      <div class="container text-center py-4">
+        <h1 class="text-white font-weight-bold display-4">Atölye ve Eğitim Programlarımız</h1>
+        <div class="heading-border bg-white mx-auto my-3" style="width: 80px; height: 3px;"></div>
+        <p class="text-white-50 lead mb-0">Temel seviyeden ileri mühendislik uygulamalarına uzanan sertifikalı eğitim modülleri.</p>
+      </div>
+    </section>
+
+    <!--====================================================
+                     EĞİTİM MODÜLLERİ (KARTLAR)
+    ======================================================-->
+    <section class="py-5">
+      <div class="container">
+        
+        <div class="row text-center mb-5">
+          <div class="col-12">
+            <h2 class="font-weight-bold" style="color: var(--hr-navy);">Aktif Atölye Programlarımız</h2>
+            <div class="heading-border mx-auto my-3"></div>
+            <p class="text-muted">Her modül 12 hafta sürer ve laboratuvar ortamında bizzat donanım üzerinde uygulanır.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          
+          <!-- Modül 1: Temel Kodlama & Arduino -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Arduino Eğitimi" style="height: 200px; object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-primary px-2 py-1" style="background-color: var(--hr-cyan);">Başlangıç Seviye</span>
+                  <small class="text-muted font-weight-bold"><i class="fa fa-clock-o"></i> 12 Hafta (48 Saat)</small>
+                </div>
+                <h5 class="font-weight-bold" style="color: var(--hr-navy);">Robotik Kodlama & Arduino Atölyesi</h5>
+                <p class="text-muted small flex-grow-1">
+                  Elektronik devre şeması okuma, breadboard kullanımı, C++ tabanlı algoritma geliştirme ve temel sensör yönetimi pratikleri.
+                </p>
+                <ul class="list-unstyled small text-muted border-top pt-3 mb-3">
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Hedef Kitle: 10 - 15 Yaş</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Kullanılan Kit: Arduino Geliştirici Kiti</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Kontenjan: Sınırlı 12 Kişi</li>
+                </ul>
+                <a href="contact.html" class="btn btn-general btn-green btn-block">Ön Kayıt Oluştur</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modül 2: Otonom Robotik & Yarışma Hazırlığı -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Otonom Robotik" style="height: 200px; object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-warning px-2 py-1 text-white" style="background-color: var(--hr-orange);">Orta Seviye</span>
+                  <small class="text-muted font-weight-bold"><i class="fa fa-clock-o"></i> 12 Hafta (48 Saat)</small>
+                </div>
+                <h5 class="font-weight-bold" style="color: var(--hr-navy);">Otonom Robotik & TEKNOFEST Atölyesi</h5>
+                <p class="text-muted small flex-grow-1">
+                  PID çizgi takip algoritmaları, motor sürücü optimizasyonu, hafif karbon şasi tasarımı ve yarışma pisti simülasyonları.
+                </p>
+                <ul class="list-unstyled small text-muted border-top pt-3 mb-3">
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Hedef Kitle: Lise & Üniversite</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Kullanılan Kit: Otonom Çizgi İzleyen Kiti</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Kontenjan: Sınırlı 10 Kişi</li>
+                </ul>
+                <a href="contact.html" class="btn btn-general btn-green btn-block">Ön Kayıt Oluştur</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modül 3: IoT & Nesnelerin İnterneti -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="IoT Atölyesi" style="height: 200px; object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-primary px-2 py-1" style="background-color: var(--hr-cyan);">İleri Seviye</span>
+                  <small class="text-muted font-weight-bold"><i class="fa fa-clock-o"></i> 12 Hafta (48 Saat)</small>
+                </div>
+                <h5 class="font-weight-bold" style="color: var(--hr-navy);">ESP32 ile IoT & Akıllı Sistemler</h5>
+                <p class="text-muted small flex-grow-1">
+                  Wi-Fi/Bluetooth protokolleri, bulut tabanlı MQTT haberleşme, uzaktan röle denetimi ve mobil panel arayüz entegrasyonu.
+                </p>
+                <ul class="list-unstyled small text-muted border-top pt-3 mb-3">
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Hedef Kitle: Lise & Üniversite</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Kullanılan Kit: ESP32 IoT Geliştirme Seti</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Kontenjan: Sınırlı 10 Kişi</li>
+                </ul>
+                <a href="contact.html" class="btn btn-general btn-green btn-block">Ön Kayıt Oluştur</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modül 4: 3D Tasarım & Prototipleme -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="3D Baskı" style="height: 200px; object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-primary px-2 py-1" style="background-color: var(--hr-cyan);">Tasarım & Mekanik</span>
+                  <small class="text-muted font-weight-bold"><i class="fa fa-clock-o"></i> 8 Hafta (32 Saat)</small>
+                </div>
+                <h5 class="font-weight-bold" style="color: var(--hr-navy);">3D Modelleme & Hızlı Prototipleme</h5>
+                <p class="text-muted small flex-grow-1">
+                  Autodesk Fusion 360 ile parametrik parça çizimi, robotik şasi modelleme ve 3D yazıcı dilimleme ayarları.
+                </p>
+                <ul class="list-unstyled small text-muted border-top pt-3 mb-3">
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Hedef Kitle: Tüm Yaş Grupları</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Altyapı: FDM/SLA 3D Yazıcı Parkı</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Kontenjan: Sınırlı 8 Kişi</li>
+                </ul>
+                <a href="contact.html" class="btn btn-general btn-green btn-block">Ön Kayıt Oluştur</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modül 5: Robot Kol & Kinematik -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Robot Kol" style="height: 200px; object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-warning px-2 py-1 text-white" style="background-color: var(--hr-orange);">İleri Seviye</span>
+                  <small class="text-muted font-weight-bold"><i class="fa fa-clock-o"></i> 10 Hafta (40 Saat)</small>
+                </div>
+                <h5 class="font-weight-bold" style="color: var(--hr-navy);">Endüstriyel Robot Kol & Kinematik</h5>
+                <p class="text-muted small flex-grow-1">
+                  4 serbestlik dereceli servo kinematik hesapları, joystick ve potansiyometre kontrolü ile otomatik taşıma görevleri.
+                </p>
+                <ul class="list-unstyled small text-muted border-top pt-3 mb-3">
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Hedef Kitle: Lise & Üniversite</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Kullanılan Kit: 4 Eksenli Robot Kol Kiti</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Kontenjan: Sınırlı 8 Kişi</li>
+                </ul>
+                <a href="contact.html" class="btn btn-general btn-green btn-block">Ön Kayıt Oluştur</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modül 6: Yapay Zeka & Görüntü İşleme -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Yapay Zeka" style="height: 200px; object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-danger px-2 py-1" style="background-color: #9a3412;">Uzmanlık Seviye</span>
+                  <small class="text-muted font-weight-bold"><i class="fa fa-clock-o"></i> 12 Hafta (48 Saat)</small>
+                </div>
+                <h5 class="font-weight-bold" style="color: var(--hr-navy);">Gömülü Yapay Zeka & OpenCV</h5>
+                <p class="text-muted small flex-grow-1">
+                  Raspberry Pi ve kamera modülü ile nesne tanıma, şerit takibi, renk filtreleme ve sınır bilişim (edge AI) sistemleri.
+                </p>
+                <ul class="list-unstyled small text-muted border-top pt-3 mb-3">
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Hedef Kitle: Üniversite & Mezunlar</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Altyapı: Raspberry Pi 4 + Kamera Seti</li>
+                  <li><i class="fa fa-check text-cyan mr-2"></i> Kontenjan: Sınırlı 10 Kişi</li>
+                </ul>
+                <a href="contact.html" class="btn btn-general btn-green btn-block">Ön Kayıt Oluştur</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!--====================================================
+                  EĞİTİM VE MÜFREDAT KARŞILAŞTIRMA TABLOSU
+    ======================================================-->
+    <section class="py-5" style="background-color: #EBF2F7;">
+      <div class="container">
+        <div class="row text-center mb-4">
+          <div class="col-12">
+            <h2 class="font-weight-bold" style="color: var(--hr-navy);">Eğitim Modülleri Karşılaştırma Tablosu</h2>
+            <div class="heading-border mx-auto my-3"></div>
+            <p class="text-muted">Size veya öğrencinize en uygun atölyeyi seçmek için modül parametrelerini inceleyin.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <div class="table-responsive bg-white rounded shadow-sm p-3">
+              <table class="table table-bordered table-hover mb-0 text-center">
+                <thead class="bg-navy text-white">
+                  <tr>
+                    <th class="text-left">Atölye Adı</th>
+                    <th>Seviye</th>
+                    <th>Toplam Saat</th>
+                    <th>Ön Şart</th>
+                    <th>Verilen Belge</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-left font-weight-bold">Robotik Kodlama & Arduino</td>
+                    <td><span class="badge badge-primary" style="background-color: var(--hr-cyan);">Başlangıç</span></td>
+                    <td>48 Saat</td>
+                    <td>Temel Bilgisayar Becerisi</td>
+                    <td>HubRobotic Katılım Sertifikası</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left font-weight-bold">Otonom Robotik & TEKNOFEST</td>
+                    <td><span class="badge badge-warning text-white" style="background-color: var(--hr-orange);">Orta Düzey</span></td>
+                    <td>48 Saat</td>
+                    <td>Temel C/C++ Bilgisi</td>
+                    <td>Teknopark Onaylı Başarı Belgesi</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left font-weight-bold">ESP32 ile IoT Sistemleri</td>
+                    <td><span class="badge badge-primary" style="background-color: var(--hr-cyan);">İleri Düzey</span></td>
+                    <td>48 Saat</td>
+                    <td>Temel Elektronik Bilgisi</td>
+                    <td>Teknopark Onaylı Başarı Belgesi</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left font-weight-bold">3D Modelleme & Prototipleme</td>
+                    <td><span class="badge badge-secondary">Tasarım</span></td>
+                    <td>32 Saat</td>
+                    <td>Ön Şart Yok</td>
+                    <td>HubRobotic Katılım Sertifikası</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left font-weight-bold">Endüstriyel Robot Kol</td>
+                    <td><span class="badge badge-warning text-white" style="background-color: var(--hr-orange);">İleri Düzey</span></td>
+                    <td>40 Saat</td>
+                    <td>Temel Kodlama Bilgisi</td>
+                    <td>Teknopark Onaylı Başarı Belgesi</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left font-weight-bold">Gömülü Yapay Zeka & OpenCV</td>
+                    <td><span class="badge badge-danger" style="background-color: #9a3412;">Uzmanlık</span></td>
+                    <td>48 Saat</td>
+                    <td>Python Temelleri</td>
+                    <td>İleri Düzey Uzmanlık Sertifikası</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--====================================================
+                        CTA BÖLÜMÜ
+    ======================================================-->
+    <section class="py-5" style="background: linear-gradient(135deg, #0B1F3A 0%, #061120 100%); color: #ffffff;">
+      <div class="container text-center py-3">
+        <h2 class="font-weight-bold text-white mb-3">Yeni Dönem Atölye Kayıtları Başladı!</h2>
+        <p class="text-white-50 lead mx-auto mb-4" style="max-width: 700px;">
+          Sınırlı kontenjanlı atölyelerimizde yerinizi ayırtmak, seviye tespit sınavına katılmak veya kurumsal okul eğitimleri için hemen bizimle iletişime geçin.
+        </p>
+        <a href="contact.html" class="btn btn-general btn-green px-5 py-3 font-weight-bold">Hemen Başvurun</a>
+      </div>
+    </section>
+
+    <!--====================================================
+                          FOOTER
+    ======================================================--> 
+    <footer> 
+        <div id="footer-s1" class="footer-s1">
+          <div class="footer">
+            <div class="container">
+              <div class="row">
+                <!-- Hakkında -->
+                <div class="col-md-3 col-sm-6">
+                  <h4 class="text-white font-weight-bold mb-3"><i class="fa fa-cogs text-cyan"></i> Hub<span class="text-cyan">Robotic</span></h4>
+                  <p class="text-white-50 small">Robotik eğitim merkezi, otonom araç laboratuvarı ve donanım kitleri mağazası.</p>
+                </div>
+
+                <!-- Hızlı Linkler -->
+                <div class="col-md-3 col-sm-6">
+                  <div class="heading-footer"><h2>Hızlı Erişim</h2></div>
+                  <ul class="list-unstyled link-list">
+                    <li><a href="about.html">Hakkımızda</a><i class="fa fa-angle-right"></i></li> 
+                    <li><a href="services.html">Atölyelerimiz</a><i class="fa fa-angle-right"></i></li> 
+                    <li><a href="shop.html">Kit Mağazası</a><i class="fa fa-angle-right"></i></li> 
+                    <li><a href="admin/chart.html">Sayılarla Merkezimiz</a><i class="fa fa-angle-right"></i></li> 
+                    <li><a href="contact.html">İletişim</a><i class="fa fa-angle-right"></i></li> 
+                  </ul>
+                </div>
+
+                <!-- Duyurular -->
+                <div class="col-md-3 col-sm-6">
+                  <div class="heading-footer"><h2>Son Bülten</h2></div>
+                  <ul class="list-unstyled thumb-list">
+                    <li>
+                      <div class="overflow-h">
+                        <a href="news-details.html">2026 Güz Dönemi Başvuruları</a>
+                        <small>Ekim 2026</small>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="overflow-h">
+                        <a href="news-details.html">TEKNOFEST Seçmeleri</a>
+                        <small>Ekim 2026</small>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- İletişim Bilgileri -->
+                <div class="col-md-3 col-sm-6">
+                  <div class="heading-footer"><h2>İletişim</h2></div>
+                  <address class="address-details-f text-white-50 small">
+                    Kocaeli Üniversitesi Teknopark <br>
+                    Umuttepe / İzmit, Kocaeli <br>
+                    Telefon: +90 (262) 303 10 00 <br>
+                    E-posta: <a href="mailto:bilgi@hubrobotic.com" class="text-cyan">bilgi@hubrobotic.com</a>
+                  </address>  
+                  <ul class="list-inline social-icon-f top-data">
+                    <li><a href="#"><i class="fa top-social fa-facebook"></i></a></li>
+                    <li><a href="#"><i class="fa top-social fa-twitter"></i></a></li>
+                    <li><a href="#"><i class="fa top-social fa-linkedin"></i></a></li> 
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div> 
+        </div>
+
+        <div id="footer-bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <div id="footer-copyrights">
+                            <p class="text-white-50 small mb-0">&copy; 2026 HubRobotic Akademi. Web Tasarımı Dersi Proje Ödevi. Tüm hakları saklıdır.</p>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        </div>
+        <a href="#page-top" id="back-to-top" class="btn btn-sm btn-green btn-back-to-top smooth-scrolls" title="Yukarı Çık" role="button">
+            <i class="fa fa-angle-up"></i>
+        </a>
+    </footer>
+
+    <!-- Global JavaScript -->
+    <script src="js/jquery/jquery.min.js"></script>
+    <script src="js/popper/popper.min.js"></script>
+    <script src="js/bootstrap/bootstrap.min.js"></script>
+    <script src="js/wow/wow.min.js"></script>
+    <script src="js/owl-carousel/owl.carousel.min.js"></script>
+    <script src="js/jquery-easing/jquery.easing.min.js"></script> 
+    <script src="js/custom.js"></script> 
+  </body>
+
+</html>
