@@ -292,12 +292,24 @@
             try {
                 var products = JSON.parse(stored);
                 if (!Array.isArray(products)) return defaultCatalog;
+                var robotArm = defaultCatalog.find(function (product) { return String(product.id) === '6'; });
+                var savedRobotArm = products.find(function (product) {
+                    return String(product.id) === '6' || String(product.code || '').toUpperCase() === 'ARM-205';
+                });
+                if (!savedRobotArm) {
+                    products.push(Object.assign({}, robotArm));
+                    localStorage.setItem('hubrobotic_catalog', JSON.stringify(products));
+                } else if (savedRobotArm.img !== robotArm.img) {
+                    savedRobotArm.img = robotArm.img;
+                    localStorage.setItem('hubrobotic_catalog', JSON.stringify(products));
+                }
                 var featuredImages = {
                     '1': 'img/shop/arduino-gelistirici-kiti-v2.jpg',
                     '2': 'img/shop/qtr-8a-cizgi-takip-robotu.jpg',
                     '3': 'img/shop/esp32-nodemcu-sensor-istasyonu.jpg',
                     '4': 'img/shop/raspberry-pi-4-vision-kit.jpg',
-                    '5': 'img/shop/pixhawk-autonomous-drone-kit.jpg'
+                    '5': 'img/shop/pixhawk-autonomous-drone-kit.jpg',
+                    '6': 'img/shop/4-eksenli-metal-servo-robot-kol.jpg'
                 };
                 var imagesChanged = false;
                 products.forEach(function (product) {
@@ -307,6 +319,7 @@
                     if (title.includes('lidar') || title.includes('slam navigasyon') || code.includes('SLAM')) image = 'img/shop/lidar-ros-slam-kit.webp';
                     else if (title.includes('raspberry pi 4') || code === 'EMB-401') image = 'img/shop/raspberry-pi-4-vision-kit.jpg';
                     else if (title.includes('pixhawk') || title.includes('otonom drone') || code === 'UAV-501') image = 'img/shop/pixhawk-autonomous-drone-kit.jpg';
+                    else if (title.includes('servo robot kol') || code === 'ARM-205') image = 'img/shop/4-eksenli-metal-servo-robot-kol.jpg';
                     if (image && product.img !== image) {
                         product.img = image;
                         imagesChanged = true;

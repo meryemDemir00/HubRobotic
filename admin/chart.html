@@ -953,7 +953,15 @@
             }
             try {
                 var parsed = JSON.parse(data);
-                return Array.isArray(parsed) ? parsed : defaultProducts.slice();
+                if (!Array.isArray(parsed)) return defaultProducts.slice();
+                var robotArm = defaultProducts.find(function (product) { return String(product.id) === '6'; });
+                var savedRobotArm = parsed.find(function (product) {
+                    return String(product.id) === '6' || String(product.code || '').toUpperCase() === 'ARM-205';
+                });
+                if (!savedRobotArm) parsed.push(Object.assign({}, robotArm));
+                else savedRobotArm.img = robotArm.img;
+                localStorage.setItem('hubrobotic_catalog', JSON.stringify(parsed));
+                return parsed;
             } catch (error) {
                 return defaultProducts.slice();
             }
