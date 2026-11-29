@@ -426,6 +426,19 @@ body.dark-mode .dropdown-item:focus {
     border: 1px solid var(--border-color);
 }
 
+/* Duyuru kartları: başlık rengini her temada kart zeminine göre sabitle. */
+.news-card {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-main);
+}
+
+.news-card h5,
+#duyurular .themed-card h5,
+#newsDetailModal .modal-title {
+    color: var(--text-main) !important;
+}
+
 .module-comparison-wrap .table {
     color: var(--text-main);
 }
