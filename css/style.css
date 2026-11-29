@@ -141,6 +141,38 @@ p {
         background: #fff;
     }
 
+    /* KOÜ resmî hesaplarının üst ve alt menü simgeleri */
+    header .topmenu .top-data li i.top-social.fa-youtube,
+    .social-icon-f li i.top-social.fa-youtube {
+        border: 2px solid #e62117;
+        color: #e62117;
+    }
+    header .topmenu .top-data li i.top-social.fa-youtube:hover,
+    .social-icon-f li i.top-social.fa-youtube:hover {
+        background: #e62117;
+        color: #fff;
+    }
+    header .topmenu .top-data li i.top-social.fa-linkedin,
+    .social-icon-f li i.top-social.fa-linkedin {
+        border: 2px solid #0a66c2;
+        color: #0a66c2;
+    }
+    header .topmenu .top-data li i.top-social.fa-linkedin:hover,
+    .social-icon-f li i.top-social.fa-linkedin:hover {
+        background: #0a66c2;
+        color: #fff;
+    }
+    header .topmenu .top-data li i.top-social.fa-instagram,
+    .social-icon-f li i.top-social.fa-instagram {
+        border: 2px solid #c13584;
+        color: #c13584;
+    }
+    header .topmenu .top-data li i.top-social.fa-instagram:hover,
+    .social-icon-f li i.top-social.fa-instagram:hover {
+        background: #c13584;
+        color: #fff;
+    }
+
     header .topmenu .top-data li i.top-social.fa-facebook,
     .social-icon-f li i.top-social.fa-facebook {
         border: 2px solid #4267b2;

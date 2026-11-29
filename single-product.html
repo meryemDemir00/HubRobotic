@@ -1,394 +1,418 @@
 <!DOCTYPE html>
 <html lang="tr">
 
-  <head>
+<head>
     <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="HubRobotic - Arduino Geliştirici Kiti Detayı">
-    <meta name="author" content="HubRobotic">
+    <title>Ürün İnceleme | HubRobotic Donanım Envanteri</title>
 
-    <title>Arduino Geliştirici Kiti | HubRobotic Akademi</title>
     <link rel="shortcut icon" href="img/favicon.ico">
-
-    <!-- Global Stylesheets -->
-    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,700,700i" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,400,700" rel="stylesheet">
     <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/animate/animate.min.css">
-    <link rel="stylesheet" href="css/owl-carousel/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl-carousel/owl.theme.default.min.css">
     <link rel="stylesheet" href="css/style.css">
-    
-    <!-- HubRobotic Marka Stili -->
+
+    <style>
+        :root {
+            --hr-navy: #0B1F3A;
+            --hr-cyan: #00B8D9;
+            --hr-orange: #C2410C;
+            --hr-border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .topmenu {
+            background-color: #061120;
+            padding: 8px 0;
+            border-bottom: 1px solid #1a2a40;
+            font-size: 13px;
+        }
+        .topmenu a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+        .topmenu a:hover {
+            color: #ffffff;
+        }
+
+        .navbar-custom {
+            background-color: var(--hr-navy);
+            border-bottom: 2px solid var(--hr-cyan);
+            padding: 12px 0;
+        }
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: 0.5px;
+        }
+        .nav-link {
+            color: #e2e8f0 !important;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            padding: 8px 14px !important;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--hr-cyan) !important;
+        }
+
+        /* Detay Kartı */
+        .product-detail-box {
+            background: #ffffff;
+            border: 1px solid var(--hr-border);
+            border-radius: 4px;
+            padding: 30px;
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+        .product-main-img {
+            background: #f1f5f9;
+            border: 1px solid var(--hr-border);
+            border-radius: 4px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 340px;
+        }
+        .product-main-img img {
+            max-height: 280px;
+            max-width: 90%;
+            object-fit: contain;
+        }
+
+        .tech-spec-table {
+            font-size: 13px;
+            margin-top: 15px;
+        }
+        .tech-spec-table td {
+            padding: 8px 12px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .tech-spec-table td.spec-title {
+            width: 35%;
+            font-weight: 700;
+            color: #64748b;
+            background: #f8fafc;
+        }
+
+        .price-badge {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--hr-navy);
+            font-family: Consolas, monospace;
+        }
+
+        .btn-add-main {
+            background-color: var(--hr-orange);
+            color: #ffffff;
+            font-weight: 700;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            border-radius: 2px;
+            transition: all 0.15s ease;
+        }
+        .btn-add-main:hover {
+            background-color: #ea580c;
+            color: #ffffff;
+        }
+
+        #cartToast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--hr-navy);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-left: 4px solid var(--hr-cyan);
+            border-radius: 3px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 9999;
+            font-size: 13px;
+        }
+    </style>
+
     <link rel="stylesheet" href="css/theme.css">
-  </head>
+</head>
 
-  <body id="page-top">
+<body>
 
-    <!--====================================================
-                             HEADER / NAVBAR
-    ======================================================--> 
-    <header>
-      <!-- Top Navbar -->
-      <div class="top-menubar">
-        <div class="topmenu">
-          <div class="container">
-            <div class="row">
-              <div class="col-md-7">
-                <ul class="list-inline top-contacts">
-                  <li>
-                    <i class="fa fa-envelope"></i> E-posta: <a href="mailto:bilgi@hubrobotic.com">bilgi@hubrobotic.com</a>
-                  </li>
-                  <li>
-                    <i class="fa fa-phone"></i> Tel: +90 (262) 303 10 00
-                  </li>
-                </ul>
-              </div> 
-              <div class="col-md-5">
-                <ul class="list-inline top-data">
-                  <li><a href="#" target="_blank"><i class="fa top-social fa-facebook"></i></a></li>
-                  <li><a href="#" target="_blank"><i class="fa top-social fa-twitter"></i></a></li>
-                  <li><a href="#" target="_blank"><i class="fa top-social fa-linkedin"></i></a></li> 
-                  <li><a href="admin/index.html" class="log-top"><i class="fa fa-lock"></i> Yönetici Girişi</a></li>  
-                </ul>
-              </div>
+    <!-- Üst Bar -->
+    <header class="hr-site-header">
+    <div class="topmenu hr-topbar">
+        <div class="container hr-topbar__inner">
+            <span class="hr-location"><i class="fa fa-map-marker" aria-hidden="true"></i> KOÜ Teknopark Ar-Ge Laboratuvarı, Umuttepe / Kocaeli</span>
+            <div class="hr-top-actions">
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Karanlık moda geç" aria-pressed="false" title="Karanlık Mod">
+                    <i class="fa fa-moon-o theme-toggle-icon mr-1" aria-hidden="true"></i><span class="theme-toggle-label">Karanlık Mod</span>
+                </button>
+                <a href="cart.html" class="hr-cart-link"><i class="fa fa-shopping-cart" aria-hidden="true"></i><span>Sepetim</span><span aria-label="Sepetteki ürün sayısı">(<span id="cartHeaderCount">0</span>)</span></a>
+                <a href="admin/index.html" class="hr-admin-link"><i class="fa fa-lock" aria-hidden="true"></i><span>Yönetici Girişi</span></a>
             </div>
-          </div>
-        </div> 
-      </div> 
-      
-      <!-- Ana Menü -->
-      <nav class="navbar navbar-expand-lg navbar-light" id="mainNav" data-toggle="affix">
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-xl navbar-light navbar-custom hr-navbar" aria-label="Ana navigasyon">
         <div class="container">
-          <a class="navbar-brand smooth-scroll font-weight-bold" href="index.html" style="font-size: 24px; color: var(--hr-navy);">
-            <i class="fa fa-cogs" style="color: var(--hr-cyan);"></i> Hub<span style="color: var(--hr-cyan);">Robotic</span>
-          </a> 
-          <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"> 
-                <span class="navbar-toggler-icon"></span>
-          </button>  
-          <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item"><a class="nav-link smooth-scroll" href="index.html">Ana Sayfa</a></li>
-                
-                <!-- Kurumsal Dropdown -->
-                <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle smooth-scroll" href="#" id="navbarDropdownKurumsal" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kurumsal</a> 
-                  <div class="dropdown-menu dropdown-cust" aria-labelledby="navbarDropdownKurumsal">
-                    <a class="dropdown-item" href="about.html">Hakkımızda</a>
-                    <a class="dropdown-item" href="team.html">Eğitmen Kadromuz</a>
-                    <a class="dropdown-item" href="faq.html">Sıkça Sorulan Sorular</a>
-                  </div>
-                </li>
-
-                <li class="nav-item"><a class="nav-link smooth-scroll" href="services.html">Atölyeler & Eğitimler</a></li> 
-
-                <!-- Kit Mağazası Dropdown (Aktif) -->
-                <li class="nav-item dropdown active">
-                  <a class="nav-link dropdown-toggle smooth-scroll" href="#" id="navbarDropdownShop" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kit Mağazası</a> 
-                  <div class="dropdown-menu dropdown-cust" aria-labelledby="navbarDropdownShop">
-                    <a class="dropdown-item" href="shop.html">Tüm Kitler</a>
-                    <a class="dropdown-item" href="single-product.html">Öne Çıkan Kit (Detay)</a>
-                    <a class="dropdown-item" href="cart.html">Sepetim</a>
-                  </div>
-                </li>
-
-                <!-- Sayfalar / Daha Fazla -->
-                <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle smooth-scroll" href="#" id="navbarDropdownPages" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Daha Fazla</a> 
-                  <div class="dropdown-menu dropdown-cust" aria-labelledby="navbarDropdownPages">
-                    <a class="dropdown-item" href="news-grid.html">Duyurular & Haberler</a>
-                    <a class="dropdown-item" href="admin/chart.html">Sayılarla HubRobotic (Grafikler)</a>
-                    <a class="dropdown-item" href="project.html">Öğrenci Projeleri</a>
-                  </div>
-                </li>
-
-                <li class="nav-item"><a class="nav-link smooth-scroll" href="contact.html">İletişim</a></li>
-            </ul>  
-          </div>
-        </div>
-      </nav>
-    </header> 
-
-    <!--====================================================
-                        SAYFA BAŞLIĞI / BREADCRUMB
-    ======================================================-->
-    <section class="py-4" style="background-color: #EBF2F7;">
-      <div class="container">
-        <nav aria-label="breadcrumb">
-          <ol class="breadcrumb bg-transparent p-0 m-0">
-            <li class="breadcrumb-item"><a href="index.html" class="text-muted">Ana Sayfa</a></li>
-            <li class="breadcrumb-item"><a href="shop.html" class="text-muted">Kit Mağazası</a></li>
-            <li class="breadcrumb-item active font-weight-bold" style="color: var(--hr-navy);" aria-current="page">Arduino Geliştirici Kiti</li>
-          </ol>
-        </nav>
-      </div>
-    </section>
-
-    <!--====================================================
-                       ÜRÜN DETAY ALANI
-    ======================================================-->
-    <section class="py-5">
-      <div class="container">
-        <div class="row">
-          
-          <!-- Sol: Büyük Ürün Görseli -->
-          <div class="col-md-6 mb-4">
-            <div class="border rounded p-3 bg-white shadow-sm text-center">
-              <img src="https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=700&q=80" class="img-fluid rounded" alt="Arduino Geliştirici Kiti" style="max-height: 420px; object-fit: cover;">
-            </div>
-          </div>
-
-          <!-- Sağ: Fiyat, Bilgi ve Sepete Ekle -->
-          <div class="col-md-6">
-            <span class="badge badge-primary px-3 py-2 mb-2" style="background-color: var(--hr-cyan);">Stokta Var</span>
-            <small class="text-muted d-block mb-1">ÜRÜN KODU: HR-KIT-001</small>
-            <h2 class="font-weight-bold mb-3" style="color: var(--hr-navy);">Arduino Geliştirici Kiti (V2)</h2>
-            
-            <div class="mb-3">
-              <span class="text-muted text-decoration-line-through h5 mr-2">990 ₺</span>
-              <span class="h2 font-weight-bold" style="color: var(--hr-orange);">850 ₺</span>
-              <small class="text-success font-weight-bold ml-2">(%14 İndirim)</small>
-            </div>
-
-            <p class="text-muted" style="line-height: 1.8;">
-              HubRobotic temel robotik kodlama müfredatına %100 uyumlu başlangıç ve geliştirme kiti. İçeriğindeki orijinal ATmega328P mikrodenetleyici kartı, 30'dan fazla temel/orta düzey sensör ve 65 sayfalık Türkçe uygulama kitapçığıyla kodlamaya sağlam bir adım atın.
-            </p>
-
-            <div class="card p-3 my-4 border-0" style="background-color: #EBF2F7;">
-              <ul class="list-unstyled mb-0 small text-muted">
-                <li><i class="fa fa-check text-success mr-2"></i> <strong>Aynı Gün Kargo:</strong> Saat 15:00'e kadar verilen siparişlerde.</li>
-                <li><i class="fa fa-check text-success mr-2"></i> <strong>Laboratuvar Garantisi:</strong> 2 Yıl Kocaeli Teknopark Güvencesi.</li>
-                <li><i class="fa fa-check text-success mr-2"></i> <strong>Eğitim Desteği:</strong> HubRobotic Portalına 3 ay ücretsiz erişim.</li>
-              </ul>
-            </div>
-
-            <div class="d-flex align-items-center mb-4">
-              <div class="mr-3" style="width: 90px;">
-                <input type="number" class="form-control text-center font-weight-bold" value="1" min="1" max="10">
-              </div>
-              <a href="cart.html" class="btn btn-general btn-green px-4 py-2">
-                <i class="fa fa-shopping-cart mr-2"></i> Sepete Ekle
-              </a>
-            </div>
-
-            <div class="text-muted small">
-              <strong>Kategori:</strong> <a href="shop.html" class="text-muted">Mikrodenetleyici Setleri</a> | <strong>Etiketler:</strong> Arduino, Robotik, Kodlama, STEM
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Sekmeli Bilgi Alanı (Tabs) -->
-        <div class="row mt-5">
-          <div class="col-12">
-            <nav class="nav nav-tabs" id="myTab" role="tablist">
-              <a class="nav-item nav-link active font-weight-bold" id="desc-tab" data-toggle="tab" href="#desc" role="tab" style="color: var(--hr-navy);">Detaylı Açıklama</a>
-              <a class="nav-item nav-link font-weight-bold" id="specs-tab" data-toggle="tab" href="#specs" role="tab" style="color: var(--hr-navy);">Teknik Özellikler & Kutu İçeriği</a>
-              <a class="nav-item nav-link font-weight-bold" id="curriculum-tab" data-toggle="tab" href="#curriculum" role="tab" style="color: var(--hr-navy);">Müfredat Uyumu</a>
-            </nav>
-            <div class="tab-content border border-top-0 p-4 bg-white rounded-bottom shadow-sm" id="myTabContent">
-              
-              <!-- Tab 1: Açıklama -->
-              <div class="tab-pane fade show active" id="desc" role="tabpanel">
-                <h5 class="font-weight-bold mb-3" style="color: var(--hr-navy);">Uygulamalı Kodlama İçin Eksiksiz Bir Donanım Çözümü</h5>
-                <p class="text-muted">Bu kit, HubRobotic Atölyeleri'nde bizzat eğitmenlerimiz tarafından kullanılan parçalardan derlenmiştir. Elektronik bilmeyen bir öğrencinin breadboard üzerinde ilk LED devresini kurmasından, ultrasonik sensörle mesafe ölçen mini bir radar sistemi yapmasına kadar 24 farklı adım adım projeyi destekler.</p>
-                <p class="text-muted">Lehim gerektirmeyen jumper kabloları ve vidasız modülleri sayesinde 10 yaş ve üzeri tüm öğrenciler için tamamen güvenli ve ergonomiktir.</p>
-              </div>
-
-              <!-- Tab 2: Teknik Özellikler Tablosu -->
-              <div class="tab-pane fade" id="specs" role="tabpanel">
-                <table class="table table-bordered table-striped mb-0">
-                  <tbody>
-                    <tr>
-                      <th class="w-25">Mikrodenetleyici</th>
-                      <td>Arduino Uno R3 Uyumlu (CH340 Sürücülü ATmega328P)</td>
-                    </tr>
-                    <tr>
-                      <th>Çalışma Gerilimi</th>
-                      <td>5V DC (USB veya 9V Harici Pil Jakı ile)</td>
-                    </tr>
-                    <tr>
-                      <th>Giriş / Çıkış Pinleri</th>
-                      <td>14 Dijital Pin (6 PWM Destekli), 6 Analog Giriş</td>
-                    </tr>
-                    <tr>
-                      <th>Sensör Paketi</th>
-                      <td>HC-SR04 Mesafe, LDR Işık, DHT11 Sıcaklık/Nem, PIR Hareket, Ses Sensörü</td>
-                    </tr>
-                    <tr>
-                      <th>Ekran Modülü</th>
-                      <td>16x2 I2C Mavi Arkadan Aydınlatmalı Karakter LCD Ekran</td>
-                    </tr>
-                    <tr>
-                      <th>Kutu İçeriği</th>
-                      <td>830 Pin Breadboard, 65'li Jumper Seti, Direnç Paketi, LED Paketi, Buzzer, 9V Pil Klipsi</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <!-- Tab 3: Müfredat -->
-              <div class="tab-pane fade" id="curriculum" role="tabpanel">
-                <h5 class="font-weight-bold mb-3" style="color: var(--hr-navy);">12 Haftalık Temel Seviye Kursuna Dahil Dersler</h5>
-                <ul class="text-muted mb-0" style="line-height: 2;">
-                  <li><strong>Hafta 1-2:</strong> Algoritmaya Giriş, Değişkenler, Dijital Giriş/Çıkış (LED & Buton Kontrolü).</li>
-                  <li><strong>Hafta 3-4:</strong> Analog Sinyaller, PWM ile Hız/Parlaklık Ayarı, LDR ile Işık Takibi.</li>
-                  <li><strong>Hafta 5-6:</strong> Ultrasonik Mesafe Sensörü ve Akıllı Park Sensörü Projesi.</li>
-                  <li><strong>Hafta 7-8:</strong> I2C Haberleşme ve 16x2 LCD Ekrana Veri Yazdırma.</li>
-                  <li><strong>Hafta 9-10:</strong> Servo Motor Kontrolü ve Hareketli Radar Mekanizması.</li>
-                  <li><strong>Hafta 11-12:</strong> Final Projesi: Çok Fonksiyonlu Masaüstü Hava İstasyonu.</li>
-                </ul>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-        <!-- İlgili Ürünler (Önerilenler) -->
-        <div class="row mt-5">
-          <div class="col-12 mb-3">
-            <h4 class="font-weight-bold" style="color: var(--hr-navy);">Tamamlayıcı Donanımlar & Kitler</h4>
-            <div class="heading-border" style="margin-left: 0;"></div>
-          </div>
-
-          <!-- İlgili Kit 1 -->
-          <div class="col-md-3 col-sm-6 mb-3">
-            <div class="card h-100 border-0 shadow-sm text-center p-2">
-              <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=400&q=80" class="card-img-top rounded" style="height: 140px; object-fit: cover;" alt="Çizgi İzleyen">
-              <div class="card-body p-2">
-                <h6 class="font-weight-bold mb-1" style="color: var(--hr-navy);">Otonom Çizgi İzleyen</h6>
-                <span class="font-weight-bold text-orange">1.250 ₺</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- İlgili Kit 2 -->
-          <div class="col-md-3 col-sm-6 mb-3">
-            <div class="card h-100 border-0 shadow-sm text-center p-2">
-              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=80" class="card-img-top rounded" style="height: 140px; object-fit: cover;" alt="ESP32 IoT">
-              <div class="card-body p-2">
-                <h6 class="font-weight-bold mb-1" style="color: var(--hr-navy);">ESP32 IoT Kiti</h6>
-                <span class="font-weight-bold text-orange">1.100 ₺</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- İlgili Kit 3 -->
-          <div class="col-md-3 col-sm-6 mb-3">
-            <div class="card h-100 border-0 shadow-sm text-center p-2">
-              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80" class="card-img-top rounded" style="height: 140px; object-fit: cover;" alt="Sensör Kutusu">
-              <div class="card-body p-2">
-                <h6 class="font-weight-bold mb-1" style="color: var(--hr-navy);">37 Parça Sensör Kutusu</h6>
-                <span class="font-weight-bold text-orange">590 ₺</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- İlgili Kit 4 -->
-          <div class="col-md-3 col-sm-6 mb-3">
-            <div class="card h-100 border-0 shadow-sm text-center p-2">
-              <img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=400&q=80" class="card-img-top rounded" style="height: 140px; object-fit: cover;" alt="Robot Kol">
-              <div class="card-body p-2">
-                <h6 class="font-weight-bold mb-1" style="color: var(--hr-navy);">4 Eksenli Robot Kol</h6>
-                <span class="font-weight-bold text-orange">1.650 ₺</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!--====================================================
-                          FOOTER
-    ======================================================--> 
-    <footer> 
-        <div id="footer-s1" class="footer-s1">
-          <div class="footer">
-            <div class="container">
-              <div class="row">
-                <!-- Hakkında -->
-                <div class="col-md-3 col-sm-6">
-                  <h4 class="text-white font-weight-bold mb-3"><i class="fa fa-cogs text-cyan"></i> Hub<span class="text-cyan">Robotic</span></h4>
-                  <p class="text-white-50 small">Robotik eğitim merkezi, otonom araç laboratuvarı ve donanım kitleri mağazası.</p>
-                </div>
-
-                <!-- Hızlı Linkler -->
-                <div class="col-md-3 col-sm-6">
-                  <div class="heading-footer"><h2>Hızlı Erişim</h2></div>
-                  <ul class="list-unstyled link-list">
-                    <li><a href="about.html">Hakkımızda</a><i class="fa fa-angle-right"></i></li> 
-                    <li><a href="services.html">Atölyelerimiz</a><i class="fa fa-angle-right"></i></li> 
-                    <li><a href="shop.html">Kit Mağazası</a><i class="fa fa-angle-right"></i></li> 
-                    <li><a href="admin/chart.html">Sayılarla Merkezimiz</a><i class="fa fa-angle-right"></i></li> 
-                    <li><a href="contact.html">İletişim</a><i class="fa fa-angle-right"></i></li> 
-                  </ul>
-                </div>
-
-                <!-- Duyurular -->
-                <div class="col-md-3 col-sm-6">
-                  <div class="heading-footer"><h2>Son Bülten</h2></div>
-                  <ul class="list-unstyled thumb-list">
-                    <li>
-                      <div class="overflow-h">
-                        <a href="news-details.html">2026 Güz Dönemi Başvuruları</a>
-                        <small>Ekim 2026</small>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="overflow-h">
-                        <a href="news-details.html">TEKNOFEST Seçmeleri</a>
-                        <small>Ekim 2026</small>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-
-                <!-- İletişim Bilgileri -->
-                <div class="col-md-3 col-sm-6">
-                  <div class="heading-footer"><h2>İletişim</h2></div>
-                  <address class="address-details-f text-white-50 small">
-                    Kocaeli Üniversitesi Teknopark <br>
-                    Umuttepe / İzmit, Kocaeli <br>
-                    Telefon: +90 (262) 303 10 00 <br>
-                    E-posta: <a href="mailto:bilgi@hubrobotic.com" class="text-cyan">bilgi@hubrobotic.com</a>
-                  </address>  
-                  <ul class="list-inline social-icon-f top-data">
-                    <li><a href="#"><i class="fa top-social fa-facebook"></i></a></li>
-                    <li><a href="#"><i class="fa top-social fa-twitter"></i></a></li>
-                    <li><a href="#"><i class="fa top-social fa-linkedin"></i></a></li> 
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div> 
-        </div>
-
-        <div id="footer-bottom">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12 text-center">
-                        <div id="footer-copyrights">
-                            <p class="text-white-50 small mb-0">&copy; 2026 HubRobotic Akademi. Web Tasarımı Dersi Proje Ödevi. Tüm hakları saklıdır.</p>
+            <a class="navbar-brand" href="index.html" aria-label="HubRobotic ana sayfa"><i class="fa fa-cogs" aria-hidden="true"></i><span>HubRobotic</span></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#hrPrimaryNav" aria-controls="hrPrimaryNav" aria-expanded="false" aria-label="Menüyü aç veya kapat"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="hrPrimaryNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link "  href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="hrCorporateMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kurumsal</a>
+                        <div class="dropdown-menu" aria-labelledby="hrCorporateMenu">
+                            <a class="dropdown-item "  href="about.html">Hakkımızda</a>
+                            <a class="dropdown-item " href="about.html#mission-vision">Misyon &amp; Vizyon</a>
+                            <a class="dropdown-item " href="about.html#birimler">Birimlerimiz</a>
+                            <a class="dropdown-item "  href="team.html">Eğitmen Kadromuz</a>
+                            <a class="dropdown-item "  href="faq.html">SSS</a>
                         </div>
-                    </div> 
+                    </li>
+                    <li class="nav-item"><a class="nav-link "  href="services.html">Atölyeler &amp; Eğitimler</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="hrShopMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kit Mağazası</a>
+                        <div class="dropdown-menu" aria-labelledby="hrShopMenu">
+                            <a class="dropdown-item "  href="shop.html">Tüm Kitler</a>
+                            <a class="dropdown-item active" aria-current="page" href="single-product.html">Öne Çıkan Kit</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="hrMoreMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Daha Fazla</a>
+                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="hrMoreMenu">
+                            <a class="dropdown-item "  href="news-grid.html">Duyurular</a>
+                            <a class="dropdown-item "  href="project.html">Öğrenci Projeleri</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link "  href="contact.html">İletişim</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+    <!-- İçerik Alanı -->
+    <div class="container">
+
+        <!-- Ekmek Kırıntısı (Breadcrumb) -->
+        <div class="py-3">
+            <a href="shop.html" class="text-muted small"><i class="fa fa-arrow-left mr-1"></i> Donanım Mağazasına Dön</a>
+            <span class="text-muted small mx-2">/</span>
+            <span class="small font-weight-bold text-dark" id="breadTitle">Ürün İnceleme</span>
+        </div>
+
+        <div class="product-detail-box">
+            <div class="row">
+                <!-- Ürün Görseli -->
+                <div class="col-md-5">
+                    <div class="product-main-img">
+                        <img id="detailImg" src="" alt="Ürün Görseli" onerror="this.src='https://placehold.co/400x300/0B1F3A/FFFFFF?text=Donanım+Kiti'">
+                    </div>
+                </div>
+
+                <!-- Ürün Açıklaması & Teknik Tablo -->
+                <div class="col-md-7">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="badge badge-light border text-info font-weight-bold" id="detailCategory">Kategori</span>
+                        <span class="small text-muted font-weight-bold" style="font-family: Consolas, monospace;" id="detailCode">KOD</span>
+                    </div>
+
+                    <h3 class="font-weight-bold mb-2" style="color: var(--hr-navy);" id="detailTitle">Yükleniyor...</h3>
+                    <p class="text-muted small mb-3" id="detailDesc"></p>
+
+                    <div class="price-badge mb-3" id="detailPrice">0 ₺</div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <input type="number" id="detailQty" class="form-control mr-2 text-center" value="1" min="1" max="10" style="width: 70px;">
+                        <button class="btn-add-main" id="btnAddToCartDetail">
+                            <i class="fa fa-cart-plus mr-1"></i> Sepete Ekle
+                        </button>
+                    </div>
+
+                    <!-- Teknik Şartname Tablosu -->
+                    <h6 class="font-weight-bold text-uppercase border-bottom pb-2 small text-muted">Teknik Özellikler & Müfredat Uyumu</h6>
+                    <table class="table tech-spec-table">
+                        <tbody>
+                            <tr>
+                                <td class="spec-title">Müfredat Uyumu</td>
+                                <td id="specCurriculum">HubRobotic Akademi Laboratuvar Programı</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-title">Yarışma Kategorisi</td>
+                                <td id="specCompetition">TEKNOFEST & TÜBİTAK Proje Desteği</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-title">Besleme Voltajı</td>
+                                <td id="specPower">5V - 12V DC Giriş Korumalı</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-title">Garanti & Destek</td>
+                                <td>1 Yıl Laboratuvar Birebir Değişim Garantisi</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
-        <a href="#page-top" id="back-to-top" class="btn btn-sm btn-green btn-back-to-top smooth-scrolls" title="Yukarı Çık" role="button">
-            <i class="fa fa-angle-up"></i>
-        </a>
-    </footer>
 
-    <!-- Global JavaScript -->
-    <script src="js/jquery/jquery.min.js"></script>
-    <script src="js/popper/popper.min.js"></script>
-    <script src="js/bootstrap/bootstrap.min.js"></script>
-    <script src="js/wow/wow.min.js"></script>
-    <script src="js/owl-carousel/owl.carousel.min.js"></script>
-    <script src="js/jquery-easing/jquery.easing.min.js"></script> 
-    <script src="js/custom.js"></script> 
-  </body>
+    </div>
+
+    <!-- Sepet Bildirim Kutusu -->
+    <div id="cartToast">
+        <i class="fa fa-check-circle text-info mr-2"></i> <span id="toastMsg">Ürün sepete eklendi.</span>
+    </div>
+
+   <script src="js/jquery/jquery.min.js"></script>
+   <script src="js/popper/popper.min.js"></script>
+   <script src="js/bootstrap/bootstrap.min.js"></script>
+    <script>
+        const defaultCatalog = [
+            { id: 1, code: "KIT-101", categoryName: "Mikrodenetleyici Seti", title: "Arduino Geliştirici Kiti V2", desc: "R3 SMD klon kart, breadboard, 40 pin jumper kablolar, sensör paketi ve eğitim müfredatı kitapçığı.", price: "850 ₺", img: "img/shop/arduino-gelistirici-kiti-v2.jpg", curriculum: "HR-101 Temel Robotik Kodlama", competition: "Ortaöğretim & Üniversite Başlangıç", power: "5V USB / 7-12V DC Jack" },
+            { id: 2, code: "ROB-204", categoryName: "Mobil Robotik Platformu", title: "QTR-8A Sensörlü Çizgi Takip Robotu", desc: "PID kontrollü sürüş mimarisi, yüksek devirli mikro redüktörlü motorlar, TB6612FNG sürücü ve karbonfiber şasi.", price: "2.450 ₺", img: "img/shop/qtr-8a-cizgi-takip-robotu.jpg", curriculum: "HR-204 Otonom Çizgi Takip & PID", competition: "TEKNOFEST Robotik Yarışmaları", power: "7.4V - 11.1V 2S/3S LiPo" },
+            { id: 3, code: "IOT-302", categoryName: "IoT & Telemetri İstasyonu", title: "ESP32 NodeMCU Sensör İstasyonu", desc: "Wi-Fi & Bluetooth 4.2 BLE desteği, DHT22 ısı/nem, MQ-135 hava kalitesi ve 0.96 inç OLED ekran dahil telemetri seti.", price: "1.150 ₺", img: "img/shop/esp32-nodemcu-sensor-istasyonu.jpg", curriculum: "HR-302 ESP32 IoT & Bulut Ağları", competition: "TÜBİTAK 2209 Akıllı Çevre Projeleri", power: "3.3V / 5V Micro-USB" },
+            { id: 4, code: "EMB-401", categoryName: "Gömülü Sistemler & AI", title: "Raspberry Pi 4 Görüntü İşleme Paketi", desc: "Raspberry Pi 4 4GB, 5MP gece görüşlü kamera modülü, 32GB Class 10 SanDisk hafıza kartı ve alüminyum soğutucu kasa.", price: "4.850 ₺", img: "img/shop/raspberry-pi-4-vision-kit.jpg", curriculum: "HR-401 Gömülü Görüntü İşleme", competition: "TEKNOFEST Yapay Zekâ & Ulaşım", power: "5V 3A Type-C Güç Girişi" },
+            { id: 5, code: "UAV-501", categoryName: "Otonom Havacılık Sistemleri", title: "STM32 Pixhawk Otonom Drone Kiti", desc: "TEKNOFEST İHA uyumlu otonom uçuş kontrol kartı, M8N yüksek hassasiyetli GPS telemetri modülü ve güç dağıtım kartı.", price: "7.200 ₺", img: "img/shop/pixhawk-autonomous-drone-kit.jpg", curriculum: "HR-501 Otonom Uçuş Sistemleri", competition: "TEKNOFEST Uluslararası İHA Yarışması", power: "11.1V - 22.2V 3S-6S LiPo" },
+            { id: 6, code: "ARM-205", categoryName: "Manipülatör & Kinematik", title: "4 Eksenli Metal Servo Robot Kol", desc: "Ters kinematik hesaplamalarına uygun tam metal mafsal gövdesi, 4 adet metal dişli MG996R servo ve analog joystick kontrol kartı.", price: "3.600 ₺", img: "img/shop/shop-item-5.jpg", curriculum: "HR-205 Robotik Manipülatörler", competition: "Endüstriyel Otomasyon Projeleri", power: "5V - 6V 4A Harici Servo Besleme" }
+        ];
+
+        function getCatalog() {
+            var stored = localStorage.getItem('hubrobotic_catalog');
+            if (!stored) {
+                localStorage.setItem('hubrobotic_catalog', JSON.stringify(defaultCatalog));
+                return defaultCatalog;
+            }
+            try {
+                var products = JSON.parse(stored);
+                if (!Array.isArray(products)) return defaultCatalog;
+                var featuredImages = {
+                    '1': 'img/shop/arduino-gelistirici-kiti-v2.jpg',
+                    '2': 'img/shop/qtr-8a-cizgi-takip-robotu.jpg',
+                    '3': 'img/shop/esp32-nodemcu-sensor-istasyonu.jpg',
+                    '4': 'img/shop/raspberry-pi-4-vision-kit.jpg',
+                    '5': 'img/shop/pixhawk-autonomous-drone-kit.jpg'
+                };
+                var imagesChanged = false;
+                products.forEach(function (product) {
+                    var title = String(product && product.title || '').toLocaleLowerCase('tr-TR');
+                    var code = String(product && product.code || '').toUpperCase();
+                    var image = product && featuredImages[String(product.id)];
+                    if (title.includes('lidar') || title.includes('slam navigasyon') || code.includes('SLAM')) image = 'img/shop/lidar-ros-slam-kit.webp';
+                    else if (title.includes('raspberry pi 4') || code === 'EMB-401') image = 'img/shop/raspberry-pi-4-vision-kit.jpg';
+                    else if (title.includes('pixhawk') || title.includes('otonom drone') || code === 'UAV-501') image = 'img/shop/pixhawk-autonomous-drone-kit.jpg';
+                    if (image && product.img !== image) {
+                        product.img = image;
+                        imagesChanged = true;
+                    }
+                });
+                if (imagesChanged) localStorage.setItem('hubrobotic_catalog', JSON.stringify(products));
+                return products;
+            } catch(e) { return defaultCatalog; }
+        }
+
+        // 1. Önce URL'den ID'yi oku, yoksa hafızadaki son tıklanan ID'yi oku
+        var urlParams = new URLSearchParams(window.location.search);
+        var targetId = urlParams.get('id') || localStorage.getItem('hubrobotic_selected_product_id');
+
+        var catalog = getCatalog();
+        var currentProduct = null;
+
+        if (targetId) {
+            currentProduct = catalog.find(p => String(p.id).trim() === String(targetId).trim());
+        }
+
+        if (!currentProduct) {
+            currentProduct = catalog[0];
+        }
+
+        // Bilgileri Ekrana Bas
+        $('#detailTitle, #breadTitle').text(currentProduct.title);
+        $('#detailCategory').text(currentProduct.categoryName || 'Robotik Donanım');
+        $('#detailCode').text(currentProduct.code || 'KIT');
+        $('#detailDesc').text(currentProduct.desc || 'Laboratuvar ve AR-GE geliştirici kiti.');
+        $('#detailPrice').text(currentProduct.price);
+        $('#detailImg').attr('src', currentProduct.img || 'img/shop/shop-item-1.jpg');
+
+        $('#specCurriculum').text(currentProduct.curriculum || 'HubRobotic Laboratuvar Müfredatı');
+        $('#specCompetition').text(currentProduct.competition || 'TEKNOFEST & TÜBİTAK Proje Desteği');
+        $('#specPower').text(currentProduct.power || '5V - 12V DC Regüleli Giriş');
+
+        function updateCartBadge() {
+            var cart = JSON.parse(localStorage.getItem('hubrobotic_cart') || '[]');
+            var total = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+            $('#cartHeaderCount').text(total);
+        }
+
+        $('#btnAddToCartDetail').on('click', function() {
+            var qty = parseInt($('#detailQty').val()) || 1;
+            var cart = JSON.parse(localStorage.getItem('hubrobotic_cart') || '[]');
+            var exist = cart.find(item => String(item.id) === String(currentProduct.id));
+
+            if (exist) {
+                exist.qty = (exist.qty || 1) + qty;
+            } else {
+                cart.push({
+                    id: currentProduct.id,
+                    code: currentProduct.code,
+                    title: currentProduct.title,
+                    price: currentProduct.price,
+                    img: currentProduct.img || 'img/shop/shop-item-1.jpg',
+                    qty: qty
+                });
+            }
+
+            localStorage.setItem('hubrobotic_cart', JSON.stringify(cart));
+            updateCartBadge();
+
+            $('#toastMsg').text(qty + ' adet ' + currentProduct.title + ' sepete eklendi.');
+            $('#cartToast').stop().fadeIn(200).delay(1800).fadeOut(200);
+        });
+
+        $(document).ready(function() {
+            updateCartBadge();
+        });
+    </script>
+    <script src="js/theme.js"></script>
+<footer class="hr-site-footer py-5" style="background:#0B1F3A;color:#f8fafc;border-top:3px solid #00B8D9;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="font-weight-bold mb-3"><i class="fa fa-cogs" style="color:#00B8D9" aria-hidden="true"></i> Hub<span style="color:#00B8D9">Robotic</span></h5>
+                <p class="small mb-0" style="color:#cbd5e1;line-height:1.7">Robotik eğitimi, otonom sistemler ve donanım geliştirme çalışmaları için öğrenci odaklı laboratuvar projesi.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h6 class="font-weight-bold text-uppercase small mb-3" style="color:#67e8f9">Hızlı Erişim</h6>
+                <ul class="list-unstyled small mb-0">
+                    <li class="mb-2"><a href="about.html" style="color:#e2e8f0">Hakkımızda</a></li>
+                    <li class="mb-2"><a href="services.html" style="color:#e2e8f0">Atölyeler &amp; Eğitimler</a></li>
+                    <li class="mb-2"><a href="shop.html" style="color:#e2e8f0">Kit Mağazası</a></li>
+                    <li class="mb-2"><a href="news-grid.html" style="color:#e2e8f0">Duyurular</a></li>
+                    <li><a href="contact.html" style="color:#e2e8f0">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h6 class="font-weight-bold text-uppercase small mb-3" style="color:#67e8f9">Konum &amp; İletişim</h6>
+                <address class="small mb-3" style="color:#cbd5e1;line-height:1.7">KOÜ Teknopark (proje konumu)<br>Umuttepe / Kocaeli<br>Telefon: <a href="tel:+902623031000" style="color:#67e8f9">+90 (262) 303 10 00</a><br>Site: <a href="index.html" style="color:#67e8f9">HubRobotic</a><br>Örnek e-posta: <a href="mailto:bilgi@hubrobotic.com" style="color:#67e8f9">bilgi@hubrobotic.com</a></address>
+                <div class="d-flex" style="gap:14px">
+                    <a href="https://www.youtube.com/c/kocaeli%C3%BCniversitesi" target="_blank" rel="noopener noreferrer" aria-label="Kocaeli Üniversitesi YouTube" style="color:#67e8f9"><i class="fa fa-youtube" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/school/kocaeli-university/" target="_blank" rel="noopener noreferrer" aria-label="Kocaeli Üniversitesi LinkedIn" style="color:#67e8f9"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/kou92official/" target="_blank" rel="noopener noreferrer" aria-label="Kocaeli Üniversitesi Instagram" style="color:#67e8f9"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-top pt-3 mt-2 text-center small" style="border-color:#334155!important;color:#cbd5e1">
+            <div>Web Tasarımı: Meryem Demir · 241307039</div>
+            <div class="mt-1">&copy; 2026 HubRobotic · Web Tasarımı ve Programlama Dersi Projesi</div>
+        </div>
+    </div>
+</footer>
+</body>
 
 </html>

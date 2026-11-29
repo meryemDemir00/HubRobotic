@@ -1,74 +1,466 @@
-/* HubRobotic Marka Kimliği */
+/* ========================================================
+   HUBROBOTIC ORTAK TEMA, FONT VE NAVBAR STANDARDI
+======================================================== */
+@import url('https://fonts.googleapis.com/css?family=Roboto+Condensed:300,400,700&display=swap');
+
 :root {
     --hr-navy: #0B1F3A;
     --hr-cyan: #00B8D9;
     --hr-orange: #C2410C;
-    --hr-bg-light: #F4F7FB;
-    --hr-text: #1B2430;
+
+    /* Açık Mod Değişkenleri */
+    --bg-body: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #cbd5e1;
+    --nav-link-color: #1e293b;
+    --nav-link-hover: #00B8D9;
+}
+
+/* Karanlık Mod Değişkenleri */
+body.dark-mode {
+    --bg-body: #0b1324 !important;
+    --bg-surface: #111c35 !important;
+    --bg-card: #182645 !important;
+    --text-main: #f8fafc !important;
+    --text-muted: #94a3b8 !important;
+    --border-color: #263859 !important;
+    --nav-link-color: #e2e8f0 !important;
+    --nav-link-hover: #38bdf8 !important;
 }
 
 body {
-    background-color: var(--hr-bg-light) !important;
-    color: var(--hr-text) !important;
+    font-family: 'Roboto Condensed', sans-serif !important;
+    background-color: var(--bg-body) !important;
+    color: var(--text-main) !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Şablon Butonlarını Renk Paletimize Çekme */
-.btn-general.btn-green,
-.btn-hub-orange {
-    background-color: var(--hr-orange) !important;
-    border-color: var(--hr-orange) !important;
-    color: #ffffff !important;
-    font-weight: 600 !important;
-    border-radius: 4px;
-    transition: all 0.3s ease;
-}
-
-.btn-general.btn-green:hover,
-.btn-hub-orange:hover {
-    background-color: #9a3412 !important;
-    border-color: #9a3412 !important;
-    color: #ffffff !important;
-}
-
-.btn-general.btn-white {
-    background-color: transparent !important;
-    border: 2px solid var(--hr-cyan) !important;
-    color: #ffffff !important;
-}
-
-.btn-general.btn-white:hover {
-    background-color: var(--hr-cyan) !important;
-    color: #0B1F3A !important;
-}
-
-/* Çizgiler ve Vurgular */
-.heading-border,
-.heading-border-light {
-    background: var(--hr-cyan) !important;
-}
-
-/* Navbar ve Topbar */
+/* 1. ÜST BAR & KONUM YAZISI DÜZELTMESİ (HER İKİ MODDA DA NET BEYAZ/AÇIK GRİ) */
+.topmenu,
 .top-menubar {
     background-color: #061120 !important;
+    padding: 8px 0 !important;
+    border-bottom: 1px solid #1a2a40 !important;
+    font-size: 13px !important;
 }
 
-nav.navbar#mainNav {
-    background-color: #ffffff !important;
-    border-bottom: 2px solid rgba(0, 184, 217, 0.2);
+.topmenu span,
+.topmenu span.text-white-50,
+.topmenu .top-contacts li,
+.topmenu div {
+    color: #cbd5e1 !important; /* Koyu lacivertte net okunan aydınlık renk */
+    font-weight: 500 !important;
 }
 
-/* Kartlar ve İkonlar */
-.text-cyan { color: var(--hr-cyan) !important; }
-.text-orange { color: var(--hr-orange) !important; }
-.bg-navy { background-color: var(--hr-navy) !important; color: #fff !important; }
+.topmenu i.fa-map-marker {
+    color: var(--hr-cyan) !important;
+}
 
-/* Şablondaki renk bloklarını marka renklerimizle değiştirme */
-.bg-starship { background-color: #0B1F3A !important; }
-.bg-chathams { background-color: #122B4E !important; }
-.bg-matisse { background-color: #004D61 !important; }
+.topmenu a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+.topmenu a:hover {
+    color: var(--hr-cyan) !important;
+}
 
-/* Footer */
-#footer-s1, #footer-bottom {
-    background-color: #061120 !important;
-    border-top: 1px solid rgba(0, 184, 217, 0.2);
+/* Tema Değiştirme Butonu */
+.theme-toggle-btn {
+    background: transparent !important;
+    border: 1px solid #475569 !important;
+    color: #f8fafc !important;
+    padding: 4px 10px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.2s !important;
+}
+.theme-toggle-btn:hover {
+    background: #1e293b !important;
+    color: #ffffff !important;
+}
+
+/* Navbar Düzeni ve Hizalama */
+.navbar-custom,
+nav.navbar {
+    background-color: var(--bg-surface) !important;
+    border-bottom: 2px solid var(--hr-cyan) !important;
+    padding: 0 !important;
+    min-height: 65px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.navbar-brand {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--text-main) !important;
+    padding: 15px 0 !important;
+    margin-right: 25px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.navbar-nav {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+}
+
+.navbar-nav .nav-item {
+    margin: 0 4px !important;
+}
+
+.navbar-nav .nav-link {
+    color: var(--nav-link-color) !important;
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    text-transform: uppercase !important;
+    padding: 20px 10px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    display: block !important;
+    background: transparent !important;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--nav-link-hover) !important;
+}
+
+/* Keep the navigation typography identical across every public page. */
+body .navbar-nav .nav-link,
+body .navbar-custom .navbar-nav .nav-link {
+    font-family: 'Roboto Condensed', sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.2 !important;
+    text-transform: uppercase !important;
+}
+
+.theme-toggle-item {
+    margin-left: 8px;
+}
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+/* Shared site header used by every public page. */
+.hr-site-header { position: relative; z-index: 1050; }
+.hr-topbar .hr-topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 43px;
+}
+.hr-topbar .hr-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #cbd5e1 !important;
+    white-space: nowrap;
+}
+.hr-topbar .hr-location i { color: var(--hr-cyan); }
+.hr-topbar .hr-top-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    white-space: nowrap;
+}
+.hr-topbar .hr-cart-link,
+.hr-topbar .hr-admin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #f8fafc !important;
+    white-space: nowrap;
+}
+.hr-topbar .hr-cart-link i { color: var(--hr-cyan); }
+.hr-topbar #cartHeaderCount {
+    display: inline-block;
+    min-width: 1.35em;
+    text-align: center;
+    color: #fff;
+}
+.hr-navbar {
+    width: 100%;
+    padding: 0 !important;
+}
+.hr-navbar .container { min-height: 65px; }
+.hr-navbar .navbar-brand {
+    flex: 0 0 auto;
+    gap: 7px;
+    font-family: 'Roboto Condensed', sans-serif !important;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.hr-navbar .navbar-brand .fa { color: var(--hr-cyan); }
+.hr-navbar .navbar-collapse { justify-content: flex-end; }
+.hr-navbar .navbar-nav {
+    flex-wrap: nowrap !important;
+    gap: 2px;
+    white-space: nowrap;
+}
+.hr-navbar .navbar-nav .nav-item { flex: 0 0 auto; }
+.hr-navbar .navbar-nav .nav-link,
+.hr-navbar .dropdown-menu .dropdown-item {
+    font-family: 'Roboto Condensed', sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+.hr-navbar .dropdown-menu {
+    z-index: 1060;
+    margin-top: 0;
+}
+.hr-navbar .dropdown-item.active,
+.hr-navbar .dropdown-item:active {
+    background-color: var(--hr-cyan) !important;
+    color: #082032 !important;
+}
+body.dark-mode .hr-navbar .dropdown-menu {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .hr-navbar .dropdown-item {
+    color: var(--text-main) !important;
+}
+body.dark-mode .hr-navbar .dropdown-item:hover,
+body.dark-mode .hr-navbar .dropdown-item:focus {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-main) !important;
+}
+
+@media (max-width: 1199.98px) {
+    .hr-navbar .navbar-collapse { flex-basis: 100%; }
+    .hr-navbar .navbar-nav {
+        align-items: stretch !important;
+        gap: 0;
+        padding: 4px 0 10px;
+    }
+    .hr-navbar .navbar-nav .nav-link { padding: 10px 12px !important; }
+    .hr-navbar .dropdown-menu { margin: 0 12px 8px; }
+}
+@media (max-width: 767.98px) {
+    .hr-topbar .hr-topbar__inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+    .hr-topbar .hr-location { white-space: normal; }
+    .hr-topbar .hr-top-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 11px;
+    }
+    .hr-topbar .theme-toggle-btn { padding: 4px 7px !important; font-size: 11px !important; }
+}
+
+/* 2. KARANLIK MODDA SAYFANIN VE KARTLARIN SİMSİYAH/LACİVERT OLMASINI SAĞLAYAN KURALLAR */
+body.dark-mode section,
+body.dark-mode .container-fluid,
+body.dark-mode .themed-surface {
+    background-color: var(--bg-body) !important;
+}
+
+body.dark-mode .product-item,
+body.dark-mode .card,
+body.dark-mode .themed-card,
+body.dark-mode .stat-box,
+body.dark-mode .partner-logo-item,
+body.dark-mode .contact-box,
+body.dark-mode .product-detail-box,
+body.dark-mode .cart-card,
+body.dark-mode .summary-card {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+body.dark-mode .product-thumb {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode .product-title,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: var(--text-main) !important;
+}
+
+body.dark-mode .product-desc,
+body.dark-mode p,
+body.dark-mode .text-muted {
+    color: var(--text-muted) !important;
+}
+
+body.dark-mode .text-dark,
+body.dark-mode .text-body,
+body.dark-mode label {
+    color: var(--text-main) !important;
+}
+
+body.dark-mode .bg-light {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode .btn-link {
+    color: #67e8f9 !important;
+}
+
+body.dark-mode .price-badge,
+body.dark-mode .product-price {
+    color: #FDBA74 !important;
+}
+
+body.dark-mode .btn-add-cart {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+body.dark-mode table,
+body.dark-mode th,
+body.dark-mode td {
+    color: var(--text-main) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode .tech-spec-table td.spec-title {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-muted) !important;
+}
+
+body.dark-mode .tech-spec-table td:not(.spec-title) {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+}
+
+body.dark-mode .btn-filter {
+    border-color: var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+body.dark-mode .btn-filter.active {
+    background-color: var(--hr-cyan) !important;
+    border-color: var(--hr-cyan) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .navbar-custom,
+body.dark-mode nav.navbar {
+    background-color: var(--bg-surface) !important;
+}
+
+body.dark-mode .navbar-toggler {
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode .form-control,
+body.dark-mode .custom-select {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: var(--text-muted);
+}
+
+body.dark-mode .dropdown-menu,
+body.dark-mode .modal-content,
+body.dark-mode .list-group-item {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+body.dark-mode .dropdown-item {
+    color: var(--text-main);
+}
+
+body.dark-mode .dropdown-item:hover,
+body.dark-mode .dropdown-item:focus {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+}
+
+.module-comparison-wrap {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.module-comparison-wrap .table {
+    color: var(--text-main);
+}
+
+.module-comparison-wrap .table thead,
+.module-comparison-wrap .table thead th {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.dark-mode .module-comparison-wrap,
+body.dark-mode .module-comparison-wrap .table {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+}
+
+body.dark-mode .module-comparison-wrap .table thead,
+body.dark-mode .module-comparison-wrap .table thead th {
+    background-color: var(--hr-navy) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .module-comparison-wrap .table tbody tr,
+body.dark-mode .module-comparison-wrap .table tbody td {
+    background-color: transparent !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode .module-comparison-wrap .table tbody tr:hover {
+    background-color: var(--bg-surface) !important;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-nav .nav-item {
+        margin: 0 !important;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 10px 12px !important;
+    }
+
+    .theme-toggle-item {
+        margin: 6px 0;
+    }
 }

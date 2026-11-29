@@ -5,401 +5,695 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Laboratuvar & Eğitim İstatistikleri | HubRobotic</title>
+    <title>Laboratuvar & Envanter Denetim Konsolu | HubRobotic</title>
 
     <link rel="shortcut icon" href="../img/favicon.ico">
-    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,400,700" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../font-awesome-4.7.0/css/font-awesome.min.css">
 
     <style>
+        :root {
+            --c-navy: #0B1F3A;
+            --c-cyan: #00B8D9;
+            --c-orange: #C2410C;
+            --c-border: #cbd5e1;
+            --c-bg: #f4f6f8;
+            --c-text: #0f172a;
+            --c-muted: #475569;
+        }
+
         body {
-            background-color: #f7f9fa;
-            color: #1b2430;
-            font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 14px;
-        }
-
-        /* Üst Panel & Navigasyon */
-        .top-bar-sub {
-            background-color: #061120;
-            border-bottom: 1px solid #1a2a40;
-            padding: 8px 0;
-            font-size: 12px;
-            color: #8da2bb;
-        }
-
-        .main-header {
-            background-color: #0b1f3a;
-            border-bottom: 2px solid #00b8d9;
-            padding: 16px 0;
-        }
-
-        .brand-title {
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 20px;
-            letter-spacing: 0.5px;
-            text-decoration: none;
-        }
-
-        .brand-title:hover {
-            color: #ffffff;
-            text-decoration: none;
-        }
-
-        /* Filtre / Tarih Barı */
-        .filter-strip {
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 14px 0;
-            margin-bottom: 25px;
-        }
-
-        /* Kart ve Tablo Blokları */
-        .panel-block {
-            background: #ffffff;
-            border: 1px solid #e1e7ec;
-            border-radius: 4px;
-            margin-bottom: 25px;
-        }
-
-        .panel-header {
-            padding: 14px 20px;
-            border-bottom: 1px solid #eef2f5;
-            background: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .panel-header h6 {
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.45;
             margin: 0;
+            padding: 0;
+        }
+
+        .sys-header {
+            background-color: var(--c-navy);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-bottom: 2px solid var(--c-cyan);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sys-brand {
             font-weight: 700;
             font-size: 15px;
-            color: #0b1f3a;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        .sys-brand:hover {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .sys-nav-links a {
+            color: #cbd5e1;
+            font-size: 12px;
+            margin-left: 12px;
+            text-decoration: none;
+        }
+        .sys-nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .workspace-toolbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--c-border);
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-tabs-console {
+            border-bottom: 1px solid var(--c-border);
+            margin-bottom: 16px;
+            background: #ffffff;
+            padding: 0 16px;
+        }
+        .nav-tabs-console .nav-link {
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--c-muted);
+            font-weight: 600;
+            font-size: 13px;
+            padding: 10px 16px;
+            border-radius: 0;
+        }
+        .nav-tabs-console .nav-link.active {
+            color: var(--c-navy);
+            border-bottom-color: var(--c-cyan);
+            background: transparent;
+        }
+
+        .data-panel {
+            background: #ffffff;
+            border: 1px solid var(--c-border);
+            border-radius: 2px;
+            margin-bottom: 16px;
+        }
+
+        .metric-cell {
+            padding: 12px 16px;
+            border-right: 1px solid var(--c-border);
+        }
+        .metric-cell:last-child {
+            border-right: none;
+        }
+        .metric-title {
+            font-size: 11px;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--c-muted);
+            letter-spacing: 0.4px;
+        }
+        .metric-val {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--c-navy);
+            margin: 2px 0;
+            font-family: Consolas, monospace;
+        }
+        .metric-sub {
+            font-size: 11.5px;
+            color: #64748b;
+        }
+
+        .panel-heading {
+            padding: 9px 14px;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--c-border);
+            font-weight: 700;
+            font-size: 12.5px;
+            color: var(--c-navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .panel-body {
-            padding: 20px;
+            padding: 14px;
+            position: relative;
         }
 
-        /* Özet Metrik Kutuları */
-        .metric-tile {
-            background: #ffffff;
-            border: 1px solid #e1e7ec;
-            border-radius: 4px;
-            padding: 18px 20px;
-            margin-bottom: 20px;
-            border-top: 3px solid #0b1f3a;
-        }
-
-        .metric-tile.cyan-border {
-            border-top-color: #00b8d9;
-        }
-
-        .metric-tile.orange-border {
-            border-top-color: #c2410c;
-        }
-
-        .metric-label {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #64748b;
-            margin-bottom: 6px;
-            letter-spacing: 0.5px;
-        }
-
-        .metric-value {
-            font-size: 26px;
-            font-weight: 700;
-            color: #0b1f3a;
-            line-height: 1.1;
-        }
-
-        .metric-diff {
-            font-size: 12px;
-            margin-top: 8px;
-            color: #475569;
-        }
-
-        /* Rapor Tablosu */
-        .table-data {
-            font-size: 13px;
+        .admin-table {
+            width: 100%;
             margin-bottom: 0;
+            border-collapse: collapse;
         }
-
-        .table-data thead th {
-            background-color: #f1f5f9;
+        .admin-table th {
+            background: #f1f5f9;
             color: #334155;
-            border-bottom: 1px solid #cbd5e1;
-            font-weight: 700;
-            padding: 10px 14px;
+            font-weight: 600;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--c-border);
             border-top: none;
         }
-
-        .table-data td {
-            padding: 12px 14px;
+        .admin-table td {
+            padding: 8px 12px;
             vertical-align: middle;
-            border-top: 1px solid #eef2f6;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 12.5px;
+        }
+        .admin-table tbody tr:hover {
+            background-color: #f8fafc;
         }
 
-        .badge-status {
-            padding: 4px 8px;
-            font-weight: 600;
+        .tech-tag {
+            display: inline-block;
+            font-size: 10.5px;
+            padding: 2px 6px;
             border-radius: 2px;
-            font-size: 11px;
+            font-weight: 600;
+            font-family: Consolas, monospace;
         }
-
-        .badge-active {
+        .tag-active {
             background-color: #e0f2fe;
             color: #0369a1;
+            border: 1px solid #bae6fd;
         }
-
-        .badge-completed {
+        .tag-done {
             background-color: #f1f5f9;
             color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-tbl-action {
+            padding: 2px 7px;
+            font-size: 11.5px;
+            border: 1px solid var(--c-border);
+            border-radius: 2px;
+            background: #ffffff;
+            color: var(--c-muted);
+            cursor: pointer;
+        }
+        .btn-tbl-action:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        .btn-tbl-delete {
+            color: #b91c1c;
+            border-color: #fecaca;
+        }
+        .btn-tbl-delete:hover {
+            background: #b91c1c;
+            color: #ffffff;
+            border-color: #b91c1c;
+        }
+
+        .form-control-compact {
+            height: 28px;
+            padding: 3px 8px;
+            font-size: 12px;
+            border: 1px solid var(--c-border);
+            border-radius: 2px;
+        }
+
+        /* Aktif buton stili */
+        .btn-period.active {
+            background-color: var(--c-navy) !important;
+            color: #ffffff !important;
+            border-color: var(--c-navy) !important;
+        }
+
+        .theme-toggle-btn {
+            background: transparent;
+            border: 1px solid #64748b;
+            border-radius: 3px;
+            color: #f8fafc;
+            cursor: pointer;
+            font-size: 11px;
+            padding: 4px 8px;
+        }
+
+        body.dark-mode {
+            --c-bg: #0b1523;
+            --c-text: #e2e8f0;
+            --c-muted: #a5b4c7;
+            --c-border: #334155;
+        }
+
+        body.dark-mode .workspace-toolbar,
+        body.dark-mode .nav-tabs-console,
+        body.dark-mode .data-panel,
+        body.dark-mode .panel-heading {
+            background: #111c2e;
+            color: var(--c-text);
+            border-color: var(--c-border);
+        }
+
+        body.dark-mode .nav-tabs-console .nav-link { color: #cbd5e1; }
+        body.dark-mode .nav-tabs-console .nav-link.active { color: #67e8f9; }
+        body.dark-mode .metric-title,
+        body.dark-mode .metric-sub,
+        body.dark-mode .text-muted,
+        body.dark-mode .form-text { color: #aebed1 !important; }
+        body.dark-mode .metric-val { color: #67e8f9; }
+        body.dark-mode .panel-heading span[style] { color: #aebed1 !important; }
+        body.dark-mode .admin-table .tag-active { background: #123b52; color: #bae6fd; border-color: #155e75; }
+        body.dark-mode .admin-table .tag-done { background: #26364b; color: #dbeafe; border-color: #475569; }
+        body.dark-mode .btn-tbl-action { background: #17243a; color: #dbeafe; border-color: #475569; }
+        body.dark-mode .btn-tbl-action:hover { background: #26364b; color: #fff; }
+        body.dark-mode .btn-period.active { background: #0e7490 !important; border-color: #22d3ee !important; color: #fff !important; }
+        body.dark-mode .modal-content { background: #111c2e; color: #e2e8f0; }
+        body.dark-mode .modal-header,
+        body.dark-mode .modal-footer { border-color: #334155; }
+        body.dark-mode .modal-footer.bg-light { background: #17243a !important; }
+        body.dark-mode .modal .custom-control-label { color: #e2e8f0; }
+        body.dark-mode .modal .form-control-file { color: #dbeafe; }
+
+        body.dark-mode .admin-table th {
+            background: #1b2a40;
+            color: var(--c-text);
+            border-color: var(--c-border);
+        }
+
+        body.dark-mode .admin-table td,
+        body.dark-mode .admin-table tbody tr:hover {
+            background: #111c2e;
+            color: var(--c-text);
+            border-color: var(--c-border);
+        }
+
+        body.dark-mode .form-control,
+        body.dark-mode .form-control-compact {
+            background: #17243a;
+            color: var(--c-text);
+            border-color: var(--c-border);
+        }
+
+        /* Sekmeler arası geçişte önceki panelin kısa süre görünmesini engelle. */
+        #adminTabContent > .tab-pane {
+            display: none;
+            opacity: 1;
+            transition: none;
+        }
+        #adminTabContent > .tab-pane.active {
+            display: block;
+            opacity: 1;
         }
     </style>
+    <script>
+        if (sessionStorage.getItem('hubrobotic_admin_session') !== 'demo-session') {
+            window.location.replace('index.html');
+        }
+    </script>
 </head>
 
 <body>
 
-    <!-- Küçük Bilgi Üst Barı -->
-    <div class="top-bar-sub">
-        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
-            <span>Kocaeli Üniversitesi Teknopark | HubRobotic Laboratuvar Veri Yönetim Sistemi</span>
-            <span>Sistem Saati: 2026-10-14 | v2.4</span>
-        </div>
-    </div>
-
-    <!-- Ana Panel Başlığı -->
-    <header class="main-header">
-        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
-            <a href="../index.html" class="brand-title">
-                <i class="fa fa-cogs" style="color: #00b8d9;"></i> HubRobotic <span style="font-size: 13px; font-weight: 400; color: #94a3b8; margin-left: 8px;">/ Akademik Göstergeler</span>
-            </a>
-            <div>
-                <a href="../index.html" class="btn btn-sm btn-outline-light mr-2">
-                    <i class="fa fa-arrow-left"></i> Siteye Dön
-                </a>
-                <a href="../shop.html" class="btn btn-sm btn-info" style="background-color: #00b8d9; border: none;">
-                    Kit Envanteri
-                </a>
-            </div>
+    <header class="sys-header">
+        <a href="../index.html" class="sys-brand">
+            HubRobotic <span style="font-weight: 400; color: #94a3b8; margin-left: 6px; font-size: 13px;">| Yönetim Konsolu</span>
+        </a>
+        <div class="sys-nav-links">
+            <span style="color: #64748b; font-size: 11.5px; margin-right: 12px;">Umuttepe Teknopark / İstasyon #01</span>
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn"><i class="fa theme-toggle-icon mr-1" aria-hidden="true"></i><span class="theme-toggle-label"></span></button>
+            <a href="../shop.html"><i class="fa fa-shopping-bag"></i> Mağaza Görünümü</a>
+            <a href="../index.html"><i class="fa fa-external-link"></i> Site Görünümü</a>
+            <a href="index.html?logout=1" style="color: #f87171;"><i class="fa fa-power-off"></i> Çıkış</a>
         </div>
     </header>
 
-    <!-- Dönem / Filtre Seçimi -->
-    <div class="filter-strip">
-        <div class="container-fluid px-4">
-            <div class="row align-items-center">
-                <div class="col-md-6 mb-2 mb-md-0">
-                    <h5 class="mb-0 font-weight-bold" style="color: #0b1f3a;">2026 Güz Dönemi Laboratuvar İstatistikleri</h5>
-                </div>
-                <div class="col-md-6 text-md-right">
-                    <div class="btn-group btn-group-sm" role="group">
-                        <button type="button" class="btn btn-secondary active" style="background: #0b1f3a;">Tüm Dönem</button>
-                        <button type="button" class="btn btn-outline-secondary">Son 30 Gün</button>
-                        <button type="button" class="btn btn-outline-secondary">Haftalık</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <ul class="nav nav-tabs nav-tabs-console" id="adminTabs" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active" id="tab-workshops-link" data-toggle="tab" href="#tab-workshops" role="tab">
+                <i class="fa fa-graduation-cap mr-1"></i> Laboratuvar & Müfredat Takibi
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="tab-inventory-link" data-toggle="tab" href="#tab-inventory" role="tab">
+                <i class="fa fa-cubes mr-1"></i> Donanım Kiti & Mağaza Envanteri
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="tab-announcements-link" data-toggle="tab" href="#tab-announcements" role="tab">
+                <i class="fa fa-bullhorn mr-1"></i> Duyuru & İçerik Yönetimi
+            </a>
+        </li>
+    </ul>
 
-    <!-- Gösterge Kartları & Grafikler -->
-    <div class="container-fluid px-4">
+    <div class="tab-content" id="adminTabContent">
 
-        <!-- 4 Temel Metrik -->
-        <div class="row">
-            <div class="col-xl-3 col-sm-6">
-                <div class="metric-tile">
-                    <div class="metric-label">Toplam Kayıtlı Öğrenci</div>
-                    <div class="metric-value">1,248</div>
-                    <div class="metric-diff text-muted">Aktif atölye grupları dahil</div>
+        <!-- SEKME 1: ATÖLYE & LABORATUVAR TAKİBİ -->
+        <div class="tab-pane fade show active" id="tab-workshops" role="tabpanel">
+            
+            <div class="workspace-toolbar">
+                <div>
+                    <span class="text-muted" style="font-size: 12px;">Rapor Kapsamı:</span>
+                            <strong id="activePeriodLabel" style="margin-left: 4px; font-size: 12.5px;">Örnek Gösterim Verisi · 2026 Güz Dönemi</strong>
+                            <div class="text-muted small">İstatistikler proje demosu için örnek değerlerdir.</div>
                 </div>
-            </div>
-            <div class="col-xl-3 col-sm-6">
-                <div class="metric-tile cyan-border">
-                    <div class="metric-label">Teslim Edilen Donanım Kiti</div>
-                    <div class="metric-value">3,420</div>
-                    <div class="metric-diff text-muted">6 farklı modülde toplam envanter</div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-sm-6">
-                <div class="metric-tile orange-border">
-                    <div class="metric-label">Yarışma Başvurusu</div>
-                    <div class="metric-value">14 Takım</div>
-                    <div class="metric-diff text-muted">TEKNOFEST & TÜBİTAK projeleri</div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-sm-6">
-                <div class="metric-tile">
-                    <div class="metric-label">Laboratuvar Doluluk Oranı</div>
-                    <div class="metric-value">%86.5</div>
-                    <div class="metric-diff text-muted">Haftalık ortalama kullanım</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 2 Ana Grafik Bloğu -->
-        <div class="row">
-            <!-- Çizgi / Bar Grafiği -->
-            <div class="col-lg-8">
-                <div class="panel-block">
-                    <div class="panel-header">
-                        <h6>Aylık Öğrenci Katılım Dağılımı (2026)</h6>
-                        <span class="text-muted" style="font-size: 12px;">Birim: Kişi</span>
+                <div class="d-flex align-items-center">
+                    <!-- Aktif Çalışan Dönem Filtre Butonları -->
+                    <div class="btn-group btn-group-sm mr-3">
+                        <button type="button" class="btn btn-outline-secondary btn-period active" data-period="all">Tüm Dönem</button>
+                        <button type="button" class="btn btn-outline-secondary btn-period" data-period="last30">Son 30 Gün</button>
+                        <button type="button" class="btn btn-outline-secondary btn-period" data-period="weekly">Haftalık</button>
                     </div>
-                    <div class="panel-body">
-                        <canvas id="enrollmentTrendChart" height="110"></canvas>
-                    </div>
+                    <button type="button" class="btn btn-sm btn-primary" id="btnOpenNewWorkshopModal" style="background: var(--c-orange); border: none; font-size: 12px; font-weight: 600;">
+                        <i class="fa fa-plus"></i> Yeni Atölye Aç
+                    </button>
                 </div>
             </div>
 
-            <!-- Dağılım Grafiği -->
-            <div class="col-lg-4">
-                <div class="panel-block">
-                    <div class="panel-header">
-                        <h6>Donanım Kiti Envanter Payı</h6>
-                        <span class="text-muted" style="font-size: 12px;">Oransal</span>
-                    </div>
-                    <div class="panel-body">
-                        <canvas id="hardwareDistributionChart" height="235"></canvas>
+            <div class="container-fluid px-3 pt-3">
+                <div class="data-panel">
+                    <div class="row no-gutters">
+                        <div class="col-md-3 metric-cell">
+                            <div class="metric-title">Toplam Kursiyer</div>
+                            <div class="metric-val" id="metStudents">1,248</div>
+                            <div class="metric-sub" id="metStudentsSub">Kayıtlı aktif öğrenci</div>
+                        </div>
+                        <div class="col-md-3 metric-cell">
+                            <div class="metric-title">Tahsis Edilen Kit</div>
+                            <div class="metric-val" id="metKits">3,420</div>
+                            <div class="metric-sub" id="metKitsSub">Donanım envanter çıkışı</div>
+                        </div>
+                        <div class="col-md-3 metric-cell">
+                            <div class="metric-title">Yarışma Proje Takımı</div>
+                            <div class="metric-val" id="metTeams">14</div>
+                            <div class="metric-sub" id="metTeamsSub">TEKNOFEST & TÜBİTAK Ar-Ge</div>
+                        </div>
+                        <div class="col-md-3 metric-cell">
+                            <div class="metric-title">Tezgah Doluluk Oranı</div>
+                            <div class="metric-val" id="metOccupancy">%86.5</div>
+                            <div class="metric-sub" id="metOccupancySub">Atölye slot kullanım ortalaması</div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Atölye Takip Tablosu (Tam Öğrenci / Ders Listesi Havasında) -->
-        <div class="row">
-            <div class="col-12">
-                <div class="panel-block">
-                    <div class="panel-header">
-                        <h6>Güz Dönemi Laboratuvar Grubu Durum Raporu</h6>
-                        <span class="badge badge-light border text-muted">6 Aktif Birim</span>
+                <div class="row">
+                    
+                    <div class="col-lg-8 pr-lg-2">
+                        <div class="data-panel">
+                            <div class="panel-heading">
+                                <span id="chartHeading">Aylık Kayıt ve Katılım Hacmi</span>
+                                <span style="font-size: 11px; font-weight: 400; color: #64748b;" id="chartScaleText">Birim: Kursiyer Sayısı</span>
+                            </div>
+                            <div class="panel-body">
+                                <canvas id="mainTrendChart" height="100"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 pl-lg-2">
+                        <div class="data-panel">
+                            <div class="panel-heading">
+                                <span>Donanım Seti Kullanım Dağılımı</span>
+                                <span style="font-size: 11px; font-weight: 400; color: #64748b;">Oran (%)</span>
+                            </div>
+                            <div class="panel-body">
+                                <canvas id="hardwareShareChart" height="218"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span>Müfredat Takip & İstasyon Çizelgesi</span>
+                            <span class="badge badge-light border ml-2" id="workshopCountBadge" style="font-weight: 600;">0 Kayıt</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <button class="btn btn-sm btn-outline-secondary mr-2" id="btnExportCSV" style="font-size: 11.5px; padding: 2px 8px;">
+                                <i class="fa fa-download mr-1"></i> CSV İndir
+                            </button>
+                            <input type="text" id="workshopSearchBox" class="form-control form-control-compact" style="width: 180px;" placeholder="Atölye ara...">
+                        </div>
                     </div>
                     <div class="table-responsive">
-                        <table class="table table-data table-hover">
+                        <table class="table admin-table" id="workshopTable">
                             <thead>
                                 <tr>
-                                    <th>Program / Atölye Kodu</th>
+                                    <th style="width: 90px;">Grup Kodu</th>
+                                    <th>Atölye Programı</th>
                                     <th>Modül Sorumlusu</th>
-                                    <th>Kayıtlı Öğrenci</th>
-                                    <th>Kullanılan Birincil Donanım</th>
-                                    <th>Dönem İlerlemesi</th>
-                                    <th>Durum</th>
+                                    <th style="width: 100px;">Kontenjan</th>
+                                    <th>Tahsis Donanımı</th>
+                                    <th style="width: 130px;">Hafta / Durum</th>
+                                    <th style="width: 90px; text-align: right;">Komut</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>HR-101</strong> / Temel Robotik Kodlama</td>
-                                    <td>Mühendislik Eğitmeni A. Yılmaz</td>
-                                    <td>24 / 24</td>
-                                    <td>Arduino Geliştirici Kiti V2</td>
-                                    <td>%65 (Hafta 8/12)</td>
-                                    <td><span class="badge-status badge-active">Eğitim Sürüyor</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>HR-204</strong> / Otonom Çizgi Takip ve PID</td>
-                                    <td>Araştırma Gör. S. Kaya</td>
-                                    <td>18 / 20</td>
-                                    <td>QTR-8A Sensörlü Mobil Robot</td>
-                                    <td>%50 (Hafta 6/12)</td>
-                                    <td><span class="badge-status badge-active">Eğitim Sürüyor</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>HR-302</strong> / ESP32 IoT ve Sensör Ağı</td>
-                                    <td>Laboratuvar Koord. E. Demir</td>
-                                    <td>16 / 16</td>
-                                    <td>ESP32 NodeMCU + IoT Sensör Seti</td>
-                                    <td>%80 (Hafta 10/12)</td>
-                                    <td><span class="badge-status badge-active">Eğitim Sürüyor</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>HR-401</strong> / Gömülü Görüntü İşleme</td>
-                                    <td>Dr. Öğr. Üyesi M. Çetin</td>
-                                    <td>12 / 12</td>
-                                    <td>Raspberry Pi 4 + Pi Cam V2</td>
-                                    <td>%100 (Final Projesi)</td>
-                                    <td><span class="badge-status badge-completed">Tamamlandı</span></td>
-                                </tr>
-                            </tbody>
+                            <tbody id="workshopTableBody"></tbody>
                         </table>
                     </div>
                 </div>
             </div>
+
         </div>
 
+        <!-- SEKME 2: DONANIM KİTİ & MAĞAZA ENVANTERİ -->
+        <div class="tab-pane fade" id="tab-inventory" role="tabpanel">
+            
+            <div class="workspace-toolbar">
+                <div>
+                    <span class="text-muted" style="font-size: 12px;">Mağaza Veritabanı:</span>
+                    <strong style="margin-left: 4px; font-size: 12.5px;">HubRobotic Aktif Satış & Tahsis Envanteri</strong>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" id="btnOpenNewProductModal" style="background: var(--c-cyan); border: none; font-size: 12px; font-weight: 600;">
+                    <i class="fa fa-plus-circle"></i> Yeni Donanım Kiti Ekle
+                </button>
+            </div>
+
+            <div class="container-fluid px-3 pt-3">
+                <div class="data-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span>Mağazada Listelenen Donanım Kitleri</span>
+                            <span class="badge badge-light border ml-2" id="productCountBadge" style="font-weight: 600;">0 Ürün</span>
+                        </div>
+                        <div style="width: 220px;">
+                            <input type="text" id="productSearchBox" class="form-control form-control-compact" placeholder="Kit kodu veya ürün adı ara...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table admin-table" id="productTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 90px;">Stok Kodu</th>
+                                    <th>Donanım Kiti Adı</th>
+                                    <th>Kategori</th>
+                                    <th>Birim Fiyat</th>
+                                    <th>Müfredat Uyumu</th>
+                                    <th>Durum</th>
+                                    <th style="width: 90px; text-align: right;">Komut</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tab-pane fade" id="tab-announcements" role="tabpanel">
+        <div class="workspace-toolbar">
+            <div>
+                <strong style="font-size:12.5px;">Duyuru ve Haber Yönetimi</strong>
+                <div class="text-muted" style="font-size:11.5px;">Duyuruları ve haberleri tarih, kategori, özet, içerik ve ekleriyle yönetin. Değişiklikler aynı tarayıcıdaki siteye yansır.</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="btnOpenAnnouncementModal" style="background:var(--c-orange);border:none;font-weight:600;"><i class="fa fa-plus mr-1"></i> Yeni Duyuru</button>
+        </div>
+        <div class="container-fluid px-3 pt-3">
+            <div class="data-panel">
+                <div class="panel-heading">
+                    <div><span>Yayınlanan Duyurular</span><span class="badge badge-light border ml-2" id="announcementCountBadge">0 Kayıt</span></div>
+                    <input type="search" id="announcementSearchBox" class="form-control form-control-compact" style="width:240px;" placeholder="Duyuru ara...">
+                </div>
+                <div class="table-responsive">
+                    <table class="table admin-table">
+                        <thead><tr><th>Tarih</th><th>Başlık</th><th>Kategori</th><th>Ek</th><th style="text-align:right;">İşlem</th></tr></thead>
+                        <tbody id="announcementTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <p class="small text-muted px-1">Bu arayüz sunucu tarafı kod gerektirmeyen ders demosudur. Duyurular ve ekler yalnızca aynı tarayıcıdaki siteyi görüntülerken kullanılabilir; dosya başına üst sınır 400 KB, toplam ek sınırı 2 MB’tır.</p>
+        </div>
+        </div>
     </div>
 
-    <!-- Scriptler -->
+    <!-- MODAL 1: ATÖLYE EKLE / DÜZENLE -->
+    <div class="modal fade" id="workshopModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content border-0" style="border-radius: 2px;">
+                <div class="modal-header py-2" style="background-color: var(--c-navy); color: #ffffff;">
+                    <strong style="font-size: 13px;" id="wsModalHeading">Atölye Kaydı</strong>
+                    <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                </div>
+                <form id="wsForm">
+                    <input type="hidden" id="wsFormIndex" value="-1">
+                    <div class="modal-body p-3">
+                        <div class="form-group mb-2">
+                            <label class="small text-muted mb-1 font-weight-bold">GRUP KODU</label>
+                            <input type="text" class="form-control form-control-sm" id="wsCode" placeholder="Örn: HR-502" required>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label class="small text-muted mb-1 font-weight-bold">ATÖLYE ADI</label>
+                            <input type="text" class="form-control form-control-sm" id="wsTitle" placeholder="Örn: Endüstriyel PLC ve Otomasyon" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6 mb-2">
+                                <label class="small text-muted mb-1 font-weight-bold">SORUMLU EĞİTMEN</label>
+                                <input type="text" class="form-control form-control-sm" id="wsTeacher" placeholder="Ad Soyad" required>
+                            </div>
+                            <div class="form-group col-6 mb-2">
+                                <label class="small text-muted mb-1 font-weight-bold">KONTENJAN</label>
+                                <input type="text" class="form-control form-control-sm" id="wsQuota" placeholder="Örn: 15 / 15" required>
+                            </div>
+                        </div>
+                        <div class="form-group mb-1">
+                            <label class="small text-muted mb-1 font-weight-bold">DONANIM KİTİ</label>
+                            <input type="text" class="form-control form-control-sm" id="wsHardware" placeholder="Örn: Delta PLC Eğitim Seti" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-2 bg-light">
+                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">İptal</button>
+                        <button type="submit" class="btn btn-sm btn-primary" style="background: var(--c-cyan); border-color: var(--c-cyan);">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: DONANIM KİTİ EKLE / DÜZENLE -->
+    <div class="modal fade" id="productModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content border-0" style="border-radius: 2px;">
+                <div class="modal-header py-2" style="background-color: var(--c-navy); color: #ffffff;">
+                    <strong style="font-size: 13px;" id="prodModalHeading">Yeni Donanım Kiti Ekle</strong>
+                    <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                </div>
+                <form id="prodForm">
+                    <input type="hidden" id="prodFormIndex" value="-1">
+                    <div class="modal-body p-3">
+                        <div class="form-row">
+                            <div class="form-group col-6 mb-2">
+                                <label class="small text-muted mb-1 font-weight-bold">STOK KODU</label>
+                                <input type="text" class="form-control form-control-sm" id="pCode" placeholder="Örn: KIT-505" required>
+                            </div>
+                            <div class="form-group col-6 mb-2">
+                                <label class="small text-muted mb-1 font-weight-bold">KATEGORİ</label>
+                                <select class="form-control form-control-sm" id="pCategory">
+                                    <option value="gelistirici">Geliştirici Kiti</option>
+                                    <option value="otonom">Otonom & İHA</option>
+                                    <option value="iot">IoT & Telemetri</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label class="small text-muted mb-1 font-weight-bold">ÜRÜN / KİT ADI</label>
+                            <input type="text" class="form-control form-control-sm" id="pTitle" placeholder="Örn: STM32 Gelişmiş Sensör & Motor Paketi" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6 mb-2">
+                                <label class="small text-muted mb-1 font-weight-bold">FİYAT (₺)</label>
+                                <input type="text" class="form-control form-control-sm" id="pPrice" placeholder="Örn: 1.850 ₺" required>
+                            </div>
+                            <div class="form-group col-6 mb-2">
+                                <label class="small text-muted mb-1 font-weight-bold">MÜFREDAT UYUMU</label>
+                                <input type="text" class="form-control form-control-sm" id="pCurriculum" placeholder="Örn: HR-305 Mikrodenetleyiciler" required>
+                            </div>
+                        </div>
+                        <div class="form-group mb-1">
+                            <label class="small text-muted mb-1 font-weight-bold">KISA TEKNİK AÇIKLAMA</label>
+                            <textarea class="form-control form-control-sm" id="pDesc" rows="2" placeholder="Sensör özellikleri, sürücüler ve paket içeriği..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-2 bg-light">
+                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">İptal</button>
+                        <button type="submit" class="btn btn-sm btn-primary" style="background: var(--c-cyan); border-color: var(--c-cyan);">Mağazaya Yayınla</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="announcementModalAdmin" tabindex="-1" role="dialog" aria-labelledby="announcementModalAdminTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content border-0">
+                <div class="modal-header py-2" style="background:var(--c-navy);color:#fff;"><strong id="announcementModalAdminTitle">Yeni Duyuru</strong><button type="button" class="close text-white" data-dismiss="modal" aria-label="Kapat">&times;</button></div>
+                <form id="announcementForm">
+                    <input type="hidden" id="announcementFormIndex" value="-1">
+                    <div class="modal-body p-3">
+                        <div class="form-row">
+                            <div class="form-group col-md-8 mb-2"><label for="announcementTitleAdmin" class="small text-muted font-weight-bold">BAŞLIK</label><input id="announcementTitleAdmin" class="form-control form-control-sm" maxlength="120" required></div>
+                            <div class="form-group col-md-4 mb-2"><label for="announcementDateAdmin" class="small text-muted font-weight-bold">YAYIN TARİHİ</label><input id="announcementDateAdmin" type="date" class="form-control form-control-sm" required></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-5 mb-2"><label for="announcementCategoryAdmin" class="small text-muted font-weight-bold">KATEGORİ</label><select id="announcementCategoryAdmin" class="form-control form-control-sm"><option>Akademi</option><option>Yarışma</option><option>Donanım</option><option>Seminer</option><option>Altyapı</option><option>Diğer</option></select></div>
+                            <div class="form-group col-md-7 mb-2"><label for="announcementSummaryAdmin" class="small text-muted font-weight-bold">KISA ÖZET</label><input id="announcementSummaryAdmin" class="form-control form-control-sm" maxlength="220" required></div>
+                        </div>
+                        <div class="form-group mb-2"><label for="announcementContentAdmin" class="small text-muted font-weight-bold">DUYURU İÇERİĞİ</label><textarea id="announcementContentAdmin" class="form-control form-control-sm" rows="4" maxlength="3000" required></textarea></div>
+                        <div class="form-group mb-1"><label for="announcementFileAdmin" class="small text-muted font-weight-bold">GÖRSEL / PDF / WORD EKİ</label><input id="announcementFileAdmin" type="file" class="form-control-file" accept="image/png,image/jpeg,image/webp,image/gif,.pdf,.doc,.docx"><small class="form-text text-muted">Görsel, PDF veya Word dosyası seçin. Dosya başına en fazla 400 KB.</small><div id="announcementExistingFile" class="small mt-1"></div><div class="custom-control custom-checkbox mt-1"><input type="checkbox" class="custom-control-input" id="announcementRemoveFile"><label class="custom-control-label small" for="announcementRemoveFile">Mevcut eki kaldır</label></div></div>
+                    </div>
+                    <div class="modal-footer py-2 bg-light"><button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">İptal</button><button type="submit" class="btn btn-sm btn-primary" style="background:var(--c-cyan);border-color:var(--c-cyan);">Duyuruyu Kaydet</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kütüphaneler -->
     <script src="../js/jquery/jquery.min.js"></script>
+    <script src="../js/popper/popper.min.js"></script>
     <script src="../js/bootstrap/bootstrap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/chart.min.js"></script>
 
     <script>
-        // Grafik yazı tipi ve renk standartları
-        Chart.defaults.font.family = "'Roboto Condensed', sans-serif";
-        Chart.defaults.color = '#64748b';
+        // Mühendislik grafik standartları
+        Chart.defaults.global.defaultFontFamily = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        Chart.defaults.global.defaultFontSize = 11;
+        Chart.defaults.global.defaultFontColor = '#475569';
 
-        // 1. Aylık Kayıt Çizgi-Bar Grafiği
-        var ctxTrend = document.getElementById('enrollmentTrendChart').getContext('2d');
-        new Chart(ctxTrend, {
+        // 1. Ana Hacim Grafiği
+        var ctxTrend = document.getElementById('mainTrendChart').getContext('2d');
+        var trendChart = new Chart(ctxTrend, {
             type: 'bar',
             data: {
-                labels: ['Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim'],
+                labels: ['Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki'],
                 datasets: [{
-                    label: 'Yeni Kayıt',
                     data: [110, 145, 160, 130, 95, 70, 120, 230, 195],
-                    backgroundColor: '#0b1f3a',
-                    borderRadius: 2,
-                    barPercentage: 0.6
+                    backgroundColor: '#0B1F3A',
+                    hoverBackgroundColor: '#00B8D9',
+                    barPercentage: 0.5
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: true,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
-                },
+                legend: { display: false },
                 scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            color: '#eef2f6'
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    }
+                    yAxes: [{ ticks: { beginAtZero: true }, gridLines: { color: '#e2e8f0', drawBorder: false } }],
+                    xAxes: [{ gridLines: { display: false } }]
                 }
             }
         });
 
         // 2. Donanım Dağılım Grafiği
-        var ctxHardware = document.getElementById('hardwareDistributionChart').getContext('2d');
-        new Chart(ctxHardware, {
+        var ctxHw = document.getElementById('hardwareShareChart').getContext('2d');
+        var hwChart = new Chart(ctxHw, {
             type: 'doughnut',
             data: {
-                labels: ['Arduino Kiti', 'Otonom Robot', 'ESP32 IoT', 'Sensör Paketi', 'Robot Kol'],
+                labels: ['Arduino V2', 'Mobil Robot', 'ESP32 Set', 'Sensör', 'Robot Kol'],
                 datasets: [{
                     data: [42, 24, 18, 10, 6],
-                    backgroundColor: [
-                        '#0b1f3a',
-                        '#00b8d9',
-                        '#c2410c',
-                        '#94a3b8',
-                        '#cbd5e1'
-                    ],
+                    backgroundColor: ['#0B1F3A', '#00B8D9', '#C2410C', '#64748b', '#cbd5e1'],
                     borderWidth: 1,
                     borderColor: '#ffffff'
                 }]
@@ -407,19 +701,508 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: true,
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            boxWidth: 12,
-                            padding: 12
-                        }
-                    }
-                },
-                cutout: '68%'
+                legend: { position: 'bottom', labels: { boxWidth: 8, padding: 8, fontSize: 10 } },
+                cutoutPercentage: 70
             }
         });
+
+        // Grafik renklerini ortak tema ile eşleştir; koyu zeminde sütun ve eksenler ayrışır.
+        function updateDashboardChartsTheme(isDark) {
+            var labelColor = isDark ? '#e2e8f0' : '#475569';
+            var gridColor = isDark ? '#334155' : '#e2e8f0';
+            Chart.defaults.global.defaultFontColor = labelColor;
+            trendChart.data.datasets[0].backgroundColor = isDark ? '#22d3ee' : '#0B1F3A';
+            trendChart.data.datasets[0].hoverBackgroundColor = isDark ? '#67e8f9' : '#00B8D9';
+            trendChart.options.scales.yAxes[0].ticks.fontColor = labelColor;
+            trendChart.options.scales.yAxes[0].gridLines.color = gridColor;
+            trendChart.options.scales.xAxes[0].ticks.fontColor = labelColor;
+            hwChart.options.legend.labels.fontColor = labelColor;
+            hwChart.data.datasets[0].borderColor = isDark ? '#111c2e' : '#ffffff';
+            trendChart.update();
+            hwChart.update();
+        }
+        updateDashboardChartsTheme(document.body.classList.contains('dark-mode'));
+        document.addEventListener('hubrobotic:themechange', function (event) {
+            updateDashboardChartsTheme(event.detail && event.detail.theme === 'dark');
+        });
+
+        // ==========================================
+        // DÖNEM FİLTRELERİ (TIKLANDIĞINDA ÇALIŞAN KISIM)
+        // ==========================================
+        const filterData = {
+            all: {
+                label: "Örnek Gösterim Verisi · 2026 Güz Dönemi",
+                chartTitle: "Aylık Kayıt ve Katılım Hacmi",
+                unit: "Birim: Kursiyer Sayısı",
+                labels: ['Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki'],
+                data: [110, 145, 160, 130, 95, 70, 120, 230, 195],
+                students: "1,248",
+                studentsSub: "Kayıtlı aktif öğrenci",
+                kits: "3,420",
+                kitsSub: "Donanım envanter çıkışı",
+                teams: "14",
+                teamsSub: "TEKNOFEST & TÜBİTAK Ar-Ge",
+                occupancy: "%86.5",
+                occupancySub: "Atölye slot kullanım ortalaması"
+            },
+            last30: {
+                label: "Son 30 Günlük Dönem (Ekim 2026)",
+                chartTitle: "Ekim Ayı Günlük Kayıt Hacmi",
+                unit: "Birim: Günlük Başvuru",
+                labels: ['1-5 Eki', '6-10 Eki', '11-15 Eki', '16-20 Eki', '21-25 Eki', '26-30 Eki'],
+                data: [28, 42, 35, 50, 22, 18],
+                students: "195",
+                studentsSub: "Ekim ayı net kayıt",
+                kits: "310",
+                kitsSub: "Bu ay dağıtılan setler",
+                teams: "3",
+                teamsSub: "Yeni başvuran takımlar",
+                occupancy: "%92.0",
+                occupancySub: "Pik saatler doluluk"
+            },
+            weekly: {
+                label: "Mevcut Çalışma Haftası (Pazartesi - Cumartesi)",
+                chartTitle: "Haftalık Günlük Katılım Dağılımı",
+                unit: "Birim: Katılımcı Sayısı",
+                labels: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'],
+                data: [34, 48, 52, 45, 30, 60],
+                students: "269",
+                studentsSub: "Bu haftaki toplam katılım",
+                kits: "48",
+                kitsSub: "Haftalık servis edilen kit",
+                teams: "Aktif",
+                teamsSub: "Laboratuvardaki takımlar",
+                occupancy: "%94.2",
+                occupancySub: "Güncel slot doluluğu"
+            }
+        };
+
+        $('.btn-period').on('click', function() {
+            $('.btn-period').removeClass('active');
+            $(this).addClass('active');
+
+            var periodKey = $(this).data('period');
+            var d = filterData[periodKey];
+
+            // Başlıklar
+            $('#activePeriodLabel').text(d.label);
+            $('#chartHeading').text(d.chartTitle);
+            $('#chartScaleText').text(d.unit);
+
+            // Metrikler
+            $('#metStudents').text(d.students);
+            $('#metStudentsSub').text(d.studentsSub);
+            $('#metKits').text(d.kits);
+            $('#metKitsSub').text(d.kitsSub);
+            $('#metTeams').text(d.teams);
+            $('#metTeamsSub').text(d.teamsSub);
+            $('#metOccupancy').text(d.occupancy);
+            $('#metOccupancySub').text(d.occupancySub);
+
+            // Grafik güncelle
+            trendChart.data.labels = d.labels;
+            trendChart.data.datasets[0].data = d.data;
+            trendChart.update();
+        });
+
+        // ==========================================
+        // 1. ATÖLYE YÖNETİMİ & LOCALSTORAGE
+        // ==========================================
+        const defaultWorkshops = [
+            { code: "HR-101", title: "Temel Robotik Kodlama & Arduino C++", teacher: "Müh. Ahmet Yılmaz", quota: "24 / 24", hardware: "Arduino Geliştirici Kiti V2", status: "Hafta 8 / 12", active: true },
+            { code: "HR-204", title: "Otonom Çizgi Takip & PID Kontrol", teacher: "Arş. Gör. Samet Kaya", quota: "18 / 20", hardware: "QTR-8A Mobil Robot Platformu", status: "Hafta 6 / 12", active: true },
+            { code: "HR-302", title: "ESP32 IoT & Sensör Telemetri Ağı", teacher: "Elif Demir", quota: "16 / 16", hardware: "ESP32 NodeMCU + IoT Sensör Seti", status: "Hafta 10 / 12", active: true },
+            { code: "HR-401", title: "Gömülü Sistemlerde Görüntü İşleme", teacher: "Dr. Öğr. Üyesi Mehmet Çetin", quota: "12 / 12", hardware: "Raspberry Pi 4 + Pi Cam V2", status: "Tamamlandı", active: false }
+        ];
+
+        function getWorkshops() {
+            var data = localStorage.getItem('hubrobotic_workshops');
+            if (!data) {
+                localStorage.setItem('hubrobotic_workshops', JSON.stringify(defaultWorkshops));
+                return defaultWorkshops;
+            }
+            try {
+                var parsed = JSON.parse(data);
+                return Array.isArray(parsed) ? parsed : defaultWorkshops.slice();
+            } catch (error) {
+                return defaultWorkshops.slice();
+            }
+        }
+
+        function saveWorkshops(data) {
+            localStorage.setItem('hubrobotic_workshops', JSON.stringify(data));
+            renderWorkshops();
+        }
+
+        function renderWorkshops() {
+            var list = getWorkshops();
+            var tbody = $('#workshopTableBody');
+            tbody.empty();
+
+            list.forEach(function(item, idx) {
+                var tagClass = item.active ? 'tag-active' : 'tag-done';
+                var row = `
+                    <tr>
+                        <td><span style="font-family: Consolas, monospace; font-weight: 700;">${item.code}</span></td>
+                        <td>${item.title}</td>
+                        <td>${item.teacher}</td>
+                        <td>${item.quota}</td>
+                        <td>${item.hardware}</td>
+                        <td><span class="tech-tag ${tagClass}">${item.status}</span></td>
+                        <td style="text-align: right;">
+                            <button class="btn-tbl-action btn-edit-ws" data-index="${idx}" title="Düzenle"><i class="fa fa-pencil"></i></button>
+                            <button class="btn-tbl-action btn-tbl-delete btn-del-ws" data-index="${idx}" title="Sil"><i class="fa fa-trash-o"></i></button>
+                        </td>
+                    </tr>
+                `;
+                tbody.append(row);
+            });
+            $('#workshopCountBadge').text(list.length + ' Kayıt');
+        }
+
+        $('#btnOpenNewWorkshopModal').on('click', function() {
+            $('#wsForm')[0].reset();
+            $('#wsFormIndex').val('-1');
+            $('#wsModalHeading').text('Yeni Atölye Aç');
+            $('#workshopModal').modal('show');
+        });
+
+        $(document).on('click', '.btn-edit-ws', function() {
+            var idx = $(this).data('index');
+            var item = getWorkshops()[idx];
+            $('#wsFormIndex').val(idx);
+            $('#wsCode').val(item.code);
+            $('#wsTitle').val(item.title);
+            $('#wsTeacher').val(item.teacher);
+            $('#wsQuota').val(item.quota);
+            $('#wsHardware').val(item.hardware);
+            $('#wsModalHeading').text('Atölyeyi Düzenle');
+            $('#workshopModal').modal('show');
+        });
+
+        $(document).on('click', '.btn-del-ws', function() {
+            var idx = $(this).data('index');
+            var list = getWorkshops();
+            if (confirm(list[idx].code + " kaydını kaldırmak istiyor musunuz?")) {
+                list.splice(idx, 1);
+                saveWorkshops(list);
+            }
+        });
+
+        $('#wsForm').on('submit', function(e) {
+            e.preventDefault();
+            var idx = parseInt($('#wsFormIndex').val());
+            var list = getWorkshops();
+            var newObj = {
+                code: $('#wsCode').val(),
+                title: $('#wsTitle').val(),
+                teacher: $('#wsTeacher').val(),
+                quota: $('#wsQuota').val(),
+                hardware: $('#wsHardware').val(),
+                status: idx >= 0 ? list[idx].status : "Hafta 1 / 12",
+                active: true
+            };
+            if (idx >= 0) list[idx] = newObj;
+            else list.unshift(newObj);
+            saveWorkshops(list);
+            $('#workshopModal').modal('hide');
+        });
+
+        $('#workshopSearchBox').on('keyup', function() {
+            var val = $(this).val().toLowerCase();
+            $('#workshopTableBody tr').filter(function() {
+                $(this).toggle($(this).text().toLowerCase().indexOf(val) > -1);
+            });
+        });
+
+        // CSV İndir
+        $('#btnExportCSV').on('click', function() {
+            var list = getWorkshops();
+            var csvContent = "\uFEFF";
+            csvContent += "Grup Kodu;Atölye Programı;Modül Sorumlusu;Kontenjan;Tahsis Donanımı;Durum\r\n";
+            list.forEach(function(item) {
+                csvContent += `"${item.code}";"${item.title}";"${item.teacher}";"${item.quota}";"${item.hardware}";"${item.status}"\r\n`;
+            });
+            var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "HubRobotic_Atolye_Raporu.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        // ==========================================
+        // 2. DONANIM KİTİ / MAĞAZA ENVANTERİ YÖNETİMİ
+        // ==========================================
+        const defaultProducts = [
+            { id: 1, code: "KIT-101", category: "gelistirici", categoryName: "Mikrodenetleyici Seti", title: "Arduino Geliştirici Kiti V2", desc: "R3 SMD klon kart, breadboard, 40 pin jumper kablolar, sensör paketi ve eğitim müfredatı kitapçığı.", price: "850 ₺", img: "img/shop/shop-item-1.jpg", curriculum: "HR-101 Temel Robotik Kodlama" },
+            { id: 2, code: "ROB-204", category: "otonom", categoryName: "Mobil Robotik Platformu", title: "QTR-8A Sensörlü Çizgi Takip Robotu", desc: "PID kontrollü sürüş mimarisi, yüksek devirli mikro redüktörlü motorlar, TB6612FNG sürücü ve karbonfiber şasi.", price: "2.450 ₺", img: "img/shop/shop-item-2.jpg", curriculum: "HR-204 Otonom Çizgi Takip & PID" },
+            { id: 3, code: "IOT-302", category: "iot", categoryName: "IoT & Telemetri İstasyonu", title: "ESP32 NodeMCU Sensör İstasyonu", desc: "Wi-Fi & Bluetooth 4.2 BLE desteği, DHT22 ısı/nem, MQ-135 hava kalitesi ve 0.96 inç OLED ekran dahil telemetri seti.", price: "1.150 ₺", img: "img/shop/shop-item-3.jpg", curriculum: "HR-302 ESP32 IoT & Bulut Ağları" },
+            { id: 4, code: "EMB-401", category: "gelistirici", categoryName: "Gömülü Sistemler & AI", title: "Raspberry Pi 4 Görüntü İşleme Paketi", desc: "Raspberry Pi 4 4GB, 5MP gece görüşlü kamera modülü, 32GB Class 10 SanDisk hafıza kartı ve alüminyum soğutucu kasa.", price: "4.850 ₺", img: "img/shop/raspberry-pi-4-vision-kit.jpg", curriculum: "HR-401 Gömülü Görüntü İşleme" },
+            { id: 5, code: "UAV-501", category: "otonom", categoryName: "Otonom Havacılık Sistemleri", title: "STM32 Pixhawk Otonom Drone Kiti", desc: "TEKNOFEST İHA uyumlu otonom uçuş kontrol kartı, M8N yüksek hassasiyetli GPS telemetri modülü ve güç dağıtım kartı.", price: "7.200 ₺", img: "img/shop/pixhawk-autonomous-drone-kit.jpg", curriculum: "HR-501 Otonom Uçuş Sistemleri" },
+            { id: 6, code: "ARM-205", category: "gelistirici", categoryName: "Manipülatör & Kinematik", title: "4 Eksenli Metal Servo Robot Kol", desc: "Ters kinematik hesaplamalarına uygun tam metal mafsal gövdesi, 4 adet metal dişli MG996R servo ve analog joystick kontrol kartı.", price: "3.600 ₺", img: "img/shop/shop-item-5.jpg", curriculum: "HR-205 Robotik Manipülatörler" }
+        ];
+
+        function getCatalog() {
+            var data = localStorage.getItem('hubrobotic_catalog');
+            if (!data) {
+                localStorage.setItem('hubrobotic_catalog', JSON.stringify(defaultProducts));
+                return defaultProducts;
+            }
+            try {
+                var parsed = JSON.parse(data);
+                return Array.isArray(parsed) ? parsed : defaultProducts.slice();
+            } catch (error) {
+                return defaultProducts.slice();
+            }
+        }
+
+        function saveCatalog(data) {
+            localStorage.setItem('hubrobotic_catalog', JSON.stringify(data));
+            renderProducts();
+        }
+
+        function renderProducts() {
+            var list = getCatalog();
+            var tbody = $('#productTableBody');
+            tbody.empty();
+
+            list.forEach(function(p, idx) {
+                var row = `
+                    <tr>
+                        <td><span style="font-family: Consolas, monospace; font-weight: 700;">${p.code}</span></td>
+                        <td><strong>${p.title}</strong></td>
+                        <td><span class="badge badge-light border">${p.categoryName || p.category}</span></td>
+                        <td style="font-family: Consolas, monospace; font-weight: 700; color: var(--c-navy);">${p.price}</td>
+                        <td><small class="text-muted">${p.curriculum || '-'}</small></td>
+                        <td><span class="tech-tag tag-active">Stokta Mevcut</span></td>
+                        <td style="text-align: right;">
+                            <button class="btn-tbl-action btn-edit-prod" data-index="${idx}" title="Düzenle"><i class="fa fa-pencil"></i></button>
+                            <button class="btn-tbl-action btn-tbl-delete btn-del-prod" data-index="${idx}" title="Sil"><i class="fa fa-trash-o"></i></button>
+                        </td>
+                    </tr>
+                `;
+                tbody.append(row);
+            });
+            $('#productCountBadge').text(list.length + ' Donanım Kiti');
+        }
+
+        $('#btnOpenNewProductModal').on('click', function() {
+            $('#prodForm')[0].reset();
+            $('#prodFormIndex').val('-1');
+            $('#prodModalHeading').text('Yeni Donanım Kiti Ekle');
+            $('#productModal').modal('show');
+        });
+
+        $(document).on('click', '.btn-edit-prod', function() {
+            var idx = $(this).data('index');
+            var p = getCatalog()[idx];
+            $('#prodFormIndex').val(idx);
+            $('#pCode').val(p.code);
+            $('#pCategory').val(p.category);
+            $('#pTitle').val(p.title);
+            $('#pPrice').val(p.price);
+            $('#pCurriculum').val(p.curriculum);
+            $('#pDesc').val(p.desc);
+            $('#prodModalHeading').text('Donanım Kitini Düzenle');
+            $('#productModal').modal('show');
+        });
+
+        $(document).on('click', '.btn-del-prod', function() {
+            var idx = $(this).data('index');
+            var list = getCatalog();
+            if (confirm(list[idx].title + " ürününü mağazadan kaldırmak istiyor musunuz?")) {
+                list.splice(idx, 1);
+                saveCatalog(list);
+            }
+        });
+
+        $('#prodForm').on('submit', function(e) {
+            e.preventDefault();
+            var idx = parseInt($('#prodFormIndex').val());
+            var list = getCatalog();
+            var catVal = $('#pCategory').val();
+            var catName = catVal === 'otonom' ? 'Otonom & İHA' : (catVal === 'iot' ? 'IoT & Telemetri' : 'Geliştirici Kiti');
+
+            var newProd = {
+                id: idx >= 0 ? list[idx].id : Date.now(),
+                code: $('#pCode').val(),
+                category: catVal,
+                categoryName: catName,
+                title: $('#pTitle').val(),
+                price: $('#pPrice').val(),
+                curriculum: $('#pCurriculum').val(),
+                desc: $('#pDesc').val(),
+                img: idx >= 0 ? list[idx].img : "img/shop/shop-item-1.jpg"
+            };
+
+            if (idx >= 0) list[idx] = newProd;
+            else list.unshift(newProd);
+
+            saveCatalog(list);
+            $('#productModal').modal('hide');
+        });
+
+        $('#productSearchBox').on('keyup', function() {
+            var val = $(this).val().toLowerCase();
+            $('#productTableBody tr').filter(function() {
+                $(this).toggle($(this).text().toLowerCase().indexOf(val) > -1);
+            });
+        });
+
+        // 3. DUYURU VE EK YÖNETİMİ
+        const defaultAnnouncements = [
+            { id: 'news-1', date: '2026-10-01', category: 'Akademi', title: '2026-2027 Güz Dönemi Atölye Kayıtları Başladı', summary: 'Robotik kodlama, otonom sistemler ve IoT modülleri için ön kayıtlar başladı.', content: 'Robotik kodlama, otonom sistemler ve nesnelerin interneti modüllerimiz için erken kayıt kontenjanları açılmıştır. Başvuru ve program bilgisi için iletişim sayfamızı kullanabilirsiniz.', attachment: null },
+            { id: 'news-2', date: '2026-10-01', category: 'Yarışma', title: 'TEKNOFEST 2027 Takım Seçmeleri', summary: 'Yeni dönem robotik takımları için tanışma ve teknik değerlendirme süreci açıldı.', content: 'Çizgi izleyen, insansız kara aracı ve serbest robotik kategorilerindeki takımlara katılmak isteyen öğrenciler ön başvuru formundan bize ulaşabilir.', attachment: null },
+            { id: 'news-3', date: '2026-09-15', category: 'Donanım', title: 'ESP32 IoT Geliştirici Kiti', summary: 'Yeni dönem eğitimlerinde kullanılacak geliştirme kiti mağaza kataloğuna eklendi.', content: 'ESP32 tabanlı sensör istasyonu; kablosuz haberleşme, sıcaklık ve nem ölçümü ile OLED ekran uygulamalarına yönelik eğitim setidir.', attachment: null },
+            { id: 'news-4', date: '2026-09-01', category: 'Seminer', title: 'Gömülü Sistemlerde Edge AI Semineri', summary: 'Mikrodenetleyicilerde uç bilişim ve model sıkıştırma üzerine seminer düzenlendi.', content: 'Kocaeli Üniversitesi Teknopark konferans salonundaki seminerde mikrodenetleyicilerde uç bilişim ve model sıkıştırma konuları ele alındı.', attachment: null },
+            { id: 'news-5', date: '2026-08-15', category: 'Altyapı', title: '3D Prototipleme İstasyonumuz Genişletildi', summary: 'Öğrenci projelerinin üretim kapasitesini artırmak için laboratuvar altyapısı genişletildi.', content: 'Robotik şasi ve dişli prototiplerinin üretim süresini kısaltmak amacıyla laboratuvara yeni 3D yazıcılar eklendi.', attachment: null },
+            { id: 'news-6', date: '2026-07-15', category: 'Akademi', title: 'Yaz Dönemi Robotik Bitirme Sergisi', summary: 'Öğrenciler dönem boyunca geliştirdikleri robotik projeleri sergide sundu.', content: 'Yaz dönemi programını tamamlayan öğrenciler otonom araç ve robot kol projelerini jüri ve aileleriyle paylaştı.', attachment: null }
+        ];
+
+        function escapeAdminHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, function (character) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+            });
+        }
+
+        function getAnnouncements() {
+            try {
+                var saved = localStorage.getItem('hubrobotic_announcements');
+                if (!saved) {
+                    localStorage.setItem('hubrobotic_announcements', JSON.stringify(defaultAnnouncements));
+                    return defaultAnnouncements.slice();
+                }
+                var parsed = JSON.parse(saved);
+                return Array.isArray(parsed) ? parsed : defaultAnnouncements.slice();
+            } catch (error) {
+                return defaultAnnouncements.slice();
+            }
+        }
+
+        function renderAnnouncements() {
+            var list = getAnnouncements().slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+            var rows = list.map(function (item) {
+                var attachment = item.attachment ? escapeAdminHtml(item.attachment.name) : '—';
+                return '<tr><td>' + escapeAdminHtml(item.date) + '</td><td><strong>' + escapeAdminHtml(item.title) + '</strong><div class="text-muted small">' + escapeAdminHtml(item.summary) + '</div></td><td>' + escapeAdminHtml(item.category) + '</td><td><small>' + attachment + '</small></td><td style="text-align:right;white-space:nowrap"><button type="button" class="btn-tbl-action btn-edit-announcement" data-id="' + escapeAdminHtml(item.id) + '" aria-label="Duyuruyu düzenle"><i class="fa fa-pencil"></i></button> <button type="button" class="btn-tbl-action btn-tbl-delete btn-delete-announcement" data-id="' + escapeAdminHtml(item.id) + '" aria-label="Duyuruyu sil"><i class="fa fa-trash-o"></i></button></td></tr>';
+            });
+            $('#announcementTableBody').html(rows.join('') || '<tr><td colspan="5" class="text-muted text-center py-4">Henüz duyuru eklenmedi.</td></tr>');
+            $('#announcementCountBadge').text(list.length + ' Kayıt');
+        }
+
+        function resetAnnouncementForm() {
+            $('#announcementForm')[0].reset();
+            $('#announcementFormIndex').val('-1');
+            $('#announcementDateAdmin').val(new Date().toISOString().slice(0, 10));
+            $('#announcementExistingFile').empty();
+            $('#announcementRemoveFile').prop('checked', false);
+        }
+
+        $('#btnOpenAnnouncementModal').on('click', function () {
+            resetAnnouncementForm();
+            $('#announcementModalAdminTitle').text('Yeni Duyuru');
+            $('#announcementModalAdmin').modal('show');
+        });
+
+        $(document).on('click', '.btn-edit-announcement', function () {
+            var item = getAnnouncements().find(function (entry) { return String(entry.id) === String($(this).data('id')); }.bind(this));
+            if (!item) return;
+            resetAnnouncementForm();
+            $('#announcementFormIndex').val(item.id);
+            $('#announcementTitleAdmin').val(item.title);
+            $('#announcementDateAdmin').val(item.date);
+            $('#announcementCategoryAdmin').val(item.category);
+            $('#announcementSummaryAdmin').val(item.summary);
+            $('#announcementContentAdmin').val(item.content);
+            if (item.attachment) $('#announcementExistingFile').text('Mevcut ek: ' + item.attachment.name);
+            $('#announcementModalAdminTitle').text('Duyuruyu Düzenle');
+            $('#announcementModalAdmin').modal('show');
+        });
+
+        $(document).on('click', '.btn-delete-announcement', function () {
+            var id = String($(this).data('id'));
+            if (!confirm('Bu duyuruyu ve ekini kaldırmak istiyor musunuz?')) return;
+            var remaining = getAnnouncements().filter(function (item) { return String(item.id) !== id; });
+            try {
+                localStorage.setItem('hubrobotic_announcements', JSON.stringify(remaining));
+                renderAnnouncements();
+            } catch (error) {
+                alert('Duyuru kaydı güncellenemedi. Tarayıcı depolama alanını kontrol edin.');
+            }
+        });
+
+        $('#announcementForm').on('submit', function (event) {
+            event.preventDefault();
+            var current = getAnnouncements();
+            var id = $('#announcementFormIndex').val();
+            var index = current.findIndex(function (item) { return String(item.id) === String(id); });
+            var oldAttachment = index >= 0 ? current[index].attachment : null;
+            var file = $('#announcementFileAdmin')[0].files[0];
+
+            if (file && !/\.(png|jpe?g|webp|gif|pdf|docx?)$/i.test(file.name)) {
+                alert('Yalnızca görsel, PDF veya Word dosyaları eklenebilir.');
+                return;
+            }
+
+            if (file && file.size > 400 * 1024) {
+                alert('Dosya boyutu 400 KB sınırını aşamaz.');
+                return;
+            }
+
+            function saveRecord(attachment) {
+                var record = {
+                    id: index >= 0 ? current[index].id : 'news-' + Date.now(),
+                    date: $('#announcementDateAdmin').val(),
+                    category: $('#announcementCategoryAdmin').val(),
+                    title: $('#announcementTitleAdmin').val().trim(),
+                    summary: $('#announcementSummaryAdmin').val().trim(),
+                    content: $('#announcementContentAdmin').val().trim(),
+                    attachment: attachment
+                };
+                if (index >= 0) current[index] = record;
+                else current.push(record);
+
+                var totalAttachmentBytes = current.reduce(function (sum, item) { return sum + (item.attachment ? Number(item.attachment.size || 0) : 0); }, 0);
+                if (totalAttachmentBytes > 2 * 1024 * 1024) {
+                    alert('Duyuru eklerinin toplam boyutu 2 MB sınırını aşamaz.');
+                    return;
+                }
+                try {
+                    localStorage.setItem('hubrobotic_announcements', JSON.stringify(current));
+                    renderAnnouncements();
+                    $('#announcementModalAdmin').modal('hide');
+                } catch (error) {
+                    alert('Duyuru kaydedilemedi. Ek boyutunu azaltıp tekrar deneyin.');
+                }
+            }
+
+            if (!file) {
+                saveRecord($('#announcementRemoveFile').is(':checked') ? null : oldAttachment);
+                return;
+            }
+
+            var reader = new FileReader();
+            reader.onload = function () {
+                saveRecord({ name: file.name, type: file.type || 'application/octet-stream', size: file.size, dataUrl: reader.result });
+            };
+            reader.onerror = function () { alert('Dosya okunamadı.'); };
+            reader.readAsDataURL(file);
+        });
+
+        $('#announcementSearchBox').on('input', function () {
+            var query = $(this).val().toLowerCase();
+            $('#announcementTableBody tr').each(function () { $(this).toggle($(this).text().toLowerCase().indexOf(query) !== -1); });
+        });
+
+        $(document).ready(function() {
+            renderWorkshops();
+            renderProducts();
+            renderAnnouncements();
+        });
     </script>
+    <script src="../js/theme.js"></script>
 </body>
 
 </html>
