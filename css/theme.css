@@ -230,6 +230,14 @@ body .navbar-custom .navbar-nav .nav-link {
     background-color: var(--hr-cyan) !important;
     color: #082032 !important;
 }
+
+/* Keep the cart table header visible; Bootstrap does not define bg-navy. */
+.table thead.bg-navy,
+.table thead.bg-navy th {
+    background-color: var(--hr-navy) !important;
+    color: #ffffff !important;
+}
+
 body.dark-mode .hr-navbar .dropdown-menu {
     background-color: var(--bg-card) !important;
     border-color: var(--border-color) !important;
