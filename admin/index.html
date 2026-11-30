@@ -71,11 +71,45 @@
         }
 
         body.dark-mode {
-            background: #0b1523;
+            --c-bg: #0b1523;
+            --c-panel: #111c2e;
+            --c-text: #e2e8f0;
+            --c-muted: #a5b4c7;
+            --c-border: #334155;
+            background: var(--c-bg);
+            color: var(--c-text);
         }
 
         body:not(.dark-mode) {
-            background: #e2e8f0;
+            --c-bg: #e2e8f0;
+            --c-panel: #ffffff;
+            --c-text: #0f172a;
+            --c-muted: #475569;
+            --c-border: #cbd5e1;
+            background: var(--c-bg);
+            color: var(--c-text);
+        }
+
+        body.dark-mode .login-box { border-color: var(--c-border); }
+        body.dark-mode .login-header { border-bottom-color: var(--c-border); }
+        body.dark-mode .brand-title,
+        body.dark-mode .form-label { color: var(--c-text); }
+        body.dark-mode .input-addon,
+        body.dark-mode .btn-toggle-pwd,
+        body.dark-mode .system-credential-notice {
+            background: #17243a;
+            border-color: var(--c-border);
+            color: var(--c-muted);
+        }
+        body.dark-mode .form-control-compact {
+            background: #17243a;
+            border-color: var(--c-border);
+            color: var(--c-text);
+        }
+        body.dark-mode .btn-toggle-pwd:hover { color: var(--c-text); }
+        body.dark-mode .system-credential-notice code {
+            background: #0b1523;
+            color: var(--c-text);
         }
 
         /* Ortadaki Kimlik Doğrulama Çerçevesi */

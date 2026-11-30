@@ -38,6 +38,10 @@ body {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+body .text-muted {
+    color: var(--text-muted) !important;
+}
+
 /* 1. ÜST BAR & KONUM YAZISI DÜZELTMESİ (HER İKİ MODDA DA NET BEYAZ/AÇIK GRİ) */
 .topmenu,
 .top-menubar {
@@ -289,6 +293,8 @@ body.dark-mode .themed-surface {
 body.dark-mode .product-item,
 body.dark-mode .card,
 body.dark-mode .themed-card,
+body.dark-mode .project-card,
+body.dark-mode .faq-card,
 body.dark-mode .stat-box,
 body.dark-mode .partner-logo-item,
 body.dark-mode .contact-box,
@@ -306,6 +312,7 @@ body.dark-mode .product-thumb {
 }
 
 body.dark-mode .product-title,
+body.dark-mode .faq-header button,
 body.dark-mode h1,
 body.dark-mode h2,
 body.dark-mode h3,
@@ -331,6 +338,54 @@ body.dark-mode .bg-light {
     background-color: var(--bg-surface) !important;
     color: var(--text-main) !important;
     border-color: var(--border-color) !important;
+}
+
+/* Normalize common Bootstrap surfaces so older page-specific styles cannot
+   leave dark text on dark panels or light text on white panels. */
+body.dark-mode .bg-white:not(.heading-border),
+body.dark-mode .card-header,
+body.dark-mode .card-footer,
+body.dark-mode .breadcrumb,
+body.dark-mode .list-group-item,
+body.dark-mode .table-light,
+body.dark-mode .dropdown-menu,
+body.dark-mode .modal-content {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+body.dark-mode .badge-light {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+body:not(.dark-mode) .bg-dark,
+body:not(.dark-mode) .bg-primary,
+body:not(.dark-mode) .bg-secondary {
+    color: #ffffff !important;
+}
+
+body:not(.dark-mode) .bg-dark .text-dark,
+body:not(.dark-mode) .bg-primary .text-dark,
+body:not(.dark-mode) .bg-secondary .text-dark {
+    color: #ffffff !important;
+}
+
+body.dark-mode .bg-white:not(.heading-border) h1,
+body.dark-mode .bg-white:not(.heading-border) h2,
+body.dark-mode .bg-white:not(.heading-border) h3,
+body.dark-mode .bg-white:not(.heading-border) h4,
+body.dark-mode .bg-white:not(.heading-border) h5,
+body.dark-mode .bg-white:not(.heading-border) h6,
+body.dark-mode .card-header h1,
+body.dark-mode .card-header h2,
+body.dark-mode .card-header h3,
+body.dark-mode .card-header h4,
+body.dark-mode .card-header h5,
+body.dark-mode .card-header h6 {
+    color: var(--text-main) !important;
 }
 
 body.dark-mode .btn-link {

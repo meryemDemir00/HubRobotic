@@ -66,6 +66,8 @@
             color: #ffffff;
         }
 
+        .sys-nav-links span[style] { color: #cbd5e1 !important; }
+
         .workspace-toolbar {
             background: #ffffff;
             border-bottom: 1px solid var(--c-border);
@@ -224,7 +226,6 @@
             border-radius: 2px;
         }
 
-        /* Aktif buton stili */
         .btn-period.active {
             background-color: var(--c-navy) !important;
             color: #ffffff !important;
@@ -274,7 +275,6 @@
         body.dark-mode .modal-header,
         body.dark-mode .modal-footer { border-color: #334155; }
         body.dark-mode .modal-footer.bg-light { background: #17243a !important; }
-        body.dark-mode .modal .custom-control-label { color: #e2e8f0; }
         body.dark-mode .modal .form-control-file { color: #dbeafe; }
 
         body.dark-mode .admin-table th {
@@ -297,7 +297,22 @@
             border-color: var(--c-border);
         }
 
-        /* Sekmeler arası geçişte önceki panelin kısa süre görünmesini engelle. */
+        body.dark-mode .bg-white,
+        body.dark-mode .bg-light,
+        body.dark-mode .card,
+        body.dark-mode .card-header,
+        body.dark-mode .card-body,
+        body.dark-mode .card-footer {
+            background-color: #111c2e !important;
+            border-color: var(--c-border) !important;
+            color: var(--c-text) !important;
+        }
+        body.dark-mode .text-dark,
+        body.dark-mode label,
+        body.dark-mode .modal-body { color: var(--c-text) !important; }
+        body.dark-mode input::placeholder,
+        body.dark-mode textarea::placeholder { color: #a5b4c7; }
+
         #adminTabContent > .tab-pane {
             display: none;
             opacity: 1;
@@ -352,15 +367,13 @@
 
         <!-- SEKME 1: ATÖLYE & LABORATUVAR TAKİBİ -->
         <div class="tab-pane fade show active" id="tab-workshops" role="tabpanel">
-            
             <div class="workspace-toolbar">
                 <div>
                     <span class="text-muted" style="font-size: 12px;">Rapor Kapsamı:</span>
-                            <strong id="activePeriodLabel" style="margin-left: 4px; font-size: 12.5px;">Örnek Gösterim Verisi · 2026 Güz Dönemi</strong>
-                            <div class="text-muted small">İstatistikler proje demosu için örnek değerlerdir.</div>
+                    <strong id="activePeriodLabel" style="margin-left: 4px; font-size: 12.5px;">Örnek Gösterim Verisi · 2026 Güz Dönemi</strong>
+                    <div class="text-muted small">İstatistikler proje demosu için örnek değerlerdir.</div>
                 </div>
                 <div class="d-flex align-items-center">
-                    <!-- Aktif Çalışan Dönem Filtre Butonları -->
                     <div class="btn-group btn-group-sm mr-3">
                         <button type="button" class="btn btn-outline-secondary btn-period active" data-period="all">Tüm Dönem</button>
                         <button type="button" class="btn btn-outline-secondary btn-period" data-period="last30">Son 30 Gün</button>
@@ -399,7 +412,6 @@
                 </div>
 
                 <div class="row">
-                    
                     <div class="col-lg-8 pr-lg-2">
                         <div class="data-panel">
                             <div class="panel-heading">
@@ -455,12 +467,10 @@
                     </div>
                 </div>
             </div>
-
         </div>
 
         <!-- SEKME 2: DONANIM KİTİ & MAĞAZA ENVANTERİ -->
         <div class="tab-pane fade" id="tab-inventory" role="tabpanel">
-            
             <div class="workspace-toolbar">
                 <div>
                     <span class="text-muted" style="font-size: 12px;">Mağaza Veritabanı:</span>
@@ -500,32 +510,32 @@
                     </div>
                 </div>
             </div>
-
         </div>
 
+        <!-- SEKME 3: DUYURU YÖNETİMİ -->
         <div class="tab-pane fade" id="tab-announcements" role="tabpanel">
-        <div class="workspace-toolbar">
-            <div>
-                <strong style="font-size:12.5px;">Duyuru ve Haber Yönetimi</strong>
-                <div class="text-muted" style="font-size:11.5px;">Duyuruları ve haberleri tarih, kategori, özet, içerik ve ekleriyle yönetin. Değişiklikler aynı tarayıcıdaki siteye yansır.</div>
-            </div>
-            <button type="button" class="btn btn-sm btn-primary" id="btnOpenAnnouncementModal" style="background:var(--c-orange);border:none;font-weight:600;"><i class="fa fa-plus mr-1"></i> Yeni Duyuru</button>
-        </div>
-        <div class="container-fluid px-3 pt-3">
-            <div class="data-panel">
-                <div class="panel-heading">
-                    <div><span>Yayınlanan Duyurular</span><span class="badge badge-light border ml-2" id="announcementCountBadge">0 Kayıt</span></div>
-                    <input type="search" id="announcementSearchBox" class="form-control form-control-compact" style="width:240px;" placeholder="Duyuru ara...">
+            <div class="workspace-toolbar">
+                <div>
+                    <strong style="font-size:12.5px;">Duyuru ve Haber Yönetimi</strong>
+                    <div class="text-muted" style="font-size:11.5px;">Duyuruları ve haberleri tarih, kategori, özet, içerik ve ekleriyle yönetin. Değişiklikler aynı tarayıcıdaki siteye yansır.</div>
                 </div>
-                <div class="table-responsive">
-                    <table class="table admin-table">
-                        <thead><tr><th>Tarih</th><th>Başlık</th><th>Kategori</th><th>Ek</th><th style="text-align:right;">İşlem</th></tr></thead>
-                        <tbody id="announcementTableBody"></tbody>
-                    </table>
-                </div>
+                <button type="button" class="btn btn-sm btn-primary" id="btnOpenAnnouncementModal" style="background:var(--c-orange);border:none;font-weight:600;"><i class="fa fa-plus mr-1"></i> Yeni Duyuru</button>
             </div>
-            <p class="small text-muted px-1">Bu arayüz sunucu tarafı kod gerektirmeyen ders demosudur. Duyurular ve ekler yalnızca aynı tarayıcıdaki siteyi görüntülerken kullanılabilir; dosya başına üst sınır 400 KB, toplam ek sınırı 2 MB’tır.</p>
-        </div>
+            <div class="container-fluid px-3 pt-3">
+                <div class="data-panel">
+                    <div class="panel-heading">
+                        <div><span>Yayınlanan Duyurular</span><span class="badge badge-light border ml-2" id="announcementCountBadge">0 Kayıt</span></div>
+                        <input type="search" id="announcementSearchBox" class="form-control form-control-compact" style="width:240px;" placeholder="Duyuru ara...">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead><tr><th>Tarih</th><th>Başlık</th><th>Kategori</th><th>Ek</th><th style="text-align:right;">İşlem</th></tr></thead>
+                            <tbody id="announcementTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="small text-muted px-1">Bu arayüz sunucu tarafı kod gerektirmeyen ders demosudur. Duyurular ve ekler yalnızca aynı tarayıcıdaki siteyi görüntülerken kullanılabilir; dosya başına üst sınır 400 KB, toplam ek sınırı 2 MB’tır.</p>
+            </div>
         </div>
     </div>
 
@@ -625,25 +635,64 @@
         </div>
     </div>
 
+    <!-- MODAL 3: DUYURU EKLE / DÜZENLE -->
     <div class="modal fade" id="announcementModalAdmin" tabindex="-1" role="dialog" aria-labelledby="announcementModalAdminTitle" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
             <div class="modal-content border-0">
-                <div class="modal-header py-2" style="background:var(--c-navy);color:#fff;"><strong id="announcementModalAdminTitle">Yeni Duyuru</strong><button type="button" class="close text-white" data-dismiss="modal" aria-label="Kapat">&times;</button></div>
+                <div class="modal-header py-2" style="background:var(--c-navy);color:#fff;">
+                    <strong id="announcementModalAdminTitle">Yeni Duyuru</strong>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Kapat">&times;</button>
+                </div>
                 <form id="announcementForm">
                     <input type="hidden" id="announcementFormIndex" value="-1">
                     <div class="modal-body p-3">
                         <div class="form-row">
-                            <div class="form-group col-md-8 mb-2"><label for="announcementTitleAdmin" class="small text-muted font-weight-bold">BAŞLIK</label><input id="announcementTitleAdmin" class="form-control form-control-sm" maxlength="120" required></div>
-                            <div class="form-group col-md-4 mb-2"><label for="announcementDateAdmin" class="small text-muted font-weight-bold">YAYIN TARİHİ</label><input id="announcementDateAdmin" type="date" class="form-control form-control-sm" required></div>
+                            <div class="form-group col-md-8 mb-2">
+                                <label for="announcementTitleAdmin" class="small text-muted font-weight-bold">BAŞLIK</label>
+                                <input id="announcementTitleAdmin" class="form-control form-control-sm" maxlength="120" required>
+                            </div>
+                            <div class="form-group col-md-4 mb-2">
+                                <label for="announcementDateAdmin" class="small text-muted font-weight-bold">YAYIN TARİHİ</label>
+                                <input id="announcementDateAdmin" type="date" class="form-control form-control-sm" required>
+                            </div>
                         </div>
                         <div class="form-row">
-                            <div class="form-group col-md-5 mb-2"><label for="announcementCategoryAdmin" class="small text-muted font-weight-bold">KATEGORİ</label><select id="announcementCategoryAdmin" class="form-control form-control-sm"><option>Akademi</option><option>Yarışma</option><option>Donanım</option><option>Seminer</option><option>Altyapı</option><option>Diğer</option></select></div>
-                            <div class="form-group col-md-7 mb-2"><label for="announcementSummaryAdmin" class="small text-muted font-weight-bold">KISA ÖZET</label><input id="announcementSummaryAdmin" class="form-control form-control-sm" maxlength="220" required></div>
+                            <div class="form-group col-md-5 mb-2">
+                                <label for="announcementCategoryAdmin" class="small text-muted font-weight-bold">KATEGORİ</label>
+                                <select id="announcementCategoryAdmin" class="form-control form-control-sm">
+                                    <option>Akademi</option>
+                                    <option>Yarışma</option>
+                                    <option>Donanım</option>
+                                    <option>Seminer</option>
+                                    <option>Altyapı</option>
+                                    <option>Diğer</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-7 mb-2">
+                                <label for="announcementSummaryAdmin" class="small text-muted font-weight-bold">KISA ÖZET</label>
+                                <input id="announcementSummaryAdmin" class="form-control form-control-sm" maxlength="220" required>
+                            </div>
                         </div>
-                        <div class="form-group mb-2"><label for="announcementContentAdmin" class="small text-muted font-weight-bold">DUYURU İÇERİĞİ</label><textarea id="announcementContentAdmin" class="form-control form-control-sm" rows="4" maxlength="3000" required></textarea></div>
-                        <div class="form-group mb-1"><label for="announcementFileAdmin" class="small text-muted font-weight-bold">GÖRSEL / PDF / WORD EKİ</label><input id="announcementFileAdmin" type="file" class="form-control-file" accept="image/png,image/jpeg,image/webp,image/gif,.pdf,.doc,.docx"><small class="form-text text-muted">Görsel, PDF veya Word dosyası seçin. Dosya başına en fazla 400 KB.</small><div id="announcementExistingFile" class="small mt-1"></div><div class="custom-control custom-checkbox mt-1"><input type="checkbox" class="custom-control-input" id="announcementRemoveFile"><label class="custom-control-label small" for="announcementRemoveFile">Mevcut eki kaldır</label></div></div>
+                        <div class="form-group mb-2">
+                            <label for="announcementContentAdmin" class="small text-muted font-weight-bold">DUYURU İÇERİĞİ</label>
+                            <textarea id="announcementContentAdmin" class="form-control form-control-sm" rows="4" maxlength="3000" required></textarea>
+                        </div>
+                        <div class="form-group mb-1">
+                            <label for="announcementFileAdmin" class="small text-muted font-weight-bold">GÖRSEL / PDF / WORD EKİ</label>
+                            <input id="announcementFileAdmin" type="file" class="form-control-file" accept="image/png,image/jpeg,image/webp,image/gif,.pdf,.doc,.docx">
+                            <small class="form-text text-muted">Görsel, PDF veya Word dosyası seçin. Dosya başına en fazla 400 KB.</small>
+                            <div id="announcementAttachmentBar" class="mt-2 align-items-center justify-content-between border rounded px-2 py-1" style="display: none;">
+                                <span id="announcementAttachmentName" class="small font-weight-bold text-truncate mr-2"></span>
+                                <button type="button" id="btnRemoveAnnouncementAttachment" class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size: 11.5px;">
+                                    <i class="fa fa-trash-o mr-1"></i>Kaldır
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="modal-footer py-2 bg-light"><button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">İptal</button><button type="submit" class="btn btn-sm btn-primary" style="background:var(--c-cyan);border-color:var(--c-cyan);">Duyuruyu Kaydet</button></div>
+                    <div class="modal-footer py-2 bg-light">
+                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">İptal</button>
+                        <button type="submit" class="btn btn-sm btn-primary" style="background:var(--c-cyan);border-color:var(--c-cyan);">Duyuruyu Kaydet</button>
+                    </div>
                 </form>
             </div>
         </div>
@@ -656,12 +705,10 @@
     <script src="js/chart.min.js"></script>
 
     <script>
-        // Mühendislik grafik standartları
         Chart.defaults.global.defaultFontFamily = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
         Chart.defaults.global.defaultFontSize = 11;
         Chart.defaults.global.defaultFontColor = '#475569';
 
-        // 1. Ana Hacim Grafiği
         var ctxTrend = document.getElementById('mainTrendChart').getContext('2d');
         var trendChart = new Chart(ctxTrend, {
             type: 'bar',
@@ -685,7 +732,6 @@
             }
         });
 
-        // 2. Donanım Dağılım Grafiği
         var ctxHw = document.getElementById('hardwareShareChart').getContext('2d');
         var hwChart = new Chart(ctxHw, {
             type: 'doughnut',
@@ -706,7 +752,6 @@
             }
         });
 
-        // Grafik renklerini ortak tema ile eşleştir; koyu zeminde sütun ve eksenler ayrışır.
         function updateDashboardChartsTheme(isDark) {
             var labelColor = isDark ? '#e2e8f0' : '#475569';
             var gridColor = isDark ? '#334155' : '#e2e8f0';
@@ -726,9 +771,6 @@
             updateDashboardChartsTheme(event.detail && event.detail.theme === 'dark');
         });
 
-        // ==========================================
-        // DÖNEM FİLTRELERİ (TIKLANDIĞINDA ÇALIŞAN KISIM)
-        // ==========================================
         const filterData = {
             all: {
                 label: "Örnek Gösterim Verisi · 2026 Güz Dönemi",
@@ -784,12 +826,10 @@
             var periodKey = $(this).data('period');
             var d = filterData[periodKey];
 
-            // Başlıklar
             $('#activePeriodLabel').text(d.label);
             $('#chartHeading').text(d.chartTitle);
             $('#chartScaleText').text(d.unit);
 
-            // Metrikler
             $('#metStudents').text(d.students);
             $('#metStudentsSub').text(d.studentsSub);
             $('#metKits').text(d.kits);
@@ -799,15 +839,12 @@
             $('#metOccupancy').text(d.occupancy);
             $('#metOccupancySub').text(d.occupancySub);
 
-            // Grafik güncelle
             trendChart.data.labels = d.labels;
             trendChart.data.datasets[0].data = d.data;
             trendChart.update();
         });
 
-        // ==========================================
-        // 1. ATÖLYE YÖNETİMİ & LOCALSTORAGE
-        // ==========================================
+        // 1. ATÖLYE YÖNETİMİ
         const defaultWorkshops = [
             { code: "HR-101", title: "Temel Robotik Kodlama & Arduino C++", teacher: "Müh. Ahmet Yılmaz", quota: "24 / 24", hardware: "Arduino Geliştirici Kiti V2", status: "Hafta 8 / 12", active: true },
             { code: "HR-204", title: "Otonom Çizgi Takip & PID Kontrol", teacher: "Arş. Gör. Samet Kaya", quota: "18 / 20", hardware: "QTR-8A Mobil Robot Platformu", status: "Hafta 6 / 12", active: true },
@@ -915,7 +952,6 @@
             });
         });
 
-        // CSV İndir
         $('#btnExportCSV').on('click', function() {
             var list = getWorkshops();
             var csvContent = "\uFEFF";
@@ -933,9 +969,7 @@
             document.body.removeChild(link);
         });
 
-        // ==========================================
         // 2. DONANIM KİTİ / MAĞAZA ENVANTERİ YÖNETİMİ
-        // ==========================================
         const defaultProducts = [
             { id: 1, code: "KIT-101", category: "gelistirici", categoryName: "Mikrodenetleyici Seti", title: "Arduino Geliştirici Kiti V2", desc: "R3 SMD klon kart, breadboard, 40 pin jumper kablolar, sensör paketi ve eğitim müfredatı kitapçığı.", price: "850 ₺", img: "img/shop/shop-item-1.jpg", curriculum: "HR-101 Temel Robotik Kodlama" },
             { id: 2, code: "ROB-204", category: "otonom", categoryName: "Mobil Robotik Platformu", title: "QTR-8A Sensörlü Çizgi Takip Robotu", desc: "PID kontrollü sürüş mimarisi, yüksek devirli mikro redüktörlü motorlar, TB6612FNG sürücü ve karbonfiber şasi.", price: "2.450 ₺", img: "img/shop/shop-item-2.jpg", curriculum: "HR-204 Otonom Çizgi Takip & PID" },
@@ -1070,6 +1104,8 @@
             { id: 'news-6', date: '2026-07-15', category: 'Akademi', title: 'Yaz Dönemi Robotik Bitirme Sergisi', summary: 'Öğrenciler dönem boyunca geliştirdikleri robotik projeleri sergide sundu.', content: 'Yaz dönemi programını tamamlayan öğrenciler otonom araç ve robot kol projelerini jüri ve aileleriyle paylaştı.', attachment: null }
         ];
 
+        var isExistingAttachmentRemoved = false;
+
         function escapeAdminHtml(value) {
             return String(value == null ? '' : value).replace(/[&<>"']/g, function (character) {
                 return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
@@ -1100,12 +1136,22 @@
             $('#announcementCountBadge').text(list.length + ' Kayıt');
         }
 
+        function showAttachmentBar(fileName) {
+            $('#announcementAttachmentName').html('<i class="fa fa-paperclip mr-1"></i>' + escapeAdminHtml(fileName));
+            $('#announcementAttachmentBar').css('display', 'flex');
+        }
+
+        function hideAttachmentBar() {
+            $('#announcementAttachmentName').empty();
+            $('#announcementAttachmentBar').hide();
+        }
+
         function resetAnnouncementForm() {
             $('#announcementForm')[0].reset();
             $('#announcementFormIndex').val('-1');
             $('#announcementDateAdmin').val(new Date().toISOString().slice(0, 10));
-            $('#announcementExistingFile').empty();
-            $('#announcementRemoveFile').prop('checked', false);
+            isExistingAttachmentRemoved = false;
+            hideAttachmentBar();
         }
 
         $('#btnOpenAnnouncementModal').on('click', function () {
@@ -1115,8 +1161,10 @@
         });
 
         $(document).on('click', '.btn-edit-announcement', function () {
-            var item = getAnnouncements().find(function (entry) { return String(entry.id) === String($(this).data('id')); }.bind(this));
+            var targetId = String($(this).data('id'));
+            var item = getAnnouncements().find(function (entry) { return String(entry.id) === targetId; });
             if (!item) return;
+
             resetAnnouncementForm();
             $('#announcementFormIndex').val(item.id);
             $('#announcementTitleAdmin').val(item.title);
@@ -1124,9 +1172,26 @@
             $('#announcementCategoryAdmin').val(item.category);
             $('#announcementSummaryAdmin').val(item.summary);
             $('#announcementContentAdmin').val(item.content);
-            if (item.attachment) $('#announcementExistingFile').text('Mevcut ek: ' + item.attachment.name);
+
+            if (item.attachment) {
+                showAttachmentBar(item.attachment.name);
+            }
+
             $('#announcementModalAdminTitle').text('Duyuruyu Düzenle');
             $('#announcementModalAdmin').modal('show');
+        });
+
+        $('#announcementFileAdmin').on('change', function () {
+            if (this.files && this.files.length > 0) {
+                isExistingAttachmentRemoved = false;
+                showAttachmentBar(this.files[0].name);
+            }
+        });
+
+        $('#btnRemoveAnnouncementAttachment').on('click', function () {
+            $('#announcementFileAdmin').val('');
+            isExistingAttachmentRemoved = true;
+            hideAttachmentBar();
         });
 
         $(document).on('click', '.btn-delete-announcement', function () {
@@ -1187,7 +1252,7 @@
             }
 
             if (!file) {
-                saveRecord($('#announcementRemoveFile').is(':checked') ? null : oldAttachment);
+                saveRecord(isExistingAttachmentRemoved ? null : oldAttachment);
                 return;
             }
 
