@@ -319,6 +319,48 @@
                 </div>
 
             </div>
+
+            <!-- Şikayet ve Öneri Formu: Başlık ve içerik alanlarıyla müşteri ilişkileri temsilcisine e-posta taslağı açar -->
+            <div class="row mt-2">
+                <div class="col-12">
+                    <div class="contact-box">
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                            <div>
+                                <h5 class="font-weight-bold mb-1" style="color: var(--hr-navy);">Şikayet ve Öneri Formu</h5>
+                                <span class="text-muted small">Şikayet ve önerileriniz müşteri ilişkileri temsilcisine (bilgi@hubrobotic.com) e-posta taslağı olarak iletilir.</span>
+                            </div>
+                        </div>
+
+                        <form id="complaintSuggestionForm" novalidate>
+                            <div class="form-row">
+                                <div class="form-group col-md-8 mb-3">
+                                    <label for="csTitle" class="small font-weight-bold text-muted">BAŞLIK *</label>
+                                    <input type="text" class="form-control" id="csTitle" placeholder="Örn: Laboratuvar ekipman önerisi veya atölye bildirimi" required>
+                                    <div class="invalid-feedback">Lütfen bir başlık girin.</div>
+                                </div>
+                                <div class="form-group col-md-4 mb-3">
+                                    <label for="csEmail" class="small font-weight-bold text-muted">GÖNDEREN E-POSTA (İSTEĞE BAĞLI)</label>
+                                    <input type="email" class="form-control" id="csEmail" placeholder="ornek@ogrenci.kou.edu.tr" autocomplete="email">
+                                    <div class="invalid-feedback">Lütfen geçerli bir e-posta adresi girin.</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label for="csContent" class="small font-weight-bold text-muted">İÇERİK *</label>
+                                <textarea class="form-control" id="csContent" rows="4" placeholder="Şikayet veya öneri detaylarınızı yazınız..." required></textarea>
+                                <div class="invalid-feedback">Lütfen şikayet veya öneri içeriğini yazın.</div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap: 10px;">
+                                <small class="text-muted"><i class="fa fa-info-circle mr-1"></i> Sunucu kodu kullanılmadan e-posta taslağı oluşturulur.</small>
+                                <button type="submit" class="btn-submit-contact">
+                                    <i class="fa fa-paper-plane mr-1"></i> Temsilciye E-posta Taslağı Aç
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -334,13 +376,13 @@
                     <div style="font-size: 40px; color: #16a34a; margin-bottom: 12px;">
                         <i class="fa fa-envelope-o"></i>
                     </div>
-                    <h5 class="font-weight-bold mb-2">Başvurunuzu E-posta ile İletin</h5>
-                    <p class="text-muted small mb-3">
+                    <h5 class="font-weight-bold mb-2" id="modalHeadingText">Başvurunuzu E-posta ile İletin</h5>
+                    <p class="text-muted small mb-3" id="modalDescText">
                         Bu demo sunucuya başvuru kaydetmez. Aşağıdaki düğme e-posta uygulamanızda başvuru taslağı açar; e-postayı göndermek için uygulamanızda onaylamanız gerekir.
                     </p>
                     <div class="p-3 bg-light border rounded mb-3 text-left small">
-                        <strong>Başvuru Sahibi:</strong> <span class="font-weight-bold text-dark" id="modalApplicantName">-</span><br>
-                        <strong>Kategori:</strong> <span class="font-weight-bold text-dark" id="modalApplicantTopic">-</span><br>
+                        <strong id="modalField1Label">Başvuru Sahibi:</strong> <span class="font-weight-bold text-dark" id="modalApplicantName">-</span><br>
+                        <strong id="modalField2Label">Kategori:</strong> <span class="font-weight-bold text-dark" id="modalApplicantTopic">-</span><br>
                     </div>
                     <a href="#" id="contactEmailDraft" class="btn btn-sm btn-primary w-100 mb-2" style="background:var(--hr-navy);border:none;font-weight:700"><i class="fa fa-envelope mr-1" aria-hidden="true"></i> E-posta Uygulamasını Aç</a>
                     <button type="button" class="btn btn-sm btn-primary w-100" data-dismiss="modal" style="background: var(--hr-navy); border: none; font-weight: 700;">
@@ -425,6 +467,10 @@
             var topic = $('#cTopic').val();
             var duzgunTel = telefonDuzelt(phoneVal);
 
+            $('#modalHeadingText').text('Başvurunuzu E-posta ile İletin');
+            $('#modalDescText').text('Bu demo sunucuya başvuru kaydetmez. Aşağıdaki düğme e-posta uygulamanızda başvuru taslağı açar; e-postayı göndermek için uygulamanızda onaylamanız gerekir.');
+            $('#modalField1Label').text('Başvuru Sahibi:');
+            $('#modalField2Label').text('Kategori:');
             $('#modalApplicantName').text(name);
             $('#modalApplicantTopic').text(topic);
 
@@ -444,6 +490,64 @@
 
             // Backend olmadığı için veriyi kaydetmiyoruz, formu sıfırlayıp onay penceresini açıyoruz
             $('#contactForm')[0].reset();
+            $('#contactSuccessModal').modal('show');
+        });
+
+        $('#csTitle, #csContent, #csEmail').on('input', function () {
+            $(this).removeClass('is-invalid');
+        });
+
+        // Şikayet ve Öneri Formu: başlık ve içerik bilgilerini temsilci e-posta taslağına aktarır
+        $('#complaintSuggestionForm').on('submit', function (e) {
+            e.preventDefault();
+
+            var titleInput = $('#csTitle');
+            var contentInput = $('#csContent');
+            var emailInput = $('#csEmail');
+
+            var titleVal = titleInput.val().trim();
+            var contentVal = contentInput.val().trim();
+            var senderEmail = emailInput.val().trim();
+            var hataVar = false;
+
+            titleInput.val(titleVal).removeClass('is-invalid');
+            contentInput.val(contentVal).removeClass('is-invalid');
+            emailInput.val(senderEmail).removeClass('is-invalid');
+
+            if (!titleVal) {
+                titleInput.addClass('is-invalid');
+                hataVar = true;
+            }
+            if (!contentVal) {
+                contentInput.addClass('is-invalid');
+                hataVar = true;
+            }
+            if (senderEmail && !epostaGecerliMi(senderEmail)) {
+                emailInput.addClass('is-invalid');
+                hataVar = true;
+            }
+            if (hataVar) return;
+
+            var bodyLines = [
+                'Alıcı: Müşteri İlişkileri Temsilcisi (bilgi@hubrobotic.com)',
+                'Başlık: ' + titleVal
+            ];
+            if (senderEmail) {
+                bodyLines.push('Gönderen E-posta: ' + senderEmail);
+            }
+            bodyLines.push('', 'İçerik:', contentVal);
+
+            var mailSubject = 'HubRobotic Şikayet / Öneri: ' + titleVal;
+
+            $('#modalHeadingText').text('Şikayet / Öneri E-posta Taslağı Hazır');
+            $('#modalDescText').text('Sunucu kodu kullanılmadan taslak oluşturuldu. Aşağıdaki düğme ile müşteri ilişkileri temsilcisine gönderilecek e-postayı açabilirsiniz.');
+            $('#modalField1Label').text('Başlık:');
+            $('#modalField2Label').text('Alıcı:');
+            $('#modalApplicantName').text(titleVal);
+            $('#modalApplicantTopic').text('Müşteri İlişkileri Temsilcisi (bilgi@hubrobotic.com)');
+            $('#contactEmailDraft').attr('href', 'mailto:bilgi@hubrobotic.com?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(bodyLines.join('\n')));
+
+            $('#complaintSuggestionForm')[0].reset();
             $('#contactSuccessModal').modal('show');
         });
 
