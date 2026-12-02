@@ -260,26 +260,58 @@
                 </div>
             </div>
 
-            <!-- Aylık katılım sütun grafiği -->
+          <!-- Aylık katılım sütun grafiği -->
             <div class="row">
-                <div class="col-12 mb-3">
+                <div class="col-12 mb-4">
                     <div class="chart-card h-100 mb-0">
                         <div class="chart-card-header">
                             <span>Aylık Atölye Katılımı</span>
                             <small class="text-muted">2026 Dönemi</small>
                         </div>
                         <div class="chart-card-body">
-                            <canvas id="monthlyParticipationChart" height="90"></canvas>
+                            <canvas id="monthlyParticipationChart" height="85"></canvas>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <p class="text-muted small text-center mt-4 mb-0">Gösterim amaçlı örnek değerlerdir; gerçek öğrenci, kit veya memnuniyet ölçümü değildir.</p>
+            <!-- Kit satış dağılımı ve kurs doluluk oranları -->
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="chart-card h-100 mb-0">
+                        <div class="chart-card-header">
+                            <span>Kategorilere Göre Kit Satışı</span>
+                            <small class="text-muted">Adet Dağılımı</small>
+                        </div>
+                        <div class="chart-card-body">
+                            <div style="position: relative; height: 270px;">
+                                <canvas id="kitCategoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="chart-card h-100 mb-0">
+                        <div class="chart-card-header">
+                            <span>Kurslara Göre Doluluk Oranı</span>
+                            <small class="text-muted">Kontenjan (%)</small>
+                        </div>
+                        <div class="chart-card-body">
+                            <div style="position: relative; height: 270px;">
+                                <canvas id="courseOccupancyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-muted small text-center mt-2 mb-0">Gösterim amaçlı örnek değerlerdir; gerçek öğrenci, kit veya memnuniyet ölçümü değildir.</p>
         </div>
     </section>
 
     <!-- Alt bilgi (Footer) -->
+    <!-- Footer -->
     <footer class="hr-site-footer py-5" style="background:#0B1F3A;color:#f8fafc;border-top:3px solid #00B8D9;">
         <div class="container">
             <div class="row">
@@ -304,7 +336,7 @@
                     <div class="d-flex" style="gap:14px">
                         <a href="#" aria-label="HubRobotic YouTube" style="color:#67e8f9"><i class="fa fa-youtube" aria-hidden="true"></i></a>
                         <a href="#" aria-label="HubRobotic LinkedIn" style="color:#67e8f9"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
-                        <a href="#" aria-label="HubRobotic Instagram" style="color:#67e8f9"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="HubRobotic Instagram" style="color:#67e8f0"><i class="fa fa-instagram" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -396,13 +428,19 @@
         Chart.defaults.global.defaultFontSize = 11;
         Chart.defaults.global.defaultFontColor = '#475569';
 
-        // Aylara göre katılım sütun grafiği
+       // Grafik yazı ayarları
+        Chart.defaults.global.defaultFontFamily = "'Roboto Condensed', sans-serif";
+        Chart.defaults.global.defaultFontSize = 12;
+        Chart.defaults.global.defaultFontColor = '#475569';
+
+        // 1. Aylara göre katılım sütun grafiği
         var ctxMonthly = document.getElementById('monthlyParticipationChart').getContext('2d');
         var monthlyChart = new Chart(ctxMonthly, {
             type: 'bar',
             data: {
                 labels: ['Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki'],
                 datasets: [{
+                    label: 'Katılımcı Sayısı',
                     data: [110, 145, 160, 130, 95, 70, 120, 230, 195],
                     backgroundColor: '#0B1F3A',
                     hoverBackgroundColor: '#00B8D9',
@@ -420,26 +458,125 @@
             }
         });
 
-        // Tema değişince grafik renklerini yeniler
+        // 2. Kategorilere göre kit satışı (halka grafik)
+        var ctxCategory = document.getElementById('kitCategoryChart').getContext('2d');
+        var kitCategoryChart = new Chart(ctxCategory, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Robot Kitleri',
+                    'Mikrodenetleyiciler',
+                    'Sensör ve Modüller',
+                    'Motor ve Sürücüler'
+                ],
+                datasets: [{
+                    data: [980, 1140, 820, 480],
+                    backgroundColor: ['#0B1F3A', '#00B8D9', '#C2410C', '#3b82f6'],
+                    hoverBackgroundColor: ['#163663', '#22d3ee', '#ea580c', '#60a5fa'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutoutPercentage: 58,
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 14,
+                        padding: 14
+                    }
+                },
+                tooltips: {
+                    callbacks: {
+                        label: function (tooltipItem, data) {
+                            var label = data.labels[tooltipItem.index] || '';
+                            var value = data.datasets[tooltipItem.datasetIndex].data[tooltipItem.index] || 0;
+                            return label + ': ' + value.toLocaleString('tr-TR') + ' adet';
+                        }
+                    }
+                }
+            }
+        });
+
+        // 3. Kurslara göre doluluk oranı (yatay çubuk grafik)
+        var ctxOccupancy = document.getElementById('courseOccupancyChart').getContext('2d');
+        var courseOccupancyChart = new Chart(ctxOccupancy, {
+            type: 'horizontalBar',
+            data: {
+                labels: ['Arduino', 'IoT', 'Raspberry Pi', 'ROS & Görüntü'],
+                datasets: [{
+                    label: 'Doluluk Oranı (%)',
+                    data: [96, 88, 82, 74],
+                    backgroundColor: '#00B8D9',
+                    hoverBackgroundColor: '#C2410C',
+                    barPercentage: 0.55
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                legend: { display: false },
+                tooltips: {
+                    callbacks: {
+                        label: function (tooltipItem, data) {
+                            var val = data.datasets[tooltipItem.datasetIndex].data[tooltipItem.index];
+                            return 'Doluluk: %' + val;
+                        }
+                    }
+                },
+                scales: {
+                    xAxes: [{
+                        ticks: {
+                            beginAtZero: true,
+                            max: 100,
+                            callback: function (value) { return '%' + value; }
+                        },
+                        gridLines: { color: '#e2e8f0', drawBorder: false }
+                    }],
+                    yAxes: [{
+                        gridLines: { display: false }
+                    }]
+                }
+            }
+        });
+
+        // Tema değişince tüm grafiklerin renklerini yeniler
         function applyChartTheme(isDark) {
             var labelColor = isDark ? '#e2e8f0' : '#475569';
             var gridColor = isDark ? '#334155' : '#e2e8f0';
+            var sliceBorderColor = isDark ? '#182645' : '#ffffff';
+
             Chart.defaults.global.defaultFontColor = labelColor;
+
+            // Sütun grafik
             monthlyChart.data.datasets[0].backgroundColor = isDark ? '#22d3ee' : '#0B1F3A';
             monthlyChart.data.datasets[0].hoverBackgroundColor = isDark ? '#67e8f9' : '#00B8D9';
             monthlyChart.options.scales.yAxes[0].ticks.fontColor = labelColor;
             monthlyChart.options.scales.yAxes[0].gridLines.color = gridColor;
             monthlyChart.options.scales.xAxes[0].ticks.fontColor = labelColor;
             monthlyChart.update();
+
+            // Halka grafik
+            kitCategoryChart.data.datasets[0].backgroundColor = isDark
+                ? ['#38bdf8', '#22d3ee', '#fb923c', '#818cf8']
+                : ['#0B1F3A', '#00B8D9', '#C2410C', '#3b82f6'];
+            kitCategoryChart.data.datasets[0].borderColor = sliceBorderColor;
+            kitCategoryChart.options.legend.labels.fontColor = labelColor;
+            kitCategoryChart.update();
+
+            // Yatay çubuk grafik
+            courseOccupancyChart.data.datasets[0].backgroundColor = isDark ? '#22d3ee' : '#00B8D9';
+            courseOccupancyChart.data.datasets[0].hoverBackgroundColor = isDark ? '#fb923c' : '#C2410C';
+            courseOccupancyChart.options.scales.xAxes[0].ticks.fontColor = labelColor;
+            courseOccupancyChart.options.scales.xAxes[0].gridLines.color = gridColor;
+            courseOccupancyChart.options.scales.yAxes[0].ticks.fontColor = labelColor;
+            courseOccupancyChart.update();
         }
 
         applyChartTheme(document.body.classList.contains('dark-mode'));
         document.addEventListener('hubrobotic:themechange', function (e) {
             applyChartTheme(e.detail && e.detail.theme === 'dark');
-        });
-
-        $(document).ready(function () {
-            updateCartBadge();
         });
     </script>
 </body>
