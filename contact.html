@@ -214,7 +214,7 @@
                         <div class="info-card">
                             <div class="info-icon"><i class="fa fa-map-marker"></i></div>
                             <div>
-                                <strong class="d-block text-dark">Proje Konumu</strong>
+                                <strong class="d-block text-dark">Konum</strong>
                                 <span class="text-muted small">Kocaeli Üniversitesi Umuttepe Yerleşkesi, 41380 İzmit / Kocaeli</span>
                             </div>
                         </div>
@@ -222,7 +222,7 @@
                         <div class="info-card">
                             <div class="info-icon"><i class="fa fa-envelope-o"></i></div>
                             <div>
-                                <strong class="d-block text-dark">Örnek Proje E-Postası</strong>
+                                <strong class="d-block text-dark">E-Posta</strong>
                                 <a class="text-muted small" href="mailto:bilgi@hubrobotic.com">bilgi@hubrobotic.com</a>
                             </div>
                         </div>
@@ -238,7 +238,7 @@
                         <div class="info-card">
                             <div class="info-icon"><i class="fa fa-clock-o"></i></div>
                             <div>
-                                <strong class="d-block text-dark">Örnek Çalışma Saatleri</strong>
+                                <strong class="d-block text-dark">Çalışma Saatleri</strong>
                                 <span class="text-muted small">Hafta İçi & Cumartesi: 09:00 - 18:30 (Pazar: Proje Takımları Özel İzinli)</span>
                             </div>
                         </div>
@@ -262,12 +262,11 @@
                         <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
                             <div>
                                 <h5 class="font-weight-bold mb-1" style="color: var(--hr-navy);">Talep & Başvuru Formu</h5>
-                            <span class="text-muted small">Gönderim, e-posta uygulamanızda bir taslak açar; e-postayı uygulamanızdan gönderebilirsiniz.</span>
+                                <span class="text-muted small">Gönderim, e-posta uygulamanızda bir taslak açar; e-postayı uygulamanızdan gönderebilirsiniz.</span>
                             </div>
-                            <span class="badge badge-light border text-info font-weight-bold p-2">Form Protokolü v2.6</span>
                         </div>
 
-                        <form id="contactForm">
+                       <form id="contactForm" novalidate>
                             <div class="form-row">
                                 <div class="form-group col-md-6 mb-3">
                                     <label for="cName" class="small font-weight-bold text-muted">AD SOYAD *</label>
@@ -275,14 +274,16 @@
                                 </div>
                                 <div class="form-group col-md-6 mb-3">
                                     <label for="cEmail" class="small font-weight-bold text-muted">E-POSTA ADRESİ *</label>
-                                    <input type="email" class="form-control" id="cEmail" placeholder="ornek@ogrenci.kou.edu.tr" required>
+                                    <input type="email" class="form-control" id="cEmail" placeholder="ornek@ogrenci.kou.edu.tr" autocomplete="email" required>
+                                    <div class="invalid-feedback">Lütfen geçerli bir e-posta adresi girin.</div>
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <div class="form-group col-md-6 mb-3">
                                     <label for="cPhone" class="small font-weight-bold text-muted">TELEFON NUMARASI *</label>
-                                    <input type="tel" class="form-control" id="cPhone" placeholder="05XX XXX XX XX" required>
+                                    <input type="tel" class="form-control" id="cPhone" placeholder="05XX XXX XX XX" inputmode="numeric" maxlength="11" autocomplete="tel" required>
+                                    <div class="invalid-feedback">Başında 0 olacak şekilde 11 haneli cep telefonu girin.</div>
                                 </div>
                                 <div class="form-group col-md-6 mb-3">
                                     <label for="cTopic" class="small font-weight-bold text-muted">BAŞVURU / İŞ BİRLİĞİ TÜRÜ *</label>
@@ -356,33 +357,92 @@
     <script src="js/bootstrap/bootstrap.min.js"></script>
 
     <script>
+        // Üst menüdeki sepet sayacını localStorage'dan çekip güncelliyoruz
         function updateCartBadge() {
             var cart = JSON.parse(localStorage.getItem('hubrobotic_cart') || '[]');
             var total = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
             $('#cartHeaderCount').text(total);
         }
 
+        // Kullanıcı boşluklu ya da +90 ile yazarsa sadece rakamları ayıklayıp 05... formatına çevirir
+        function telefonDuzelt(girilenTel) {
+            var rakamlar = String(girilenTel || '').replace(/\D/g, '');
+            if (rakamlar.startsWith('90') && rakamlar.length === 12) {
+                rakamlar = rakamlar.slice(2);
+            }
+            if (rakamlar.startsWith('5') && rakamlar.length === 10) {
+                rakamlar = '0' + rakamlar;
+            }
+            return rakamlar;
+        }
+
+        // 05 ile başlayan 11 haneli numara kontrolü
+        function telefonGecerliMi(girilenTel) {
+            return /^05[0-9]{9}$/.test(telefonDuzelt(girilenTel));
+        }
+
+        // Basit e-posta format kontrolü (@ ve nokta var mı diye bakar)
+        function epostaGecerliMi(girilenMail) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(girilenMail || '').trim());
+        }
+
+        // Telefon alanına yazarken sadece rakam bırak ve en fazla 11 hane ile sınırla
+        $('#cPhone').on('input', function () {
+            var sadeceRakam = $(this).val().replace(/\D/g, '').slice(0, 11);
+            $(this).val(sadeceRakam).removeClass('is-invalid');
+        });
+
+        // E-posta alanında yazarken kırmızı uyarı çerçevesini kaldır
+        $('#cEmail').on('input', function () {
+            $(this).removeClass('is-invalid');
+        });
+
         $('#contactForm').on('submit', function(e) {
             e.preventDefault();
 
-            var name = $('#cName').val();
+            var emailInput = $('#cEmail');
+            var phoneInput = $('#cPhone');
+            var emailVal = emailInput.val().trim();
+            var phoneVal = phoneInput.val().trim();
+            var hataVar = false;
+
+            emailInput.val(emailVal).removeClass('is-invalid');
+            phoneInput.removeClass('is-invalid');
+
+            // Hatalı giriş varsa modal açılmadan durdur
+            if (!epostaGecerliMi(emailVal)) {
+                emailInput.addClass('is-invalid');
+                hataVar = true;
+            }
+            if (!telefonGecerliMi(phoneVal)) {
+                phoneInput.addClass('is-invalid');
+                hataVar = true;
+            }
+            if (hataVar) return;
+
+            // Doğrulamadan geçtiyse mailto taslağını dolduruyoruz
+            var name = $('#cName').val().trim();
             var topic = $('#cTopic').val();
+            var duzgunTel = telefonDuzelt(phoneVal);
+
             $('#modalApplicantName').text(name);
             $('#modalApplicantTopic').text(topic);
+
             var emailBody = [
                 'Ad Soyad: ' + name,
-                'E-posta: ' + $('#cEmail').val().trim(),
-                'Telefon: ' + $('#cPhone').val().trim(),
+                'E-posta: ' + emailVal,
+                'Telefon: ' + duzgunTel,
                 'Başvuru türü: ' + topic,
                 'Kurum / takım: ' + $('#cOrg').val().trim(),
                 '',
                 'Talep / proje detayı:',
                 $('#cMsg').val().trim()
             ].join('\n');
+
             var emailSubject = 'HubRobotic başvuru: ' + topic;
             $('#contactEmailDraft').attr('href', 'mailto:bilgi@hubrobotic.com?subject=' + encodeURIComponent(emailSubject) + '&body=' + encodeURIComponent(emailBody));
 
-            // Başvuru yalnızca kullanıcının e-posta istemcisinden gönderilebilir.
+            // Backend olmadığı için veriyi kaydetmiyoruz, formu sıfırlayıp onay penceresini açıyoruz
             $('#contactForm')[0].reset();
             $('#contactSuccessModal').modal('show');
         });
@@ -411,7 +471,7 @@
             </div>
             <div class="col-md-4 mb-4">
                 <h6 class="font-weight-bold text-uppercase small mb-3" style="color:#67e8f9">Konum &amp; İletişim</h6>
-                <address class="small mb-3" style="color:#cbd5e1;line-height:1.7">KOÜ Teknopark (proje konumu)<br>Umuttepe / Kocaeli<br>Telefon: <a href="tel:+902623031000" style="color:#67e8f9">+90 (262) 303 10 00</a><br>Site: <a href="index.html" style="color:#67e8f9">HubRobotic</a><br>Örnek e-posta: <a href="mailto:bilgi@hubrobotic.com" style="color:#67e8f9">bilgi@hubrobotic.com</a></address>
+                <address class="small mb-3" style="color:#cbd5e1;line-height:1.7">KOÜ Teknopark (proje konumu)<br>Umuttepe / Kocaeli<br>Telefon: <a href="tel:+902623031000" style="color:#67e8f9">+90 (262) 303 10 00</a><br>Site: <a href="index.html" style="color:#67e8f9">HubRobotic</a><br>E-posta: <a href="mailto:bilgi@hubrobotic.com" style="color:#67e8f9">bilgi@hubrobotic.com</a></address>
                 <div class="d-flex" style="gap:14px">
                     <a href="https://www.youtube.com/c/kocaeli%C3%BCniversitesi" target="_blank" rel="noopener noreferrer" aria-label="Kocaeli Üniversitesi YouTube" style="color:#67e8f9"><i class="fa fa-youtube" aria-hidden="true"></i></a>
                     <a href="https://www.linkedin.com/school/kocaeli-university/" target="_blank" rel="noopener noreferrer" aria-label="Kocaeli Üniversitesi LinkedIn" style="color:#67e8f9"><i class="fa fa-linkedin" aria-hidden="true"></i></a>

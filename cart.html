@@ -10,7 +10,7 @@
     <title>Sepetim | HubRobotic Akademi</title>
     <link rel="shortcut icon" href="img/favicon.ico">
 
-    <!-- Global Stylesheets -->
+    <!-- Genel Stil Dosyaları -->
     <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,700,700i" rel="stylesheet">
     <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
@@ -18,17 +18,12 @@
     <link rel="stylesheet" href="css/owl-carousel/owl.carousel.min.css">
     <link rel="stylesheet" href="css/owl-carousel/owl.theme.default.min.css">
     <link rel="stylesheet" href="css/style.css">
-    
-    <!-- HubRobotic Marka Stili -->
-  
     <link rel="stylesheet" href="css/theme.css">
-</head>
+  </head>
 
   <body id="page-top">
 
-    <!--====================================================
-                             HEADER / NAVBAR
-    ======================================================--> 
+    <!-- Üst Bilgi Çubuğu ve Ana Menü -->
     <header class="hr-site-header">
     <div class="topmenu hr-topbar">
         <div class="container hr-topbar__inner">
@@ -81,9 +76,7 @@
     </nav>
 </header> 
 
-    <!--====================================================
-                        SAYFA BAŞLIĞI
-    ======================================================-->
+    <!-- Sayfa Üst Başlık Alanı -->
     <div class="overlay-contact-h"></div>
     <section class="bg-parallax contact-h-bg py-5" style="background: linear-gradient(135deg, #0B1F3A 0%, #122B4E 100%);">
       <div class="container text-center py-4">
@@ -93,14 +86,12 @@
       </div>
     </section>
 
-    <!--====================================================
-                        SEPET İÇERİĞİ
-    ======================================================-->
+    <!-- Sepet Tablosu ve Sipariş Özeti -->
     <section class="py-5">
       <div class="container">
         <div class="row">
           
-          <!-- Sol Kolon: Sepet Tablosu -->
+          <!-- Sol Taraf: Sepete Eklenen Ürünler -->
           <div class="col-lg-8 mb-4">
             <div class="card border-0 shadow-sm p-4">
               <div class="table-responsive">
@@ -114,19 +105,22 @@
                       <th class="py-3">Sil</th>
                     </tr>
                   </thead>
+                  <!-- JS tarafında localStorage'daki ürünler buraya basılıyor -->
                   <tbody id="cartItemsBody"></tbody>
                 </table>
               </div>
 
-              <!-- Kupon ve Sepeti Güncelle Butonları -->
-              <div class="row align-items-center mt-4 pt-3 border-top">
+              <!-- İndirim Kuponu ve Mağazaya Dönüş -->
+              <div class="row align-items-start mt-4 pt-3 border-top">
                 <div class="col-md-7 mb-3 mb-md-0">
                   <div class="input-group">
-                    <input type="text" class="form-control" placeholder="İndirim Kupon Kodu (Örn: TEKNOFEST)">
+                    <input type="text" class="form-control" id="couponCodeInput" placeholder="İndirim Kupon Kodu (Örn: TEKNOFEST)">
                     <div class="input-group-append">
-                      <button class="btn btn-dark" type="button" style="background-color: var(--hr-navy);">Kuponu Uygula</button>
+                      <button class="btn btn-dark" type="button" id="applyCouponBtn" style="background-color: var(--hr-navy);">Kuponu Uygula</button>
                     </div>
                   </div>
+                  <!-- Kupon geçerli/geçersiz uyarı yazısı -->
+                  <div id="couponStatusMsg" class="small mt-2"></div>
                 </div>
                 <div class="col-md-5 text-md-right">
                   <a href="shop.html" class="btn btn-outline-secondary btn-sm"><i class="fa fa-arrow-left mr-1"></i> Alışverişe Devam Et</a>
@@ -136,7 +130,7 @@
             </div>
           </div>
 
-          <!-- Sağ Kolon: Sipariş Özeti -->
+          <!-- Sağ Taraf: Tutar Hesabı ve Onay Butonu -->
           <div class="col-lg-4">
             <div class="card border-0 shadow-sm p-4">
               <h5 class="font-weight-bold mb-3 pb-2 border-bottom" style="color: var(--hr-navy);">Sipariş Özeti</h5>
@@ -145,6 +139,11 @@
                 <li class="d-flex justify-content-between py-2 text-muted">
                   <span>Ara Toplam</span>
                   <span class="font-weight-bold text-dark" id="cartSubtotal">0 ₺</span>
+                </li>
+                <!-- TEKNOFEST kuponu girilince burası görünür hale gelir -->
+                <li class="d-none justify-content-between py-2 text-success" id="discountRow">
+                  <span>Kupon İndirimi (TEKNOFEST)</span>
+                  <span class="font-weight-bold" id="cartDiscount">-100 ₺</span>
                 </li>
                 <li class="d-flex justify-content-between py-2 text-muted">
                   <span>Kargo Ücreti</span>
@@ -176,13 +175,12 @@
       </div>
     </section>
 
+    <!-- Sipariş Tamamlandı Penceresi -->
     <div class="modal fade" id="orderCompleteModal" tabindex="-1" role="dialog" aria-labelledby="orderCompleteTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered" role="document"><div class="modal-content"><div class="modal-header bg-success text-white"><h5 class="modal-title font-weight-bold" id="orderCompleteTitle"><i class="fa fa-check-circle mr-2"></i>Sipariş talebiniz alındı</h5><button type="button" class="close text-white" data-dismiss="modal" aria-label="Kapat"><span aria-hidden="true">&times;</span></button></div><div class="modal-body"><p class="mb-2">Demo siparişiniz oluşturuldu. Gerçek ödeme veya sunucuya sipariş gönderimi yapılmadı.</p><p class="mb-0">Sipariş numarası: <strong id="orderReference"></strong></p></div><div class="modal-footer"><button type="button" class="btn btn-primary" data-dismiss="modal">Tamam</button></div></div></div>
     </div>
 
-    <!--====================================================
-                          FOOTER
-    ======================================================--> 
+    <!-- Alt Bilgi (Footer) --> 
     <footer class="hr-site-footer py-5" style="background:#0B1F3A;color:#f8fafc;border-top:3px solid #00B8D9;">
     <div class="container">
         <div class="row">
@@ -202,7 +200,7 @@
             </div>
             <div class="col-md-4 mb-4">
                 <h6 class="font-weight-bold text-uppercase small mb-3" style="color:#67e8f9">Konum &amp; İletişim</h6>
-                <address class="small mb-3" style="color:#cbd5e1;line-height:1.7">KOÜ Teknopark (proje konumu)<br>Umuttepe / Kocaeli<br>Telefon: <a href="tel:+902623031000" style="color:#67e8f9">+90 (262) 303 10 00</a><br>Site: <a href="index.html" style="color:#67e8f9">HubRobotic</a><br>Örnek e-posta: <a href="mailto:bilgi@hubrobotic.com" style="color:#67e8f9">bilgi@hubrobotic.com</a></address>
+                <address class="small mb-3" style="color:#cbd5e1;line-height:1.7">KOÜ Teknopark (proje konumu)<br>Umuttepe / Kocaeli<br>Telefon: <a href="tel:+902623031000" style="color:#67e8f9">+90 (262) 303 10 00</a><br>Site: <a href="index.html" style="color:#67e8f9">HubRobotic</a><br>E-posta: <a href="mailto:bilgi@hubrobotic.com" style="color:#67e8f9">bilgi@hubrobotic.com</a></address>
                 <div class="d-flex" style="gap:14px">
                     <a href="https://www.youtube.com/c/kocaeli%C3%BCniversitesi" target="_blank" rel="noopener noreferrer" aria-label="Kocaeli Üniversitesi YouTube" style="color:#67e8f9"><i class="fa fa-youtube" aria-hidden="true"></i></a>
                     <a href="https://www.linkedin.com/school/kocaeli-university/" target="_blank" rel="noopener noreferrer" aria-label="Kocaeli Üniversitesi LinkedIn" style="color:#67e8f9"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
@@ -217,7 +215,7 @@
     </div>
 </footer>
 
-    <!-- Global JavaScript -->
+    <!-- JavaScript Dosyaları -->
     <script src="js/jquery/jquery.min.js"></script>
     <script src="js/popper/popper.min.js"></script>
     <script src="js/bootstrap/bootstrap.min.js"></script>
@@ -225,10 +223,14 @@
     <script src="js/owl-carousel/owl.carousel.min.js"></script>
     <script src="js/jquery-easing/jquery.easing.min.js"></script> 
     <script src="js/custom.js"></script>
+
+    <!-- Sepet Hesaplama ve TEKNOFEST Kupon İşlemleri -->
     <script>
       (function () {
         var storageKey = 'hubrobotic_cart';
+        var kuponIndirimi = 0; // TEKNOFEST kodu girilince 100 olur
 
+        // localStorage içindeki sepet listesini okur
         function readCart() {
           try {
             var saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
@@ -238,10 +240,12 @@
           }
         }
 
+        // Güncel sepeti tekrar localStorage'a yazar
         function saveCart(cart) {
           localStorage.setItem(storageKey, JSON.stringify(cart));
         }
 
+        // Metin halindeki fiyatı sayıya çevirir (Örn: "750 ₺" -> 750)
         function priceToNumber(price) {
           if (typeof price === 'number') return price;
           var normalized = String(price || '').replace(/[^0-9,.-]/g, '').replace(/\./g, '').replace(',', '.');
@@ -249,10 +253,12 @@
           return Number.isFinite(parsed) ? parsed : 0;
         }
 
+        // Sayıyı TL formatında gösterir
         function money(amount) {
           return amount.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' ₺';
         }
 
+        // Sepet tablosunu ve sağdaki toplam tutarları ekrana çizer
         function renderCart() {
           var cart = readCart();
           var body = document.getElementById('cartItemsBody');
@@ -261,6 +267,7 @@
 
           if (!cart.length) {
             body.innerHTML = '<tr><td colspan="5" class="py-5 text-muted">Sepetiniz boş. Ürünleri mağazadan ekleyebilirsiniz.</td></tr>';
+            kuponIndirimi = 0; // Sepet boşsa kuponu da sıfırla
           } else {
             body.innerHTML = cart.map(function (item, index) {
               var quantity = Math.min(10, Math.max(1, parseInt(item.qty, 10) || 1));
@@ -282,9 +289,23 @@
             }).join('');
           }
 
+          // Uygulanacak indirim ara toplamı geçmesin diye kontrol ediyoruz
+          var aktifIndirim = cart.length ? Math.min(total, kuponIndirimi) : 0;
+          var indirimliToplam = Math.max(0, total - aktifIndirim);
+          var discountRow = document.getElementById('discountRow');
+
+          if (aktifIndirim > 0) {
+            discountRow.classList.remove('d-none');
+            discountRow.classList.add('d-flex');
+            document.getElementById('cartDiscount').textContent = '-' + money(aktifIndirim);
+          } else {
+            discountRow.classList.remove('d-flex');
+            discountRow.classList.add('d-none');
+          }
+
           document.getElementById('cartSubtotal').textContent = money(total);
-          document.getElementById('cartTax').textContent = money(total * 20 / 120);
-          document.getElementById('cartGrandTotal').textContent = money(total);
+          document.getElementById('cartTax').textContent = money(indirimliToplam * 20 / 120);
+          document.getElementById('cartGrandTotal').textContent = money(indirimliToplam);
           document.getElementById('cartHeaderCount').textContent = count;
           document.getElementById('checkoutButton').disabled = !cart.length;
         }
@@ -295,6 +316,36 @@
           });
         }
 
+        // Kuponu Uygula butonuna basılınca büyük harf TEKNOFEST kontrolü yapar
+        document.getElementById('applyCouponBtn').addEventListener('click', function () {
+          var cart = readCart();
+          var input = document.getElementById('couponCodeInput');
+          var statusEl = document.getElementById('couponStatusMsg');
+          var girilenKod = input.value.trim();
+
+          if (!cart.length) {
+            kuponIndirimi = 0;
+            statusEl.className = 'small mt-2 text-danger';
+            statusEl.textContent = 'Kupon kullanmak için önce sepete ürün eklemelisiniz.';
+            renderCart();
+            return;
+          }
+
+          // Sadece büyük harflerle TEKNOFEST yazıldığında 100 TL düş
+          if (girilenKod === 'TEKNOFEST') {
+            kuponIndirimi = 100;
+            statusEl.className = 'small mt-2 text-success font-weight-bold';
+            statusEl.textContent = 'TEKNOFEST kuponu uygulandı: 100 ₺ indirim tanımlandı.';
+          } else {
+            kuponIndirimi = 0;
+            statusEl.className = 'small mt-2 text-danger';
+            statusEl.textContent = 'Geçersiz kupon kodu. Kodu büyük harflerle TEKNOFEST olarak girin.';
+          }
+
+          renderCart();
+        });
+
+        // Ürün adedi değişince sepeti ve toplamı yeniler
         document.getElementById('cartItemsBody').addEventListener('change', function (event) {
           if (!event.target.classList.contains('cart-quantity')) return;
           var row = event.target.closest('tr');
@@ -306,6 +357,7 @@
           renderCart();
         });
 
+        // Çöp kutusuna basınca ilgili ürünü sepetten çıkarır
         document.getElementById('cartItemsBody').addEventListener('click', function (event) {
           var button = event.target.closest('.remove-cart-item');
           if (!button) return;
@@ -317,16 +369,21 @@
           renderCart();
         });
 
+        // Siparişi Tamamla butonuna basınca demo sipariş numarası üretir
         document.getElementById('checkoutButton').addEventListener('click', function () {
           var cart = readCart();
           if (!cart.length) return;
           var orderNumber = 'HR-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000);
+          kuponIndirimi = 0;
+          document.getElementById('couponCodeInput').value = '';
+          document.getElementById('couponStatusMsg').textContent = '';
           saveCart([]);
           renderCart();
           document.getElementById('orderReference').textContent = orderNumber;
           $('#orderCompleteModal').modal('show');
         });
 
+        // Sayfa açılır açılmaz sepeti yükle
         renderCart();
       }());
     </script>

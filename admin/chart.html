@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../font-awesome-4.7.0/css/font-awesome.min.css">
 
     <style>
+        /* Panelin ana renk değişkenleri */
         :root {
             --c-navy: #0B1F3A;
             --c-cyan: #00B8D9;
@@ -32,6 +33,7 @@
             padding: 0;
         }
 
+        /* En üstteki yönetim konsolu barı */
         .sys-header {
             background-color: var(--c-navy);
             color: #ffffff;
@@ -79,6 +81,7 @@
             gap: 10px;
         }
 
+        /* Sekme geçiş çubuğu */
         .nav-tabs-console {
             border-bottom: 1px solid var(--c-border);
             margin-bottom: 16px;
@@ -107,6 +110,7 @@
             margin-bottom: 16px;
         }
 
+        /* Üstteki özet kutuları */
         .metric-cell {
             padding: 12px 16px;
             border-right: 1px solid var(--c-border);
@@ -150,6 +154,7 @@
             position: relative;
         }
 
+        /* Yönetim tabloları */
         .admin-table {
             width: 100%;
             margin-bottom: 0;
@@ -242,6 +247,7 @@
             padding: 4px 8px;
         }
 
+        /* Karanlık mod ayarları */
         body.dark-mode {
             --c-bg: #0b1523;
             --c-text: #e2e8f0;
@@ -313,16 +319,19 @@
         body.dark-mode input::placeholder,
         body.dark-mode textarea::placeholder { color: #a5b4c7; }
 
+        /* Sekme panellerinin üst üste binmesini engellemek için sadece .active görünsün */
         #adminTabContent > .tab-pane {
-            display: none;
+            display: none !important;
             opacity: 1;
             transition: none;
         }
         #adminTabContent > .tab-pane.active {
-            display: block;
+            display: block !important;
             opacity: 1;
         }
     </style>
+
+    <!-- Giriş yapılmamışsa doğrudan login sayfasına atıyoruz -->
     <script>
         if (sessionStorage.getItem('hubrobotic_admin_session') !== 'demo-session') {
             window.location.replace('index.html');
@@ -332,6 +341,7 @@
 
 <body>
 
+    <!-- Üst Konsol Başlığı -->
     <header class="sys-header">
         <a href="../index.html" class="sys-brand">
             HubRobotic <span style="font-weight: 400; color: #94a3b8; margin-left: 6px; font-size: 13px;">| Yönetim Konsolu</span>
@@ -345,6 +355,7 @@
         </div>
     </header>
 
+    <!-- Ana Yönetim Sekmeleri -->
     <ul class="nav nav-tabs nav-tabs-console" id="adminTabs" role="tablist">
         <li class="nav-item">
             <a class="nav-link active" id="tab-workshops-link" data-toggle="tab" href="#tab-workshops" role="tab">
@@ -366,7 +377,7 @@
     <div class="tab-content" id="adminTabContent">
 
         <!-- SEKME 1: ATÖLYE & LABORATUVAR TAKİBİ -->
-        <div class="tab-pane fade show active" id="tab-workshops" role="tabpanel">
+        <div class="tab-pane active" id="tab-workshops" role="tabpanel">
             <div class="workspace-toolbar">
                 <div>
                     <span class="text-muted" style="font-size: 12px;">Rapor Kapsamı:</span>
@@ -374,18 +385,17 @@
                     <div class="text-muted small">İstatistikler proje demosu için örnek değerlerdir.</div>
                 </div>
                 <div class="d-flex align-items-center">
-                    <div class="btn-group btn-group-sm mr-3">
+                    <!-- Zaman aralığı filtre butonları -->
+                    <div class="btn-group btn-group-sm">
                         <button type="button" class="btn btn-outline-secondary btn-period active" data-period="all">Tüm Dönem</button>
                         <button type="button" class="btn btn-outline-secondary btn-period" data-period="last30">Son 30 Gün</button>
                         <button type="button" class="btn btn-outline-secondary btn-period" data-period="weekly">Haftalık</button>
                     </div>
-                    <button type="button" class="btn btn-sm btn-primary" id="btnOpenNewWorkshopModal" style="background: var(--c-orange); border: none; font-size: 12px; font-weight: 600;">
-                        <i class="fa fa-plus"></i> Yeni Atölye Aç
-                    </button>
                 </div>
             </div>
 
             <div class="container-fluid px-3 pt-3">
+                <!-- Özet İstatistik Kartları -->
                 <div class="data-panel">
                     <div class="row no-gutters">
                         <div class="col-md-3 metric-cell">
@@ -411,6 +421,7 @@
                     </div>
                 </div>
 
+                <!-- Grafik Alanları -->
                 <div class="row">
                     <div class="col-lg-8 pr-lg-2">
                         <div class="data-panel">
@@ -436,6 +447,7 @@
                     </div>
                 </div>
 
+                <!-- Müfredat ve Atölye Çizelgesi -->
                 <div class="data-panel">
                     <div class="panel-heading">
                         <div>
@@ -446,7 +458,11 @@
                             <button class="btn btn-sm btn-outline-secondary mr-2" id="btnExportCSV" style="font-size: 11.5px; padding: 2px 8px;">
                                 <i class="fa fa-download mr-1"></i> CSV İndir
                             </button>
-                            <input type="text" id="workshopSearchBox" class="form-control form-control-compact" style="width: 180px;" placeholder="Atölye ara...">
+                            <input type="text" id="workshopSearchBox" class="form-control form-control-compact mr-2" style="width: 180px;" placeholder="Atölye ara...">
+                            <!-- Yeni Atölye Aç butonu çizelge başlığında -->
+                            <button type="button" class="btn btn-sm btn-primary" id="btnOpenNewWorkshopModal" style="background: var(--c-orange); border: none; font-size: 11.5px; font-weight: 600; padding: 3px 9px;">
+                                <i class="fa fa-plus"></i> Yeni Atölye Aç
+                            </button>
                         </div>
                     </div>
                     <div class="table-responsive">
@@ -470,7 +486,7 @@
         </div>
 
         <!-- SEKME 2: DONANIM KİTİ & MAĞAZA ENVANTERİ -->
-        <div class="tab-pane fade" id="tab-inventory" role="tabpanel">
+        <div class="tab-pane" id="tab-inventory" role="tabpanel">
             <div class="workspace-toolbar">
                 <div>
                     <span class="text-muted" style="font-size: 12px;">Mağaza Veritabanı:</span>
@@ -513,7 +529,7 @@
         </div>
 
         <!-- SEKME 3: DUYURU YÖNETİMİ -->
-        <div class="tab-pane fade" id="tab-announcements" role="tabpanel">
+        <div class="tab-pane" id="tab-announcements" role="tabpanel">
             <div class="workspace-toolbar">
                 <div>
                     <strong style="font-size:12.5px;">Duyuru ve Haber Yönetimi</strong>
@@ -621,6 +637,16 @@
                                 <input type="text" class="form-control form-control-sm" id="pCurriculum" placeholder="Örn: HR-305 Mikrodenetleyiciler" required>
                             </div>
                         </div>
+                        <!-- Ürün görseli seçme alanı: varsayılan görsel gelmez, dosya seçilince önizleme açılır -->
+                        <div class="form-group mb-2">
+                            <label for="pImageFile" class="small text-muted mb-1 font-weight-bold">ÜRÜN GÖRSELİ</label>
+                            <input type="file" class="form-control-file" id="pImageFile" accept="image/png,image/jpeg,image/webp,image/gif">
+                            <small class="form-text text-muted">İsteğe bağlı görsel seçin; seçilen görsel otomatik boyutlandırılır.</small>
+                            <div id="pImagePreviewWrap" class="mt-2 align-items-center border rounded p-2" style="display: none;">
+                                <img id="pImagePreview" src="" alt="Ürün görseli önizleme" style="width: 64px; height: 64px; object-fit: cover; border-radius: 2px; flex-shrink: 0;">
+                                <div class="ml-2 small text-muted" id="pImagePreviewLabel"></div>
+                            </div>
+                        </div>
                         <div class="form-group mb-1">
                             <label class="small text-muted mb-1 font-weight-bold">KISA TEKNİK AÇIKLAMA</label>
                             <textarea class="form-control form-control-sm" id="pDesc" rows="2" placeholder="Sensör özellikleri, sürücüler ve paket içeriği..." required></textarea>
@@ -698,17 +724,26 @@
         </div>
     </div>
 
-    <!-- Kütüphaneler -->
+    <!-- Gerekli JS Kütüphaneleri -->
     <script src="../js/jquery/jquery.min.js"></script>
     <script src="../js/popper/popper.min.js"></script>
     <script src="../js/bootstrap/bootstrap.min.js"></script>
     <script src="js/chart.min.js"></script>
 
     <script>
+        // Sekme değişiminde diğer sekmelerin aktif sınıflarını temizleyip tek panel gösterir
+        $('#adminTabs a[data-toggle="tab"]').on('show.bs.tab', function (event) {
+            var targetSelector = $(event.target).attr('href');
+            $('#adminTabContent > .tab-pane').removeClass('active show');
+            $(targetSelector).addClass('active');
+        });
+
+        // Chart.js varsayılan yazı tiplerini sadeleştiriyoruz
         Chart.defaults.global.defaultFontFamily = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
         Chart.defaults.global.defaultFontSize = 11;
         Chart.defaults.global.defaultFontColor = '#475569';
 
+        // Sol taraftaki sütun grafik: dönemlere göre katılım sayılarını gösterir
         var ctxTrend = document.getElementById('mainTrendChart').getContext('2d');
         var trendChart = new Chart(ctxTrend, {
             type: 'bar',
@@ -732,6 +767,7 @@
             }
         });
 
+        // Sağ taraftaki halka grafik: donanım setlerinin kullanım yüzdeleri
         var ctxHw = document.getElementById('hardwareShareChart').getContext('2d');
         var hwChart = new Chart(ctxHw, {
             type: 'doughnut',
@@ -752,6 +788,7 @@
             }
         });
 
+        // Karanlık mod değiştiğinde grafik çizgi ve yazı renklerini günceller
         function updateDashboardChartsTheme(isDark) {
             var labelColor = isDark ? '#e2e8f0' : '#475569';
             var gridColor = isDark ? '#334155' : '#e2e8f0';
@@ -771,6 +808,7 @@
             updateDashboardChartsTheme(event.detail && event.detail.theme === 'dark');
         });
 
+        // Demo istatistikler için dönem bazlı örnek veriler
         const filterData = {
             all: {
                 label: "Örnek Gösterim Verisi · 2026 Güz Dönemi",
@@ -819,6 +857,7 @@
             }
         };
 
+        // Dönem butonuna basınca kartları ve sol grafiği yeniliyoruz
         $('.btn-period').on('click', function() {
             $('.btn-period').removeClass('active');
             $(this).addClass('active');
@@ -844,7 +883,7 @@
             trendChart.update();
         });
 
-        // 1. ATÖLYE YÖNETİMİ
+        // 1. ATÖLYE ÇİZELGESİ İŞLEMLERİ
         const defaultWorkshops = [
             { code: "HR-101", title: "Temel Robotik Kodlama & Arduino C++", teacher: "Müh. Ahmet Yılmaz", quota: "24 / 24", hardware: "Arduino Geliştirici Kiti V2", status: "Hafta 8 / 12", active: true },
             { code: "HR-204", title: "Otonom Çizgi Takip & PID Kontrol", teacher: "Arş. Gör. Samet Kaya", quota: "18 / 20", hardware: "QTR-8A Mobil Robot Platformu", status: "Hafta 6 / 12", active: true },
@@ -871,6 +910,7 @@
             renderWorkshops();
         }
 
+        // Atölye satırlarını tabloya basar
         function renderWorkshops() {
             var list = getWorkshops();
             var tbody = $('#workshopTableBody');
@@ -897,6 +937,7 @@
             $('#workshopCountBadge').text(list.length + ' Kayıt');
         }
 
+        // Yeni atölye penceresini sıfırlayıp açar
         $('#btnOpenNewWorkshopModal').on('click', function() {
             $('#wsForm')[0].reset();
             $('#wsFormIndex').val('-1');
@@ -945,6 +986,7 @@
             $('#workshopModal').modal('hide');
         });
 
+        // Çizelge içindeki arama kutusu
         $('#workshopSearchBox').on('keyup', function() {
             var val = $(this).val().toLowerCase();
             $('#workshopTableBody tr').filter(function() {
@@ -952,6 +994,7 @@
             });
         });
 
+        // Atölye tablosunu Türkçe karakter bozulmadan CSV olarak indirir
         $('#btnExportCSV').on('click', function() {
             var list = getWorkshops();
             var csvContent = "\uFEFF";
@@ -979,6 +1022,60 @@
             { id: 6, code: "ARM-205", category: "gelistirici", categoryName: "Manipülatör & Kinematik", title: "4 Eksenli Metal Servo Robot Kol", desc: "Ters kinematik hesaplamalarına uygun tam metal mafsal gövdesi, 4 adet metal dişli MG996R servo ve analog joystick kontrol kartı.", price: "3.600 ₺", img: "img/shop/4-eksenli-metal-servo-robot-kol.jpg", curriculum: "HR-205 Robotik Manipülatörler" }
         ];
 
+        var pendingProductImage = "";
+
+        // Göreli resim yolunu admin klasöründen düzgün açılacak şekilde çözer
+        function resolveAdminImageSrc(imgPath) {
+            var raw = String(imgPath || "").trim();
+            if (!raw) return "";
+            if (/^(data:image\/|https?:\/\/|\.\.\/|\/)/i.test(raw)) return raw;
+            return "../" + raw;
+        }
+
+        // Görsel seçildiğinde veya mevcut görsel varsa önizlemeyi gösterir; boşsa gizler
+        function setProductImagePreview(imgPath, labelText) {
+            pendingProductImage = String(imgPath || "").trim();
+            if (!pendingProductImage) {
+                $('#pImagePreview').attr('src', '');
+                $('#pImagePreviewLabel').text('');
+                $('#pImagePreviewWrap').hide().css('display', 'none');
+                return;
+            }
+            $('#pImagePreview').attr('src', resolveAdminImageSrc(pendingProductImage));
+            $('#pImagePreviewLabel').text(labelText || "Seçili ürün görseli");
+            $('#pImagePreviewWrap').show().css('display', 'flex');
+        }
+
+        // Yüklenen büyük görselleri otomatik küçültüp sıkıştırarak localStorage sınırını korur
+        function resizeProductImageFile(file, maxWidth, quality, callback) {
+            var reader = new FileReader();
+            reader.onload = function (event) {
+                var img = new Image();
+                img.onload = function () {
+                    var width = img.width || maxWidth;
+                    var height = img.height || maxWidth;
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    var canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    var ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    callback(null, canvas.toDataURL('image/jpeg', quality), width, height);
+                };
+                img.onerror = function () {
+                    callback(new Error('Görsel okunamadı.'));
+                };
+                img.src = event.target.result;
+            };
+            reader.onerror = function () {
+                callback(new Error('Dosya okunamadı.'));
+            };
+            reader.readAsDataURL(file);
+        }
+
         function getCatalog() {
             var data = localStorage.getItem('hubrobotic_catalog');
             if (!data) {
@@ -1002,8 +1099,14 @@
         }
 
         function saveCatalog(data) {
-            localStorage.setItem('hubrobotic_catalog', JSON.stringify(data));
-            renderProducts();
+            try {
+                localStorage.setItem('hubrobotic_catalog', JSON.stringify(data));
+                renderProducts();
+                return true;
+            } catch (error) {
+                alert('Görsel veya katalog verisi tarayıcı depolama sınırını aştı. Daha küçük bir görsel deneyin.');
+                return false;
+            }
         }
 
         function renderProducts() {
@@ -1012,13 +1115,22 @@
             tbody.empty();
 
             list.forEach(function(p, idx) {
+                var thumbSrc = resolveAdminImageSrc(p.img);
+                var thumbHtml = thumbSrc
+                    ? `<img src="${escapeAdminHtml(thumbSrc)}" alt="${escapeAdminHtml(p.title)}" style="width: 36px; height: 36px; object-fit: cover; border-radius: 2px; margin-right: 8px; flex-shrink: 0;">`
+                    : '';
                 var row = `
                     <tr>
-                        <td><span style="font-family: Consolas, monospace; font-weight: 700;">${p.code}</span></td>
-                        <td><strong>${p.title}</strong></td>
-                        <td><span class="badge badge-light border">${p.categoryName || p.category}</span></td>
-                        <td style="font-family: Consolas, monospace; font-weight: 700; color: var(--c-navy);">${p.price}</td>
-                        <td><small class="text-muted">${p.curriculum || '-'}</small></td>
+                        <td><span style="font-family: Consolas, monospace; font-weight: 700;">${escapeAdminHtml(p.code)}</span></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                ${thumbHtml}
+                                <strong>${escapeAdminHtml(p.title)}</strong>
+                            </div>
+                        </td>
+                        <td><span class="badge badge-light border">${escapeAdminHtml(p.categoryName || p.category)}</span></td>
+                        <td style="font-family: Consolas, monospace; font-weight: 700; color: var(--c-navy);">${escapeAdminHtml(p.price)}</td>
+                        <td><small class="text-muted">${escapeAdminHtml(p.curriculum || '-')}</small></td>
                         <td><span class="tech-tag tag-active">Stokta Mevcut</span></td>
                         <td style="text-align: right;">
                             <button class="btn-tbl-action btn-edit-prod" data-index="${idx}" title="Düzenle"><i class="fa fa-pencil"></i></button>
@@ -1031,16 +1143,20 @@
             $('#productCountBadge').text(list.length + ' Donanım Kiti');
         }
 
+        // Yeni ürün modalını sıfırlayıp varsayılan görsel olmadan açar
         $('#btnOpenNewProductModal').on('click', function() {
             $('#prodForm')[0].reset();
             $('#prodFormIndex').val('-1');
             $('#prodModalHeading').text('Yeni Donanım Kiti Ekle');
+            setProductImagePreview("", "");
             $('#productModal').modal('show');
         });
 
+        // Mevcut ürün düzenlenirken varsa kendi görselini önizlemeye getirir
         $(document).on('click', '.btn-edit-prod', function() {
             var idx = $(this).data('index');
             var p = getCatalog()[idx];
+            $('#prodForm')[0].reset();
             $('#prodFormIndex').val(idx);
             $('#pCode').val(p.code);
             $('#pCategory').val(p.category);
@@ -1049,7 +1165,30 @@
             $('#pCurriculum').val(p.curriculum);
             $('#pDesc').val(p.desc);
             $('#prodModalHeading').text('Donanım Kitini Düzenle');
+            setProductImagePreview(p.img || "", p.img ? "Mevcut ürün görseli" : "");
             $('#productModal').modal('show');
+        });
+
+        // Dosya seçildiğinde boyutunu otomatik ayarlayıp önizlemede gösterir
+        $('#pImageFile').on('change', function () {
+            var file = this.files && this.files[0];
+            if (!file) {
+                setProductImagePreview("", "");
+                return;
+            }
+            if (!/^image\/(png|jpe?g|webp|gif)$/i.test(file.type)) {
+                alert('Lütfen geçerli bir görsel dosyası seçin (PNG, JPG, WEBP veya GIF).');
+                $(this).val('');
+                setProductImagePreview("", "");
+                return;
+            }
+            resizeProductImageFile(file, 600, 0.82, function (err, resizedDataUrl, w, h) {
+                if (err) {
+                    alert(err.message);
+                    return;
+                }
+                setProductImagePreview(resizedDataUrl, file.name + ' (' + w + 'x' + h + 'px otomatik boyut)');
+            });
         });
 
         $(document).on('click', '.btn-del-prod', function() {
@@ -1063,10 +1202,11 @@
 
         $('#prodForm').on('submit', function(e) {
             e.preventDefault();
-            var idx = parseInt($('#prodFormIndex').val());
+            var idx = parseInt($('#prodFormIndex').val(), 10);
             var list = getCatalog();
             var catVal = $('#pCategory').val();
             var catName = catVal === 'otonom' ? 'Otonom & İHA' : (catVal === 'iot' ? 'IoT & Telemetri' : 'Geliştirici Kiti');
+            var existingImg = idx >= 0 && list[idx] && list[idx].img ? list[idx].img : "";
 
             var newProd = {
                 id: idx >= 0 ? list[idx].id : Date.now(),
@@ -1077,14 +1217,15 @@
                 price: $('#pPrice').val(),
                 curriculum: $('#pCurriculum').val(),
                 desc: $('#pDesc').val(),
-                img: idx >= 0 ? list[idx].img : "img/shop/shop-item-1.jpg"
+                img: pendingProductImage || existingImg
             };
 
             if (idx >= 0) list[idx] = newProd;
             else list.unshift(newProd);
 
-            saveCatalog(list);
-            $('#productModal').modal('hide');
+            if (saveCatalog(list)) {
+                $('#productModal').modal('hide');
+            }
         });
 
         $('#productSearchBox').on('keyup', function() {
@@ -1269,6 +1410,7 @@
             $('#announcementTableBody tr').each(function () { $(this).toggle($(this).text().toLowerCase().indexOf(query) !== -1); });
         });
 
+        // Sayfa açılınca tüm tabloları dolduruyoruz
         $(document).ready(function() {
             renderWorkshops();
             renderProducts();
