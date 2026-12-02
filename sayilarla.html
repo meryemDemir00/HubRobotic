@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="HubRobotic - Sayılarla Laboratuvar Özeti ve Grafikler">
+    <title>Sayılarla HubRobotic | Robotik Eğitim & Donanım Merkezi</title>
+    <link rel="shortcut icon" href="img/favicon.ico">
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,400,700" rel="stylesheet">
+    <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Açık ve koyu tema renk tanımları */
+        :root {
+            --hr-navy: #0B1F3A;
+            --hr-cyan: #00B8D9;
+            --hr-orange: #C2410C;
+
+            --bg-body: #ffffff;
+            --bg-surface: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+            --border-color: #cbd5e1;
+            --nav-link-color: #334155;
+            --nav-link-hover: #00B8D9;
+        }
+
+        body.dark-mode {
+            --bg-body: #0b1324;
+            --bg-surface: #111c35;
+            --bg-card: #182645;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border-color: #263859;
+            --nav-link-color: #e2e8f0;
+            --nav-link-hover: #38bdf8;
+        }
+
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .topmenu {
+            background-color: #061120;
+            padding: 8px 0;
+            border-bottom: 1px solid #1a2a40;
+            font-size: 13px;
+        }
+        .topmenu a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        .topmenu a:hover {
+            color: #ffffff;
+        }
+
+        /* Üst menü çubuğu */
+        .navbar-custom {
+            background-color: var(--bg-body);
+            border-bottom: 2px solid var(--hr-cyan);
+            padding: 0 !important;
+            min-height: 65px;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-custom .navbar-brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main) !important;
+            padding: 15px 0;
+            margin-right: 25px;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-custom .navbar-nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+        .navbar-custom .nav-item {
+            margin: 0 4px;
+        }
+        .navbar-custom .nav-link {
+            color: var(--nav-link-color) !important;
+            font-weight: 600;
+            font-size: 13.5px;
+            text-transform: uppercase;
+            padding: 20px 10px !important;
+            line-height: 1.2 !important;
+            white-space: nowrap !important;
+            display: block;
+        }
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--nav-link-hover) !important;
+        }
+
+        .page-banner {
+            background: linear-gradient(rgba(11, 31, 58, 0.9), rgba(6, 17, 32, 0.95)), url('img/shop-bg.jpg') center/cover;
+            padding: 36px 0;
+            color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .themed-surface {
+            background-color: var(--bg-surface);
+        }
+
+        /* Özet sayı kutuları */
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--hr-cyan);
+            border-radius: 4px;
+            padding: 22px 16px;
+            text-align: center;
+            height: 100%;
+        }
+        .stat-num {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text-main);
+            font-family: Consolas, monospace;
+            margin-bottom: 4px;
+        }
+        .stat-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Grafik kartı */
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .chart-card-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .chart-card-body {
+            padding: 16px;
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+    <!-- Üst bilgi ve sadeleştirilmiş menü -->
+    <header class="hr-site-header">
+        <div class="topmenu hr-topbar">
+            <div class="container hr-topbar__inner">
+                <span class="hr-location"><i class="fa fa-map-marker" aria-hidden="true"></i> HubRobotic Robotik Eğitim Merkezi, Örnek Mah. Teknoloji Cad. No:12, İzmit / Kocaeli</span>
+                <div class="hr-top-actions">
+                    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Karanlık moda geç" aria-pressed="false" title="Karanlık Mod">
+                        <i class="fa fa-moon-o theme-toggle-icon mr-1" aria-hidden="true"></i><span class="theme-toggle-label">Karanlık Mod</span>
+                    </button>
+                    <a href="cart.html" class="hr-cart-link"><i class="fa fa-shopping-cart" aria-hidden="true"></i><span>Sepetim</span><span aria-label="Sepetteki ürün sayısı">(<span id="cartHeaderCount">0</span>)</span></a>
+                    <a href="admin/index.html" class="hr-admin-link"><i class="fa fa-lock" aria-hidden="true"></i><span>Yönetici Girişi</span></a>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-xl navbar-light navbar-custom hr-navbar" aria-label="Ana navigasyon">
+            <div class="container">
+                <a class="navbar-brand" href="index.html" aria-label="HubRobotic ana sayfa"><i class="fa fa-cogs" aria-hidden="true"></i><span>HubRobotic</span></a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#hrPrimaryNav" aria-controls="hrPrimaryNav" aria-expanded="false" aria-label="Menüyü aç veya kapat"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="hrPrimaryNav">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="hrCorporateMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kurumsal</a>
+                            <div class="dropdown-menu" aria-labelledby="hrCorporateMenu">
+                                <a class="dropdown-item" href="about.html">Hakkımızda</a>
+                                <a class="dropdown-item" href="about.html#birimler">Birimlerimiz</a>
+                                <a class="dropdown-item" href="about.html#mission-vision">Misyon &amp; Vizyon</a>
+                                <a class="dropdown-item" href="team.html">Eğitmen Kadromuz</a>
+                                <a class="dropdown-item" href="faq.html">SSS</a>
+                            </div>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="services.html">Atölyeler &amp; Eğitimler</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="hrShopMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kit Mağazası</a>
+                            <div class="dropdown-menu" aria-labelledby="hrShopMenu">
+                                <a class="dropdown-item" href="shop.html">Tüm Kitler</a>
+                                <a class="dropdown-item" href="single-product.html">Öne Çıkan Kit</a>
+                                <a class="dropdown-item" href="shop.html">Kategoriler</a>
+                            </div>
+                        </li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="sayilarla.html">Sayılarla</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="hrMoreMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Daha Fazla</a>
+                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="hrMoreMenu">
+                                <a class="dropdown-item" href="news-grid.html">Duyurular</a>
+                                <a class="dropdown-item" href="project.html">Öğrenci Projeleri</a>
+                            </div>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sayfa başlığı -->
+    <section class="page-banner">
+        <div class="container">
+            <h1 class="h2 font-weight-bold mb-1">Sayılarla HubRobotic</h1>
+            <p class="text-light mb-0 small">Atölye katılım sayıları ve dönemlik eğitim göstergeleri.</p>
+        </div>
+    </section>
+
+    <!-- İstatistik kartları ve grafik -->
+    <section class="py-5 themed-surface">
+        <div class="container">
+
+            <!-- Genel özet kartları (admin toplamlarıyla aynı) -->
+            <div class="row mb-4">
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="stat-box">
+                        <div class="stat-num" data-count-to="1248">1,248</div>
+                        <div class="stat-title">Eğitilen Öğrenci</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="stat-box">
+                        <div class="stat-num" data-count-to="3420">3,420</div>
+                        <div class="stat-title">Dağıtılan Donanım Kiti</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="stat-box">
+                        <div class="stat-num" data-count-to="14">14</div>
+                        <div class="stat-title">Proje Takımı</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="stat-box">
+                        <div class="stat-num" data-count-to="96.4" data-count-prefix="%" data-count-decimals="1">%96.4</div>
+                        <div class="stat-title">Müfredat Memnuniyeti</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aylık katılım sütun grafiği -->
+            <div class="row">
+                <div class="col-12 mb-3">
+                    <div class="chart-card h-100 mb-0">
+                        <div class="chart-card-header">
+                            <span>Aylık Atölye Katılımı</span>
+                            <small class="text-muted">2026 Dönemi</small>
+                        </div>
+                        <div class="chart-card-body">
+                            <canvas id="monthlyParticipationChart" height="90"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-muted small text-center mt-4 mb-0">Gösterim amaçlı örnek değerlerdir; gerçek öğrenci, kit veya memnuniyet ölçümü değildir.</p>
+        </div>
+    </section>
+
+    <!-- Alt bilgi (Footer) -->
+    <footer class="hr-site-footer py-5" style="background:#0B1F3A;color:#f8fafc;border-top:3px solid #00B8D9;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="font-weight-bold mb-3"><i class="fa fa-cogs" style="color:#00B8D9" aria-hidden="true"></i> Hub<span style="color:#00B8D9">Robotic</span></h5>
+                    <p class="small mb-0" style="color:#cbd5e1;line-height:1.7">Robotik eğitimi, otonom sistemler ve donanım geliştirme çalışmaları için öğrenci odaklı laboratuvar projesi.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="font-weight-bold text-uppercase small mb-3" style="color:#67e8f9">Hızlı Erişim</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2"><a href="about.html" style="color:#e2e8f0">Hakkımızda</a></li>
+                        <li class="mb-2"><a href="services.html" style="color:#e2e8f0">Atölyeler &amp; Eğitimler</a></li>
+                        <li class="mb-2"><a href="shop.html" style="color:#e2e8f0">Kit Mağazası</a></li>
+                        <li class="mb-2"><a href="sayilarla.html" style="color:#e2e8f0">Sayılarla</a></li>
+                        <li class="mb-2"><a href="news-grid.html" style="color:#e2e8f0">Duyurular</a></li>
+                        <li><a href="contact.html" style="color:#e2e8f0">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="font-weight-bold text-uppercase small mb-3" style="color:#67e8f9">Konum &amp; İletişim</h6>
+                    <address class="small mb-3" style="color:#cbd5e1;line-height:1.7">HubRobotic Robotik Eğitim Merkezi<br>Örnek Mah. Teknoloji Cad. No:12, İzmit / Kocaeli<br>Telefon: <a href="tel:+902625550100" style="color:#67e8f9">+90 (262) 555 01 00</a><br>Site: <a href="index.html" style="color:#67e8f9">HubRobotic</a><br>E-posta: <a href="mailto:bilgi@hubrobotic.com" style="color:#67e8f9">bilgi@hubrobotic.com</a></address>
+                    <div class="d-flex" style="gap:14px">
+                        <a href="#" aria-label="HubRobotic YouTube" style="color:#67e8f9"><i class="fa fa-youtube" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="HubRobotic LinkedIn" style="color:#67e8f9"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="HubRobotic Instagram" style="color:#67e8f9"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top pt-3 mt-2 text-center small" style="border-color:#334155!important;color:#cbd5e1">
+                <div>Web Tasarımı: Meryem Demir · 241307039</div>
+                <div class="mt-1">&copy; 2026 HubRobotic · Web Tasarımı ve Programlama Dersi Projesi</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery/jquery.min.js"></script>
+    <script src="js/popper/popper.min.js"></script>
+    <script src="js/bootstrap/bootstrap.min.js"></script>
+    <script src="admin/js/chart.min.js"></script>
+    <script src="js/theme.js"></script>
+
+    <script>
+        // Sepet sayacını tarayıcıdaki kayıttan okur
+        function updateCartBadge() {
+            var cart = JSON.parse(localStorage.getItem('hubrobotic_cart') || '[]');
+            var total = cart.reduce(function (sum, item) { return sum + (item.qty || 1); }, 0);
+            $('#cartHeaderCount').text(total);
+        }
+
+        // Özet kutularındaki sayıları ekrana gelince 0'dan hedefe saydırır
+        (function () {
+            var counters = document.querySelectorAll('.stat-num[data-count-to]');
+            if (!counters.length) return;
+
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function renderCount(el, currentVal) {
+                var decimals = Number(el.dataset.countDecimals || 0);
+                var prefix = el.dataset.countPrefix || '';
+                var suffix = el.dataset.countSuffix || '';
+                var formatted = decimals
+                    ? currentVal.toFixed(decimals)
+                    : Math.floor(currentVal).toLocaleString('en-US');
+
+                el.textContent = prefix + formatted + suffix;
+            }
+
+            function startCounter(el) {
+                var target = Number(el.dataset.countTo);
+                if (reduceMotion) {
+                    renderCount(el, target);
+                    return;
+                }
+
+                var startTime = null;
+                var duration = 1500;
+
+                function step(timestamp) {
+                    if (!startTime) startTime = timestamp;
+                    var progress = Math.min((timestamp - startTime) / duration, 1);
+                    var eased = 1 - Math.pow(1 - progress, 3);
+                    renderCount(el, target * eased);
+
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        renderCount(el, target);
+                    }
+                }
+
+                window.requestAnimationFrame(step);
+            }
+
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function (entries, obs) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        startCounter(entry.target);
+                        obs.unobserve(entry.target);
+                    });
+                }, { threshold: 0.35 });
+
+                counters.forEach(function (el) {
+                    renderCount(el, 0);
+                    observer.observe(el);
+                });
+            } else {
+                counters.forEach(startCounter);
+            }
+        })();
+
+        // Grafik yazı ayarları
+        Chart.defaults.global.defaultFontFamily = "'Roboto Condensed', sans-serif";
+        Chart.defaults.global.defaultFontSize = 11;
+        Chart.defaults.global.defaultFontColor = '#475569';
+
+        // Aylara göre katılım sütun grafiği
+        var ctxMonthly = document.getElementById('monthlyParticipationChart').getContext('2d');
+        var monthlyChart = new Chart(ctxMonthly, {
+            type: 'bar',
+            data: {
+                labels: ['Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki'],
+                datasets: [{
+                    data: [110, 145, 160, 130, 95, 70, 120, 230, 195],
+                    backgroundColor: '#0B1F3A',
+                    hoverBackgroundColor: '#00B8D9',
+                    barPercentage: 0.45
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                legend: { display: false },
+                scales: {
+                    yAxes: [{ ticks: { beginAtZero: true }, gridLines: { color: '#e2e8f0', drawBorder: false } }],
+                    xAxes: [{ gridLines: { display: false } }]
+                }
+            }
+        });
+
+        // Tema değişince grafik renklerini yeniler
+        function applyChartTheme(isDark) {
+            var labelColor = isDark ? '#e2e8f0' : '#475569';
+            var gridColor = isDark ? '#334155' : '#e2e8f0';
+            Chart.defaults.global.defaultFontColor = labelColor;
+            monthlyChart.data.datasets[0].backgroundColor = isDark ? '#22d3ee' : '#0B1F3A';
+            monthlyChart.data.datasets[0].hoverBackgroundColor = isDark ? '#67e8f9' : '#00B8D9';
+            monthlyChart.options.scales.yAxes[0].ticks.fontColor = labelColor;
+            monthlyChart.options.scales.yAxes[0].gridLines.color = gridColor;
+            monthlyChart.options.scales.xAxes[0].ticks.fontColor = labelColor;
+            monthlyChart.update();
+        }
+
+        applyChartTheme(document.body.classList.contains('dark-mode'));
+        document.addEventListener('hubrobotic:themechange', function (e) {
+            applyChartTheme(e.detail && e.detail.theme === 'dark');
+        });
+
+        $(document).ready(function () {
+            updateCartBadge();
+        });
+    </script>
+</body>
+
+</html>

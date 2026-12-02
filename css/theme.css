@@ -31,6 +31,22 @@ body.dark-mode {
     --nav-link-hover: #38bdf8 !important;
 }
 
+.hr-grand-total-label {
+    color: var(--hr-navy) !important;
+}
+
+.hr-grand-total-value {
+    color: var(--hr-orange) !important;
+}
+
+body.dark-mode .hr-grand-total-label {
+    color: #f8fafc !important;
+}
+
+body.dark-mode .hr-grand-total-value {
+    color: #fb923c !important;
+}
+
 body {
     font-family: 'Roboto Condensed', sans-serif !important;
     background-color: var(--bg-body) !important;

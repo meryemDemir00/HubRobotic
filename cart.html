@@ -10,7 +10,7 @@
     <title>Sepetim | HubRobotic Akademi</title>
     <link rel="shortcut icon" href="img/favicon.ico">
 
-    <!-- Genel Stil Dosyaları -->
+    <!-- Ortak stil dosyaları -->
     <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,700,700i" rel="stylesheet">
     <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
@@ -23,7 +23,7 @@
 
   <body id="page-top">
 
-    <!-- Üst Bilgi Çubuğu ve Ana Menü -->
+    <!-- Üst bar ve ana menü -->
     <header class="hr-site-header">
     <div class="topmenu hr-topbar">
         <div class="container hr-topbar__inner">
@@ -43,40 +43,41 @@
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#hrPrimaryNav" aria-controls="hrPrimaryNav" aria-expanded="false" aria-label="Menüyü aç veya kapat"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="hrPrimaryNav">
                 <ul class="navbar-nav ml-auto">
-                    <li class="nav-item"><a class="nav-link "  href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link " href="index.html">Ana Sayfa</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="hrCorporateMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kurumsal</a>
                         <div class="dropdown-menu" aria-labelledby="hrCorporateMenu">
-                            <a class="dropdown-item "  href="about.html">Hakkımızda</a>
+                            <a class="dropdown-item " href="about.html">Hakkımızda</a>
                             <a class="dropdown-item " href="about.html#mission-vision">Misyon &amp; Vizyon</a>
                             <a class="dropdown-item " href="about.html#birimler">Birimlerimiz</a>
-                            <a class="dropdown-item "  href="team.html">Eğitmen Kadromuz</a>
-                            <a class="dropdown-item "  href="faq.html">SSS</a>
+                            <a class="dropdown-item " href="team.html">Eğitmen Kadromuz</a>
+                            <a class="dropdown-item " href="faq.html">SSS</a>
                         </div>
                     </li>
-                    <li class="nav-item"><a class="nav-link "  href="services.html">Atölyeler &amp; Eğitimler</a></li>
+                    <li class="nav-item"><a class="nav-link " href="services.html">Atölyeler &amp; Eğitimler</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="hrShopMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kit Mağazası</a>
                         <div class="dropdown-menu" aria-labelledby="hrShopMenu">
-                            <a class="dropdown-item "  href="shop.html">Tüm Kitler</a>
-                            <a class="dropdown-item "  href="single-product.html">Öne Çıkan Kit</a>
+                            <a class="dropdown-item " href="shop.html">Tüm Kitler</a>
+                            <a class="dropdown-item " href="single-product.html">Öne Çıkan Kit</a>
                         </div>
                     </li>
+                    <li class="nav-item"><a class="nav-link" href="sayilarla.html">Sayılarla</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="hrMoreMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Daha Fazla</a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="hrMoreMenu">
-                            <a class="dropdown-item "  href="news-grid.html">Duyurular</a>
-                            <a class="dropdown-item "  href="project.html">Öğrenci Projeleri</a>
+                            <a class="dropdown-item " href="news-grid.html">Duyurular</a>
+                            <a class="dropdown-item " href="project.html">Öğrenci Projeleri</a>
                         </div>
                     </li>
-                    <li class="nav-item"><a class="nav-link "  href="contact.html">İletişim</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">İletişim</a></li>
                 </ul>
             </div>
         </div>
     </nav>
-</header> 
+</header>
 
-    <!-- Sayfa Üst Başlık Alanı -->
+    <!-- Sayfa başlığı -->
     <div class="overlay-contact-h"></div>
     <section class="bg-parallax contact-h-bg py-5" style="background: linear-gradient(135deg, #0B1F3A 0%, #122B4E 100%);">
       <div class="container text-center py-4">
@@ -86,12 +87,12 @@
       </div>
     </section>
 
-    <!-- Sepet Tablosu ve Sipariş Özeti -->
+    <!-- Sepet tablosu ve sipariş özeti -->
     <section class="py-5">
       <div class="container">
         <div class="row">
-          
-          <!-- Sol Taraf: Sepete Eklenen Ürünler -->
+
+          <!-- Sepetteki ürünler ve kupon alanı -->
           <div class="col-lg-8 mb-4">
             <div class="card border-0 shadow-sm p-4">
               <div class="table-responsive">
@@ -105,12 +106,12 @@
                       <th class="py-3">Sil</th>
                     </tr>
                   </thead>
-                  <!-- JS tarafında localStorage'daki ürünler buraya basılıyor -->
+                  <!-- Satırlar JS ile oluşturuluyor -->
                   <tbody id="cartItemsBody"></tbody>
                 </table>
               </div>
 
-              <!-- İndirim Kuponu ve Mağazaya Dönüş -->
+              <!-- Kupon kodu ve mağaza bağlantısı -->
               <div class="row align-items-start mt-4 pt-3 border-top">
                 <div class="col-md-7 mb-3 mb-md-0">
                   <div class="input-group">
@@ -119,7 +120,6 @@
                       <button class="btn btn-dark" type="button" id="applyCouponBtn" style="background-color: var(--hr-navy);">Kuponu Uygula</button>
                     </div>
                   </div>
-                  <!-- Kupon geçerli/geçersiz uyarı yazısı -->
                   <div id="couponStatusMsg" class="small mt-2"></div>
                 </div>
                 <div class="col-md-5 text-md-right">
@@ -130,17 +130,16 @@
             </div>
           </div>
 
-          <!-- Sağ Taraf: Tutar Hesabı ve Onay Butonu -->
+          <!-- Tutar özeti ve sipariş butonu -->
           <div class="col-lg-4">
             <div class="card border-0 shadow-sm p-4">
               <h5 class="font-weight-bold mb-3 pb-2 border-bottom" style="color: var(--hr-navy);">Sipariş Özeti</h5>
-              
+
               <ul class="list-unstyled mb-4">
                 <li class="d-flex justify-content-between py-2 text-muted">
                   <span>Ara Toplam</span>
                   <span class="font-weight-bold text-dark" id="cartSubtotal">0 ₺</span>
                 </li>
-                <!-- TEKNOFEST kuponu girilince burası görünür hale gelir -->
                 <li class="d-none justify-content-between py-2 text-success" id="discountRow">
                   <span>Kupon İndirimi (TEKNOFEST)</span>
                   <span class="font-weight-bold" id="cartDiscount">-100 ₺</span>
@@ -153,10 +152,10 @@
                   <span>KDV (%20 Dahil)</span>
                   <span class="font-weight-bold text-dark" id="cartTax">0 ₺</span>
                 </li>
-                <li class="d-flex justify-content-between py-3 border-top mt-2">
-                  <strong class="h5 mb-0" style="color: var(--hr-navy);">Genel Toplam</strong>
-                  <strong class="h4 mb-0 font-weight-bold" id="cartGrandTotal" style="color: var(--hr-orange);">0 ₺</strong>
-                </li>
+               <li class="d-flex justify-content-between py-3 border-top mt-2 hr-grand-total-row">
+  <strong class="h5 mb-0 hr-grand-total-label">Genel Toplam</strong>
+  <strong class="h4 mb-0 font-weight-bold hr-grand-total-value" id="cartGrandTotal">0 ₺</strong>
+</li>
               </ul>
 
               <button class="btn btn-general btn-green btn-block py-3 font-weight-bold shadow-sm" type="button" id="checkoutButton">
@@ -175,12 +174,12 @@
       </div>
     </section>
 
-    <!-- Sipariş Tamamlandı Penceresi -->
+    <!-- Sipariş tamamlandı modalı -->
     <div class="modal fade" id="orderCompleteModal" tabindex="-1" role="dialog" aria-labelledby="orderCompleteTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered" role="document"><div class="modal-content"><div class="modal-header bg-success text-white"><h5 class="modal-title font-weight-bold" id="orderCompleteTitle"><i class="fa fa-check-circle mr-2"></i>Sipariş talebiniz alındı</h5><button type="button" class="close text-white" data-dismiss="modal" aria-label="Kapat"><span aria-hidden="true">&times;</span></button></div><div class="modal-body"><p class="mb-2">Demo siparişiniz oluşturuldu. Gerçek ödeme veya sunucuya sipariş gönderimi yapılmadı.</p><p class="mb-0">Sipariş numarası: <strong id="orderReference"></strong></p></div><div class="modal-footer"><button type="button" class="btn btn-primary" data-dismiss="modal">Tamam</button></div></div></div>
     </div>
 
-    <!-- Alt Bilgi (Footer) --> 
+    <!-- Alt bilgi (Footer) -->
     <footer class="hr-site-footer py-5" style="background:#0B1F3A;color:#f8fafc;border-top:3px solid #00B8D9;">
     <div class="container">
         <div class="row">
@@ -194,6 +193,7 @@
                     <li class="mb-2"><a href="about.html" style="color:#e2e8f0">Hakkımızda</a></li>
                     <li class="mb-2"><a href="services.html" style="color:#e2e8f0">Atölyeler &amp; Eğitimler</a></li>
                     <li class="mb-2"><a href="shop.html" style="color:#e2e8f0">Kit Mağazası</a></li>
+                    <li class="mb-2"><a href="sayilarla.html" style="color:#e2e8f0">Sayılarla</a></li>
                     <li class="mb-2"><a href="news-grid.html" style="color:#e2e8f0">Duyurular</a></li>
                     <li><a href="contact.html" style="color:#e2e8f0">İletişim</a></li>
                 </ul>
@@ -215,22 +215,22 @@
     </div>
 </footer>
 
-    <!-- JavaScript Dosyaları -->
+    <!-- Script dosyaları -->
     <script src="js/jquery/jquery.min.js"></script>
     <script src="js/popper/popper.min.js"></script>
     <script src="js/bootstrap/bootstrap.min.js"></script>
     <script src="js/wow/wow.min.js"></script>
     <script src="js/owl-carousel/owl.carousel.min.js"></script>
-    <script src="js/jquery-easing/jquery.easing.min.js"></script> 
+    <script src="js/jquery-easing/jquery.easing.min.js"></script>
     <script src="js/custom.js"></script>
 
-    <!-- Sepet Hesaplama ve TEKNOFEST Kupon İşlemleri -->
+    <!-- Sepet ve kupon işlemleri -->
     <script>
       (function () {
         var storageKey = 'hubrobotic_cart';
-        var kuponIndirimi = 0; // TEKNOFEST kodu girilince 100 olur
+        var kuponIndirimi = 0;
 
-        // localStorage içindeki sepet listesini okur
+        // Sepet verisini localStorage'dan okur
         function readCart() {
           try {
             var saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
@@ -240,12 +240,12 @@
           }
         }
 
-        // Güncel sepeti tekrar localStorage'a yazar
+        // Sepeti localStorage'a kaydeder
         function saveCart(cart) {
           localStorage.setItem(storageKey, JSON.stringify(cart));
         }
 
-        // Metin halindeki fiyatı sayıya çevirir (Örn: "750 ₺" -> 750)
+        // Metin biçimindeki tutarı sayısal değere çevirir
         function priceToNumber(price) {
           if (typeof price === 'number') return price;
           var normalized = String(price || '').replace(/[^0-9,.-]/g, '').replace(/\./g, '').replace(',', '.');
@@ -253,12 +253,12 @@
           return Number.isFinite(parsed) ? parsed : 0;
         }
 
-        // Sayıyı TL formatında gösterir
+        // Sayıyı Türk lirası biçiminde yazar
         function money(amount) {
           return amount.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' ₺';
         }
 
-        // Sepet tablosunu ve sağdaki toplam tutarları ekrana çizer
+        // Sepet satırlarını, vergi/indirim tutarlarını ve başlık sayacını günceller
         function renderCart() {
           var cart = readCart();
           var body = document.getElementById('cartItemsBody');
@@ -267,7 +267,7 @@
 
           if (!cart.length) {
             body.innerHTML = '<tr><td colspan="5" class="py-5 text-muted">Sepetiniz boş. Ürünleri mağazadan ekleyebilirsiniz.</td></tr>';
-            kuponIndirimi = 0; // Sepet boşsa kuponu da sıfırla
+            kuponIndirimi = 0;
           } else {
             body.innerHTML = cart.map(function (item, index) {
               var quantity = Math.min(10, Math.max(1, parseInt(item.qty, 10) || 1));
@@ -289,7 +289,6 @@
             }).join('');
           }
 
-          // Uygulanacak indirim ara toplamı geçmesin diye kontrol ediyoruz
           var aktifIndirim = cart.length ? Math.min(total, kuponIndirimi) : 0;
           var indirimliToplam = Math.max(0, total - aktifIndirim);
           var discountRow = document.getElementById('discountRow');
@@ -316,7 +315,7 @@
           });
         }
 
-        // Kuponu Uygula butonuna basılınca büyük harf TEKNOFEST kontrolü yapar
+        // TEKNOFEST indirim kuponunu doğrular ve uygular
         document.getElementById('applyCouponBtn').addEventListener('click', function () {
           var cart = readCart();
           var input = document.getElementById('couponCodeInput');
@@ -331,7 +330,6 @@
             return;
           }
 
-          // Sadece büyük harflerle TEKNOFEST yazıldığında 100 TL düş
           if (girilenKod === 'TEKNOFEST') {
             kuponIndirimi = 100;
             statusEl.className = 'small mt-2 text-success font-weight-bold';
@@ -345,7 +343,7 @@
           renderCart();
         });
 
-        // Ürün adedi değişince sepeti ve toplamı yeniler
+        // Adet değişiminde satır ve genel toplamı günceller
         document.getElementById('cartItemsBody').addEventListener('change', function (event) {
           if (!event.target.classList.contains('cart-quantity')) return;
           var row = event.target.closest('tr');
@@ -357,7 +355,7 @@
           renderCart();
         });
 
-        // Çöp kutusuna basınca ilgili ürünü sepetten çıkarır
+        // Ürün silme düğmesine basıldığında satırı sepetten kaldırır
         document.getElementById('cartItemsBody').addEventListener('click', function (event) {
           var button = event.target.closest('.remove-cart-item');
           if (!button) return;
@@ -369,7 +367,7 @@
           renderCart();
         });
 
-        // Siparişi Tamamla butonuna basınca demo sipariş numarası üretir
+        // Demo sipariş numarası üretip sepeti sıfırlar
         document.getElementById('checkoutButton').addEventListener('click', function () {
           var cart = readCart();
           if (!cart.length) return;
@@ -383,11 +381,10 @@
           $('#orderCompleteModal').modal('show');
         });
 
-        // Sayfa açılır açılmaz sepeti yükle
         renderCart();
       }());
     </script>
     <script src="js/theme.js"></script>
-</body>
+  </body>
 
 </html>

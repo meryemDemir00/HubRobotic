@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Donanım & Robotik Eğitim Kitleri | HubRobotic</title>
+    <title>Donanım &amp; Robotik Eğitim Kitleri | HubRobotic</title>
 
     <link rel="shortcut icon" href="img/favicon.ico">
     <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,400,700" rel="stylesheet">
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- Mağaza sayfası özel stilleri -->
     <style>
         :root {
             --hr-navy: #0B1F3A;
@@ -21,7 +22,7 @@
             --hr-border: #e2e8f0;
         }
 
-        /* Sayfa Başlığı */
+        /* Üst banner alanı */
         .page-banner {
             background: linear-gradient(rgba(11, 31, 58, 0.9), rgba(6, 17, 32, 0.95)), url('img/shop-bg.jpg') center/cover;
             padding: 40px 0;
@@ -29,7 +30,7 @@
             border-bottom: 1px solid var(--border-color, #e2e8f0);
         }
 
-        /* Ürün Kartı */
+        /* Ürün kartı görünümü */
         .product-item {
             background: var(--bg-card, #ffffff);
             border: 1px solid var(--border-color, #e2e8f0);
@@ -143,7 +144,7 @@
             border-color: var(--hr-orange);
         }
 
-        /* Bildirim Toast */
+        /* Sepete eklenince çıkan bildirim kutusu */
         #cartToast {
             position: fixed;
             bottom: 20px;
@@ -165,7 +166,7 @@
 
 <body>
 
-    <!-- Üst Bar -->
+    <!-- Üst bar ve ana menü -->
     <header class="hr-site-header">
     <div class="topmenu hr-topbar">
         <div class="container hr-topbar__inner">
@@ -185,81 +186,83 @@
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#hrPrimaryNav" aria-controls="hrPrimaryNav" aria-expanded="false" aria-label="Menüyü aç veya kapat"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="hrPrimaryNav">
                 <ul class="navbar-nav ml-auto">
-                    <li class="nav-item"><a class="nav-link "  href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link " href="index.html">Ana Sayfa</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="hrCorporateMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kurumsal</a>
                         <div class="dropdown-menu" aria-labelledby="hrCorporateMenu">
-                            <a class="dropdown-item "  href="about.html">Hakkımızda</a>
+                            <a class="dropdown-item " href="about.html">Hakkımızda</a>
                             <a class="dropdown-item " href="about.html#mission-vision">Misyon &amp; Vizyon</a>
                             <a class="dropdown-item " href="about.html#birimler">Birimlerimiz</a>
-                            <a class="dropdown-item "  href="team.html">Eğitmen Kadromuz</a>
-                            <a class="dropdown-item "  href="faq.html">SSS</a>
+                            <a class="dropdown-item " href="team.html">Eğitmen Kadromuz</a>
+                            <a class="dropdown-item " href="faq.html">SSS</a>
                         </div>
                     </li>
-                    <li class="nav-item"><a class="nav-link "  href="services.html">Atölyeler &amp; Eğitimler</a></li>
+                    <li class="nav-item"><a class="nav-link " href="services.html">Atölyeler &amp; Eğitimler</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="hrShopMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Kit Mağazası</a>
                         <div class="dropdown-menu" aria-labelledby="hrShopMenu">
                             <a class="dropdown-item active" aria-current="page" href="shop.html">Tüm Kitler</a>
-                            <a class="dropdown-item "  href="single-product.html">Öne Çıkan Kit</a>
+                            <a class="dropdown-item " href="single-product.html">Öne Çıkan Kit</a>
                         </div>
                     </li>
+                    <li class="nav-item"><a class="nav-link" href="sayilarla.html">Sayılarla</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="hrMoreMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Daha Fazla</a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="hrMoreMenu">
-                            <a class="dropdown-item "  href="news-grid.html">Duyurular</a>
-                            <a class="dropdown-item "  href="project.html">Öğrenci Projeleri</a>
+                            <a class="dropdown-item " href="news-grid.html">Duyurular</a>
+                            <a class="dropdown-item " href="project.html">Öğrenci Projeleri</a>
                         </div>
                     </li>
-                    <li class="nav-item"><a class="nav-link "  href="contact.html">İletişim</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">İletişim</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 </header>
 
-    <!-- Sayfa Başlığı -->
+    <!-- Mağaza başlığı -->
     <section class="page-banner">
         <div class="container">
-            <h2 class="font-weight-bold mb-1 text-white">Mühendislik & Eğitim Kitleri</h2>
+            <h2 class="font-weight-bold mb-1 text-white">Mühendislik &amp; Eğitim Kitleri</h2>
             <p class="text-light mb-0 small">Laboratuvar müfredatı, TEKNOFEST ve TÜBİTAK projelerine tam uyumlu donanım envanteri.</p>
         </div>
     </section>
 
-    <!-- Ürün Kataloğu -->
+    <!-- Ürün kataloğu alanı -->
     <section class="py-5">
         <div class="container">
-            
-            <!-- Filtreleme Butonları -->
+
+            <!-- Kategori filtre butonları -->
             <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom" style="border-color: var(--border-color) !important;">
                 <span class="small font-weight-bold" style="color: var(--text-muted);" id="productCountInfo">6 Donanım Seti Listeleniyor</span>
                 <div class="btn-group btn-group-sm">
                     <button class="btn btn-outline-secondary active btn-filter" data-filter="all">Tümü</button>
                     <button class="btn btn-outline-secondary btn-filter" data-filter="gelistirici">Geliştirici</button>
-                    <button class="btn btn-outline-secondary btn-filter" data-filter="otonom">Otonom & İHA</button>
-                    <button class="btn btn-outline-secondary btn-filter" data-filter="iot">IoT & Telemetri</button>
+                    <button class="btn btn-outline-secondary btn-filter" data-filter="otonom">Otonom &amp; İHA</button>
+                    <button class="btn btn-outline-secondary btn-filter" data-filter="iot">IoT &amp; Telemetri</button>
                 </div>
             </div>
 
-            <!-- Ürün Listesi Grid Alanı -->
+            <!-- Ürün kartlarının basıldığı alan -->
             <div class="row" id="productGrid">
-                <!-- JavaScript üzerinden dinamik basılacak -->
+                <!-- Kartlar JS ile dolduruluyor -->
             </div>
 
         </div>
     </section>
 
-    <!-- Sepet Bildirim Kutusu -->
+    <!-- Sepet toast bildirimi -->
     <div id="cartToast">
         <i class="fa fa-check-circle text-info mr-2"></i> <span id="toastMsg">Ürün sepete eklendi.</span>
     </div>
 
-    <!-- Scriptler -->
+    <!-- Script dosyaları -->
     <script src="js/jquery/jquery.min.js"></script>
     <script src="js/popper/popper.min.js"></script>
     <script src="js/bootstrap/bootstrap.min.js"></script>
 
     <script>
+        // Varsayılan kit kataloğu
         const defaultCatalog = [
             { id: 1, code: "KIT-101", category: "gelistirici", categoryName: "Mikrodenetleyici Seti", title: "Arduino Geliştirici Kiti V2", desc: "R3 SMD klon kart, breadboard, 40 pin jumper kablolar, sensör paketi ve eğitim müfredatı kitapçığı.", price: "850 ₺", img: "img/shop/arduino-gelistirici-kiti-v2.jpg" },
             { id: 2, code: "ROB-204", category: "otonom", categoryName: "Mobil Robotik", title: "QTR-8A Sensörlü Çizgi Takip Robotu", desc: "PID kontrollü sürüş mimarisi, yüksek devirli mikro redüktörlü motorlar, TB6612FNG sürücü ve karbonfiber şasi.", price: "2.450 ₺", img: "img/shop/qtr-8a-cizgi-takip-robotu.jpg" },
@@ -269,6 +272,7 @@
             { id: 6, code: "ARM-205", category: "gelistirici", categoryName: "Manipülatör & Kinematik", title: "4 Eksenli Metal Servo Robot Kol", desc: "Ters kinematik hesaplamalarına uygun tam metal mafsal gövdesi, 4 adet metal dişli MG996R servo ve analog joystick kontrol kartı.", price: "3.600 ₺", img: "img/shop/4-eksenli-metal-servo-robot-kol.jpg" }
         ];
 
+        // LocalStorage'daki kataloğu okur, eksik veya eski görsel yollarını günceller
         function getProducts() {
             var stored = localStorage.getItem('hubrobotic_catalog');
             if (!stored) {
@@ -278,8 +282,7 @@
             try {
                 var products = JSON.parse(stored);
                 if (!Array.isArray(products)) return defaultCatalog;
-                // Existing browser catalogs may predate this kit. Add it once,
-                // and repair its image path even when an older placeholder is saved.
+
                 var robotArm = defaultCatalog.find(function (product) { return String(product.id) === '6'; });
                 var savedRobotArm = products.find(function (product) {
                     return String(product.id) === '6' || String(product.code || '').toUpperCase() === 'ARM-205';
@@ -291,6 +294,7 @@
                     savedRobotArm.img = robotArm.img;
                     localStorage.setItem('hubrobotic_catalog', JSON.stringify(products));
                 }
+
                 var featuredImages = {
                     '1': 'img/shop/arduino-gelistirici-kiti-v2.jpg',
                     '2': 'img/shop/qtr-8a-cizgi-takip-robotu.jpg',
@@ -320,12 +324,14 @@
             }
         }
 
+        // Üst menüdeki sepet adedini günceller
         function updateCartBadge() {
             var cart = JSON.parse(localStorage.getItem('hubrobotic_cart') || '[]');
             var total = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
             $('#cartHeaderCount').text(total);
         }
 
+        // Seçilen kategoriye göre ürün kartlarını ekrana basar
         function renderProducts(filter) {
             var grid = $('#productGrid');
             grid.empty();
@@ -365,6 +371,7 @@
             });
         }
 
+        // Ürünü sepete ekler ve bildirim gösterir
         window.addToCart = function(productId) {
             var products = getProducts();
             var prod = products.find(p => String(p.id) === String(productId));
@@ -393,18 +400,22 @@
             $('#cartToast').stop().fadeIn(200).delay(1800).fadeOut(200);
         };
 
+        // Filtre butonlarına tıklama olayı
         $('.btn-filter').on('click', function() {
             $('.btn-filter').removeClass('active');
             $(this).addClass('active');
             renderProducts($(this).data('filter'));
         });
 
+        // Sayfa açılınca kataloğu ve sepet sayısını yükle
         $(document).ready(function() {
             renderProducts('all');
             updateCartBadge();
         });
     </script>
     <script src="js/theme.js"></script>
+
+<!-- Alt bilgi (Footer) -->
 <footer class="hr-site-footer py-5" style="background:#0B1F3A;color:#f8fafc;border-top:3px solid #00B8D9;">
     <div class="container">
         <div class="row">
@@ -418,13 +429,14 @@
                     <li class="mb-2"><a href="about.html" style="color:#e2e8f0">Hakkımızda</a></li>
                     <li class="mb-2"><a href="services.html" style="color:#e2e8f0">Atölyeler &amp; Eğitimler</a></li>
                     <li class="mb-2"><a href="shop.html" style="color:#e2e8f0">Kit Mağazası</a></li>
+                    <li class="mb-2"><a href="sayilarla.html" style="color:#e2e8f0">Sayılarla</a></li>
                     <li class="mb-2"><a href="news-grid.html" style="color:#e2e8f0">Duyurular</a></li>
                     <li><a href="contact.html" style="color:#e2e8f0">İletişim</a></li>
                 </ul>
             </div>
             <div class="col-md-4 mb-4">
                 <h6 class="font-weight-bold text-uppercase small mb-3" style="color:#67e8f9">Konum &amp; İletişim</h6>
-                <address class="small mb-3" style="color:#cbd5e1;line-height:1.7">KOÜ Teknopark (proje konumu)<br>Umuttepe / Kocaeli<br>Telefon: <a href="tel:+902623031000" style="color:#67e8f9">+90 (262) 303 10 00</a><br>Site: <a href="index.html" style="color:#67e8f9">HubRobotic</a><br>e-posta: <a href="mailto:bilgi@hubrobotic.com" style="color:#67e8f9">bilgi@hubrobotic.com</a></address>
+                <address class="small mb-3" style="color:#cbd5e1;line-height:1.7">KOÜ Teknopark (proje konumu)<br>Umuttepe / Kocaeli<br>Telefon: <a href="tel:+902623031000" style="color:#67e8f9">+90 (262) 303 10 00</a><br>Site: <a href="index.html" style="color:#67e8f9">HubRobotic</a><br>E-posta: <a href="mailto:bilgi@hubrobotic.com" style="color:#67e8f9">bilgi@hubrobotic.com</a></address>
                 <div class="d-flex" style="gap:14px">
                     <a href="https://www.youtube.com/c/kocaeli%C3%BCniversitesi" target="_blank" rel="noopener noreferrer" aria-label="Kocaeli Üniversitesi YouTube" style="color:#67e8f9"><i class="fa fa-youtube" aria-hidden="true"></i></a>
                     <a href="https://www.linkedin.com/school/kocaeli-university/" target="_blank" rel="noopener noreferrer" aria-label="Kocaeli Üniversitesi LinkedIn" style="color:#67e8f9"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
