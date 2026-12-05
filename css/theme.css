@@ -543,6 +543,10 @@ body.dark-mode .module-comparison-wrap .table tbody tr:hover {
     background-color: var(--bg-surface) !important;
 }
 
+body.dark-mode .about-feature-title {
+    color: #f8fafc !important;
+}
+
 @media (max-width: 991.98px) {
     .navbar-nav .nav-item {
         margin: 0 !important;
