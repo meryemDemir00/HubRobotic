@@ -141,6 +141,7 @@
                   <span class="badge-tech">PID Kontrol</span>
                   <span class="badge-tech">Karbon Şasi</span>
                 </div>
+                <button type="button" class="btn btn-sm btn-outline-primary project-detail-btn mb-3" data-toggle="modal" data-target="#projectDetailModal">Projeyi İncele <i class="fa fa-angle-right ml-1" aria-hidden="true"></i></button>
                 <div class="border-top pt-3 text-muted small d-flex justify-content-between">
                   <span>Ekip: <strong>Otonom-X</strong></span>
                   <span class="text-cyan font-weight-bold">Finalist</span>
@@ -167,6 +168,7 @@
                   <span class="badge-tech">MQTT</span>
                   <span class="badge-tech">Sensör Füzyonu</span>
                 </div>
+                <button type="button" class="btn btn-sm btn-outline-primary project-detail-btn mb-3" data-toggle="modal" data-target="#projectDetailModal">Projeyi İncele <i class="fa fa-angle-right ml-1" aria-hidden="true"></i></button>
                 <div class="border-top pt-3 text-muted small d-flex justify-content-between">
                   <span>Ekip: <strong>AgroTech</strong></span>
                   <span class="text-success font-weight-bold">Saha Testi</span>
@@ -193,6 +195,7 @@
                   <span class="badge-tech">3D Baskı</span>
                   <span class="badge-tech">TCS3200</span>
                 </div>
+                <button type="button" class="btn btn-sm btn-outline-primary project-detail-btn mb-3" data-toggle="modal" data-target="#projectDetailModal">Projeyi İncele <i class="fa fa-angle-right ml-1" aria-hidden="true"></i></button>
                 <div class="border-top pt-3 text-muted small d-flex justify-content-between">
                   <span>Ekip: <strong>MekaRob</strong></span>
                   <span class="text-info font-weight-bold">Prototip</span>
@@ -219,6 +222,7 @@
                   <span class="badge-tech">OpenCV</span>
                   <span class="badge-tech">Raspberry Pi</span>
                 </div>
+                <button type="button" class="btn btn-sm btn-outline-primary project-detail-btn mb-3" data-toggle="modal" data-target="#projectDetailModal">Projeyi İncele <i class="fa fa-angle-right ml-1" aria-hidden="true"></i></button>
                 <div class="border-top pt-3 text-muted small d-flex justify-content-between">
                   <span>Ekip: <strong>VisionEdge</strong></span>
                   <span class="text-success font-weight-bold">Başarılı</span>
@@ -245,6 +249,7 @@
                   <span class="badge-tech">Processing</span>
                   <span class="badge-tech">Sonar</span>
                 </div>
+                <button type="button" class="btn btn-sm btn-outline-primary project-detail-btn mb-3" data-toggle="modal" data-target="#projectDetailModal">Projeyi İncele <i class="fa fa-angle-right ml-1" aria-hidden="true"></i></button>
                 <div class="border-top pt-3 text-muted small d-flex justify-content-between">
                   <span>Ekip: <strong>Kod-1</strong></span>
                   <span class="text-muted font-weight-bold">Tamamlandı</span>
@@ -271,6 +276,7 @@
                   <span class="badge-tech">Enkoder</span>
                   <span class="badge-tech">STM32</span>
                 </div>
+                <button type="button" class="btn btn-sm btn-outline-primary project-detail-btn mb-3" data-toggle="modal" data-target="#projectDetailModal">Projeyi İncele <i class="fa fa-angle-right ml-1" aria-hidden="true"></i></button>
                 <div class="border-top pt-3 text-muted small d-flex justify-content-between">
                   <span>Ekip: <strong>MazeRunner</strong></span>
                   <span class="text-cyan font-weight-bold">Test Aşamasında</span>
@@ -283,6 +289,24 @@
 
       </div>
     </section>
+
+    <div class="modal fade" id="projectDetailModal" tabindex="-1" role="dialog" aria-labelledby="projectDetailTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content themed-card">
+          <div class="modal-header">
+            <h5 class="modal-title font-weight-bold" id="projectDetailTitle">Proje detayı</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Kapat"><span aria-hidden="true">&times;</span></button>
+          </div>
+          <div class="modal-body">
+            <p id="projectDetailDescription" class="text-muted mb-3"></p>
+            <div id="projectDetailTags"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Alt bilgi (Footer) -->
    <!-- Footer -->
@@ -324,6 +348,16 @@
     <script src="js/jquery/jquery.min.js"></script>
     <script src="js/popper/popper.min.js"></script>
     <script src="js/bootstrap/bootstrap.min.js"></script>
+    <script>
+      $(function () {
+        $('.project-detail-btn').on('click', function () {
+          var card = $(this).closest('.project-card');
+          $('#projectDetailTitle').text(card.find('h5').first().text());
+          $('#projectDetailDescription').text(card.find('p').first().text().trim());
+          $('#projectDetailTags').html(card.find('.badge-tech').clone().addClass('mr-1 mb-1'));
+        });
+      });
+    </script>
     <script src="js/wow/wow.min.js"></script>
     <script src="js/owl-carousel/owl.carousel.min.js"></script>
     <script src="js/jquery-easing/jquery.easing.min.js"></script>
